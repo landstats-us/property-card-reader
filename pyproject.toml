@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "landrecords-card-reader"
-version = "0.6.11"
+version = "0.7.0"
 description = "Extract structured property data from assessment card PDFs using LLM-powered text extraction"
 readme = "README.md"
 license = "MIT"
@@ -26,6 +26,7 @@ classifiers = [
 
 dependencies = [
     "httpx>=0.27.0",
+    "openai>=1.40.0",
     "pdfkit>=1.0.0",
     "Pillow>=10.0.0",
     "PyMuPDF>=1.24.0",
@@ -69,7 +70,7 @@ packages = ["landrecords_card_reader", "landrecords_card_reader.tests"]
 # CARD_READER_STREAM_TO_CONSOLE env var, set in src/tests/conftest.py.
 addopts = "-s"
 log_cli = true
-log_cli_level = "INFO"
+log_cli_level = "DEBUG"
 log_cli_format = "%(asctime)s %(name)s %(levelname)s %(message)s"
 log_cli_date_format = "%Y-%m-%d %H:%M:%S"
 testpaths = ["landrecords_card_reader/tests"]

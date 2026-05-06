@@ -92,7 +92,8 @@ Set via environment variables or a `.env` file:
 
 | Variable | Default | Description |
 |---|---|---|
-| `CARD_READER_OLLAMA_HOST` | `http://localhost:11434` | Ollama server URL |
+| `CARD_READER_LLM_BASE_URL` | `http://graybase:8000/v1` | OpenAI-compatible chat-completions endpoint |
+| `CARD_READER_LLM_API_KEY` | `dummy` | API key sent as `Authorization: Bearer …` (use any non-empty string for self-hosted servers) |
 | `CARD_READER_EXTRACTION_MODEL` | `gemma4:26b-a4b-it-q8_0` | Model for structured extraction |
 | `CARD_READER_PHOTO_CLASSIFICATION_MODEL` | `gemma4:e2b` | Lightweight vision model for photo classification |
 

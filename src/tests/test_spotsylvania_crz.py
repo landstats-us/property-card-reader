@@ -19,7 +19,7 @@ import logging
 import httpx
 import pytest
 
-from ..config import CARD_READER_OLLAMA_HOST
+from ..config import CARD_READER_LLM_BASE_URL
 
 logger = logging.getLogger(__name__)
 
@@ -29,7 +29,7 @@ CRZ_URL = "https://apps.spotsylvaniacountyva.gov/assessment/assessment/Info.cfm?
 def _ollama_reachable() -> bool:
     try:
         with httpx.Client(timeout=3.0) as client:
-            r = client.get(f"{CARD_READER_OLLAMA_HOST}/api/tags")
+            r = client.get(f"{CARD_READER_LLM_BASE_URL}/models")
             return r.status_code == 200
     except Exception:
         return False

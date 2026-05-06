@@ -67,12 +67,17 @@ def read_property_card(
         extracted fields and *image_bytes* is the raw bytes of the first
         embedded property photo (or ``None`` if the card has no photos).
     """
+    import logging
+
     from .nodes import (
+        NotAPropertyCardError,
         download_pdf,
         extract_data,
         extract_pdf_and_photos,
         fill_from_photo,
     )
+
+    logger = logging.getLogger(__name__)
 
     state: dict = {
         "pdf_url": pdf_url,
@@ -85,7 +90,12 @@ def read_property_card(
         "context": context,
     }
 
-    state.update(download_pdf(state))
+    try:
+        state.update(download_pdf(state))
+    except NotAPropertyCardError as e:
+        logger.warning("Skipping extraction: %s", e)
+        return {}, None
+
     state.update(extract_pdf_and_photos(state))
 
     state.update(extract_data(state))
@@ -122,9 +132,19 @@ def read_property_card_from_url(
     Returns:
         ``(property_data, image_bytes)`` — same as :func:`read_property_card`.
     """
+    import logging
+
     import httpx
 
-    from .nodes import _BROWSER_UA, _html_to_pdf, _is_pdf
+    from .nodes import (
+        NotAPropertyCardError,
+        _BROWSER_UA,
+        _check_is_property_card,
+        _html_to_pdf,
+        _is_pdf,
+    )
+
+    logger = logging.getLogger(__name__)
 
     with httpx.Client(
         timeout=60,
@@ -135,6 +155,12 @@ def read_property_card_from_url(
         resp = client.get(url)
         resp.raise_for_status()
     content = resp.content
+
+    try:
+        _check_is_property_card(url, content)
+    except NotAPropertyCardError as e:
+        logger.warning("Skipping extraction: %s", e)
+        return {}, None
 
     if not _is_pdf(content):
         content = _html_to_pdf(content, url)

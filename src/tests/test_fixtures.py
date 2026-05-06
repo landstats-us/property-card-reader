@@ -26,7 +26,7 @@ from typing import Any
 import httpx
 import pytest
 
-from ..config import CARD_READER_OLLAMA_HOST
+from ..config import CARD_READER_LLM_BASE_URL
 from ..nodes import (
     download_pdf,
     extract_data,
@@ -333,16 +333,16 @@ EXPECTED_PHOTO_COUNTS: dict[str, int] = {
 def _ollama_reachable() -> bool:
     try:
         with httpx.Client(timeout=3.0) as client:
-            r = client.get(f"{CARD_READER_OLLAMA_HOST}/api/tags")
+            r = client.get(f"{CARD_READER_LLM_BASE_URL}/models")
             return r.status_code == 200
     except Exception as e:
-        logger.info("Ollama not reachable at %s: %s", CARD_READER_OLLAMA_HOST, e)
+        logger.info("Ollama not reachable at %s: %s", CARD_READER_LLM_BASE_URL, e)
         return False
 
 
 pytestmark = pytest.mark.skipif(
     not _ollama_reachable(),
-    reason=f"Ollama not reachable at {CARD_READER_OLLAMA_HOST}",
+    reason=f"Ollama not reachable at {CARD_READER_LLM_BASE_URL}",
 )
 
 

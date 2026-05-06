@@ -29,7 +29,8 @@ logging.getLogger("matplotlib.font_manager").setLevel(logging.WARNING)
 
 from .config import (
     CARD_READER_EXTRACTION_MODEL,
-    CARD_READER_OLLAMA_HOST,
+    CARD_READER_LLM_API_KEY,
+    CARD_READER_LLM_BASE_URL,
     CARD_READER_PHOTO_CLASSIFICATION_MODEL,
 )
 from .state import AgentState
@@ -410,10 +411,10 @@ Field mapping guide:
         or "AC %" value greater than 0. The presence of nonzero AC area
         means the building has central AC — emit cooling=CENTRAL AIR.
 
-        Special case: if the primary heating system is a HEAT PUMP and the
-        card also indicates AC is present (any of the signals above),
-        emit cooling=HEAT PUMP — the same unit provides both heating and
-        cooling.
+        Heat pump + AC: emit cooling=CENTRAL AIR. A heat pump's cooling
+        side IS a central-air system; "HEAT PUMP" is a heating-system
+        descriptor, not a cooling type. Only emit cooling=HEAT PUMP if
+        the cooling label on the card literally says "Heat Pump".
 
         Only emit cooling=NONE if the card EXPLICITLY says so (e.g. the
         "Air Cond" row is all zeros AND a label like "Cooling: None"
@@ -530,8 +531,83 @@ DOCUMENT TEXT:
 # ---------------------------------------------------------------------------
 
 
+_LLM_CLIENT = None
+_LLM_CLIENT_LOCK = threading.Lock()
+
+
+# Extra-body fields sent on every chat-completions call to disable
+# "thinking" / chain-of-thought output across the backends we run
+# against. Different servers expose the same control under different
+# names, so we send all of them — unknown fields are ignored:
+#
+#   * vLLM / sglang use ``chat_template_kwargs.enable_thinking`` for
+#     Qwen3-style hybrid-reasoning models.
+#   * Ollama's OpenAI-compat shim uses a top-level ``think`` flag.
+#   * OpenAI-style ``reasoning_effort`` is honoured by some servers
+#     for o-series and DeepSeek-R1 templates; ``"none"`` disables it.
+#
+# Disabling reasoning matters here because the output parsers
+# (chunked-CSV, JSON) treat any prose before the structured payload
+# as a hard parse failure — a model that emits a long
+# ``<think>...</think>`` block followed by the answer will break the
+# extraction even though the answer itself is correct.
+_NO_THINK_EXTRA_BODY = {
+    "chat_template_kwargs": {"enable_thinking": False},
+    "think": False,
+    "reasoning_effort": "none",
+}
+
+
+def _get_llm_client(timeout: float = 300.0):
+    """Return a process-wide singleton OpenAI client.
+
+    The OpenAI Python SDK pools HTTP connections internally, so reusing
+    one client across the many extraction / classification / photo
+    analysis calls saves the per-call TLS handshake + connection setup
+    that a fresh ``httpx.Client(...)`` per call paid before.
+    """
+    global _LLM_CLIENT
+    if _LLM_CLIENT is not None:
+        return _LLM_CLIENT
+    with _LLM_CLIENT_LOCK:
+        if _LLM_CLIENT is not None:
+            return _LLM_CLIENT
+        from openai import OpenAI
+        _LLM_CLIENT = OpenAI(
+            base_url=CARD_READER_LLM_BASE_URL,
+            api_key=CARD_READER_LLM_API_KEY,
+            timeout=timeout,
+        )
+        return _LLM_CLIENT
+
+
+def _image_data_url(image_bytes: bytes) -> str:
+    """Encode raw image bytes as a base64 data URL for the OpenAI vision API.
+
+    The MIME subtype is inferred from the magic bytes so the server
+    sees the correct ``image/{png,jpeg,gif,webp}`` declaration. Falls
+    back to ``image/png`` for unrecognised formats — most servers will
+    sniff and decode anyway, but the declared type lets fast-path
+    decoders skip detection.
+    """
+    import base64
+
+    if image_bytes[:8] == b"\x89PNG\r\n\x1a\n":
+        mime = "image/png"
+    elif image_bytes[:3] == b"\xff\xd8\xff":
+        mime = "image/jpeg"
+    elif image_bytes[:6] in (b"GIF87a", b"GIF89a"):
+        mime = "image/gif"
+    elif image_bytes[:4] == b"RIFF" and image_bytes[8:12] == b"WEBP":
+        mime = "image/webp"
+    else:
+        mime = "image/png"
+    b64 = base64.b64encode(image_bytes).decode()
+    return f"data:{mime};base64,{b64}"
+
+
 def _stream_llm(messages: list[dict], *, label: str = "extraction") -> str:
-    """Stream a chat completion from Ollama and return the full response text.
+    """Stream a chat completion from the LLM server and return the full response.
 
     When ``CARD_READER_STREAM_TO_CONSOLE=1`` is set in the environment,
     each response chunk is also written to stderr as it arrives, so the
@@ -545,55 +621,80 @@ def _stream_llm(messages: list[dict], *, label: str = "extraction") -> str:
         in ("1", "true", "yes")
     )
 
-    payload = {
-        "model": CARD_READER_EXTRACTION_MODEL,
-        "messages": messages,
-        "stream": True,
-        "think": False,
-        "num_keep": 0,
-    }
-
     if stream_to_console:
-        sys.stderr.write(f"ollama ({label})> ")
+        sys.stderr.write(f"llm ({label})> ")
         sys.stderr.flush()
 
     chunks: list[str] = []
-    metadata: dict = {}
+    prompt_tokens = 0
+    output_tokens = 0
+    in_reasoning = False  # tracks whether the prior token was reasoning,
+                          # so we can flip the dim ANSI style only on transitions
+    reasoning_chars = 0
 
-    with httpx.Client(base_url=CARD_READER_OLLAMA_HOST, timeout=300) as client:
-        with client.stream("POST", "/api/chat", json=payload) as resp:
-            resp.raise_for_status()
-            for line in resp.iter_lines():
-                if not line.strip():
-                    continue
-                data = json.loads(line)
-                if data.get("done"):
-                    metadata = data
-                else:
-                    token = data.get("message", {}).get("content", "")
-                    if token:
-                        chunks.append(token)
-                        if stream_to_console:
-                            sys.stderr.write(token)
-                            sys.stderr.flush()
+    stream = _get_llm_client().chat.completions.create(
+        model=CARD_READER_EXTRACTION_MODEL,
+        messages=messages,
+        stream=True,
+        stream_options={"include_usage": True},
+        extra_body=_NO_THINK_EXTRA_BODY,
+    )
+    for event in stream:
+        if event.usage is not None:
+            prompt_tokens = event.usage.prompt_tokens or 0
+            output_tokens = event.usage.completion_tokens or 0
+        if not event.choices:
+            continue
+        delta = event.choices[0].delta
+        # ``reasoning_content`` is a non-standard field that vLLM/sglang
+        # emit for hybrid-reasoning models (Qwen3, DeepSeek-R1, gemma4
+        # thinking variants). It carries the model's chain-of-thought
+        # tokens — separate from ``content`` which is the final answer.
+        # We surface it live so the user can see the model is working,
+        # but we never include it in the returned text (the parsers
+        # operate on the answer, not the thinking).
+        reasoning = (delta.model_extra or {}).get("reasoning_content") or ""
+        token = delta.content or ""
+        if reasoning and stream_to_console:
+            if not in_reasoning:
+                # \033[2m = dim/faint; \033[0m resets. Toggling on
+                # transitions (rather than wrapping every chunk) keeps
+                # the escape-sequence overhead low and renders correctly
+                # in terminals that handle SGR statefully.
+                sys.stderr.write("\033[2m")
+                in_reasoning = True
+            sys.stderr.write(reasoning)
+            sys.stderr.flush()
+            reasoning_chars += len(reasoning)
+        if token:
+            chunks.append(token)
+            if stream_to_console:
+                if in_reasoning:
+                    sys.stderr.write("\033[0m")
+                    in_reasoning = False
+                sys.stderr.write(token)
+                sys.stderr.flush()
 
     if stream_to_console:
+        if in_reasoning:
+            sys.stderr.write("\033[0m")
         sys.stderr.write("\n")
         sys.stderr.flush()
 
     full_text = "".join(chunks)
-
-    prompt_tokens = metadata.get("prompt_eval_count", 0)
-    output_tokens = metadata.get("eval_count", 0)
     total_tokens = prompt_tokens + output_tokens
     if prompt_tokens or output_tokens:
         logger.info(
-            "Ollama %s complete: %d prompt tokens + %d output tokens = %d total "
-            "(%d response chars)",
-            label, prompt_tokens, output_tokens, total_tokens, len(full_text),
+            "LLM %s complete: %d prompt tokens + %d output tokens = %d total "
+            "(%d response chars, %d reasoning chars streamed)",
+            label, prompt_tokens, output_tokens, total_tokens,
+            len(full_text), reasoning_chars,
         )
     else:
-        logger.info("Ollama %s complete (%d response chars)", label, len(full_text))
+        logger.info(
+            "LLM %s complete (%d response chars, %d reasoning chars streamed)",
+            label, len(full_text), reasoning_chars,
+        )
 
     return full_text
 
@@ -836,6 +937,100 @@ def _is_pdf(content: bytes) -> bool:
     return content[:5] == b"%PDF-"
 
 
+class NotAPropertyCardError(ValueError):
+    """Raised when the URL/content is clearly not a property-card page.
+
+    Intended for cases where there is no extractable property data — e.g.
+    a GIS service endpoint (WMS / WFS / GeoServer / ArcGIS MapServer), a
+    raw XML/JSON API response, or a bare image with no HTML wrapper. The
+    pipeline raises this BEFORE the expensive OCR + LLM passes, so the
+    caller sees a clear signal instead of an empty extraction at the end
+    of a 30-second pipeline.
+    """
+
+
+# URL paths that indicate a GIS service endpoint rather than a property
+# card. These services return WMS/WFS XML capabilities documents, raw
+# map tiles, or feature JSON — none of which have property data the
+# pipeline can extract. Match on path only (not host) so we don't
+# accidentally block a county whose hostname coincidentally contains
+# one of these substrings.
+_NON_CARD_URL_PATH_RE = re.compile(
+    r"/(?:"
+    r"geoserver|"
+    r"arcgis/(?:rest|services)|"
+    r"mapserver|featureserver|imageserver|"
+    r"wms|wfs|wcs|wmts"
+    r")(?:[/?]|$)",
+    re.IGNORECASE,
+)
+
+# Content-sniff signatures for non-card responses. Match against the
+# first ~512 bytes (after stripping leading whitespace).
+_NON_CARD_CONTENT_SIGNATURES: tuple[bytes, ...] = (
+    b"<?xml",
+    b"<wms_capabilities",
+    b"<wfs_capabilities",
+    b"<wcs_capabilities",
+    b"<servicedescription",
+    b"<arcgis_rest_endpoint",
+    b"<ogc:",
+    b"<soap:",
+    b"<soapenv:",
+)
+
+
+def _looks_like_xml_service_response(content: bytes) -> bool:
+    """True if the bytes begin with an XML / SOAP / GIS-service signature."""
+    head = content.lstrip()[:512].lower()
+    return any(head.startswith(sig) for sig in _NON_CARD_CONTENT_SIGNATURES)
+
+
+def _looks_like_html(content: bytes) -> bool:
+    """True if the bytes look like HTML (not an XML/SOAP envelope)."""
+    head = content.lstrip()[:512].lower()
+    if head.startswith(b"<!doctype html") or head.startswith(b"<html"):
+        return True
+    # Permissive fallback: any tag that isn't an XML/SOAP signature.
+    return head.startswith(b"<") and not _looks_like_xml_service_response(content)
+
+
+def _check_is_property_card(url: str, content: bytes) -> None:
+    """Raise NotAPropertyCardError if the URL/content is clearly not a card.
+
+    Cheap pre-flight check applied right after download, before the
+    expensive HTML→PDF conversion + OCR. Catches common dead-ends:
+
+    - GIS service endpoints in the URL (``/geoserver/``, ``/wms``,
+      ``/arcgis/services/...``)
+    - XML / SOAP / GIS-capabilities responses in the body
+    - Bare raster images with no HTML wrapper (a single tile from a
+      map server, not a card-scan page)
+
+    Anything that smells like a real PDF or HTML page falls through.
+    """
+    if _is_pdf(content):
+        return
+
+    if _NON_CARD_URL_PATH_RE.search(url):
+        raise NotAPropertyCardError(
+            f"URL looks like a GIS service endpoint, not a property card: {url}"
+        )
+
+    if _looks_like_xml_service_response(content):
+        raise NotAPropertyCardError(
+            f"Response is XML/SOAP/GIS-capabilities, not a property card: {url}"
+        )
+
+    if not _looks_like_html(content):
+        # Raw image with no HTML wrapper, or some other binary that's
+        # neither PDF nor HTML.
+        raise NotAPropertyCardError(
+            f"Response is neither PDF nor HTML, cannot extract a card: {url} "
+            f"(first bytes: {content[:32]!r})"
+        )
+
+
 _SCAN_IMG_EXT_RE = re.compile(r"\.(jpe?g|png|tiff?)(\?|$)", re.IGNORECASE)
 # Filename / URL substrings that mark an <img> as branding/chrome (a
 # county logo, navigation icon, layout spacer) rather than a property-
@@ -995,14 +1190,21 @@ def _html_to_pdf(html: bytes, url: str) -> bytes:
         "load-error-handling": "ignore",
         "load-media-error-handling": "ignore",
         "quiet": "",
-        # JavaScript on assessor sites tends to HIDE content rather than
-        # add it: jQuery UI tabs collapse extra panels (Stafford County
-        # VA's "Floor Areas" / "Exterior Features" tabs), inline-style
-        # injectors set display:none on detail rows, etc. Property data
-        # is universally server-rendered into the initial HTML, so
-        # disabling JS reliably exposes more content and never hides
-        # any. Also speeds up conversion (no javascript-delay wait).
-        "disable-javascript": "",
+        # Some assessor sites (Stafford County VA's PublicAccessNow
+        # cards, Tyler/Aumentum-rendered pages) populate the value-
+        # history / sales-history tables via on-load JavaScript. With
+        # JS disabled those tables render as just headers — the actual
+        # numbers never appear in the PDF, so the LLM has nothing to
+        # extract. Leaving JS enabled costs a couple of seconds of
+        # render time but keeps every fact reachable. The tabbed
+        # detail panels (Floor Areas / Exterior Features) remain in
+        # the rendered flow because wkhtmltopdf prints the full
+        # document, not just the active tab.
+        # Stafford's value-history table populates via $.ajax with an
+        # observed completion time around 1.2-1.8s. 2000ms races; 4000ms
+        # has been stable in repeated runs while still keeping total
+        # render time under what most callers care about.
+        "javascript-delay": "4000",
     }
     return pdfkit.from_string(html_str, False, options=options)
 
@@ -1029,6 +1231,8 @@ def download_pdf(state: AgentState) -> dict:
             resp = client.get(url)
             resp.raise_for_status()
         content = resp.content
+
+    _check_is_property_card(state["pdf_url"], content)
 
     if not _is_pdf(content):
         content = _html_to_pdf(content, state["pdf_url"])
@@ -1519,41 +1723,43 @@ def extract_pdf_and_photos(state: AgentState) -> dict:
 def _is_property_photo(image_bytes: bytes) -> bool:
     """Ask the vision model whether an image is a photo of a property.
 
-    Uses CARD_READER_PHOTO_CLASSIFICATION_MODEL (a lightweight vision model) via Ollama
-    with an image token budget of 70 to keep classification fast.
+    Uses CARD_READER_PHOTO_CLASSIFICATION_MODEL (a lightweight vision model)
+    via the OpenAI-compatible chat-completions endpoint.
 
     Returns True for photographs of buildings, houses, structures, or land/lots.
     Returns False for sketches, floorplans, maps, logos, signatures, charts, etc.
     """
-    import base64
-
-    b64 = base64.b64encode(image_bytes).decode()
-    payload = {
-        "num_keep": 0,
-        "model": CARD_READER_PHOTO_CLASSIFICATION_MODEL,
-        "messages": [{
-            "role": "user",
-            "content": (
-                "Is this a PHOTOGRAPH of a property, building, house, "
-                "structure, or land/lot? Sketches, floorplans, maps, "
-                "diagrams, logos, and charts are NOT photographs. "
-                "Answer only YES or NO."
-            ),
-            "images": [b64],
-        }],
-        "stream": False,
-        "think": False,
-    }
+    messages = [{
+        "role": "user",
+        "content": [
+            {
+                "type": "text",
+                "text": (
+                    "Is this a PHOTOGRAPH of a property, building, house, "
+                    "structure, or land/lot? Sketches, floorplans, maps, "
+                    "diagrams, logos, and charts are NOT photographs. "
+                    "Answer only YES or NO."
+                ),
+            },
+            {
+                "type": "image_url",
+                "image_url": {"url": _image_data_url(image_bytes)},
+            },
+        ],
+    }]
 
     try:
-        with httpx.Client(base_url=CARD_READER_OLLAMA_HOST, timeout=60) as client:
-            resp = client.post("/api/chat", json=payload)
-            resp.raise_for_status()
-            answer = resp.json().get("message", {}).get("content", "").strip().upper()
-            is_photo = answer.startswith("YES")
-            logger.info("Photo classification (%s): %r -> %s",
-                       CARD_READER_PHOTO_CLASSIFICATION_MODEL, answer, is_photo)
-            return is_photo
+        resp = _get_llm_client(timeout=60).chat.completions.create(
+            model=CARD_READER_PHOTO_CLASSIFICATION_MODEL,
+            messages=messages,
+            stream=False,
+            extra_body=_NO_THINK_EXTRA_BODY,
+        )
+        answer = (resp.choices[0].message.content or "").strip().upper()
+        is_photo = answer.startswith("YES")
+        logger.info("Photo classification (%s): %r -> %s",
+                   CARD_READER_PHOTO_CLASSIFICATION_MODEL, answer, is_photo)
+        return is_photo
     except Exception as e:
         logger.warning("Photo classification failed (%s); assuming not a property photo", e)
         return False
@@ -1871,8 +2077,6 @@ def fill_from_photo(data: dict, image_bytes: bytes) -> dict:
     (building style, exterior materials, visible features, etc.). Fields
     already populated in *data* are never overwritten.
     """
-    import base64
-
     missing = PHOTO_INFERABLE_FIELDS - set(data.keys())
     if not missing:
         logger.info("No photo-inferable fields missing; skipping photo analysis")
@@ -1881,27 +2085,31 @@ def fill_from_photo(data: dict, image_bytes: bytes) -> dict:
     field_descriptions = "\n".join(f"    {f}" for f in sorted(missing))
     prompt = PHOTO_ANALYSIS_PROMPT.format(missing_fields=field_descriptions)
 
-    b64 = base64.b64encode(image_bytes).decode()
     logger.info("Analyzing property photo for %d missing field(s)", len(missing))
 
     try:
-        payload = {
-            "model": CARD_READER_EXTRACTION_MODEL,
-            "messages": [{"role": "user", "content": prompt, "images": [b64]}],
-            "stream": False,
-            "think": False,
-            "num_keep": 0
-        }
-        with httpx.Client(base_url=CARD_READER_OLLAMA_HOST, timeout=300) as client:
-            resp = client.post("/api/chat", json=payload)
-            resp.raise_for_status()
-            result = resp.json()
-            full_text = result.get("message", {}).get("content", "")
-            prompt_tokens = result.get("prompt_eval_count", 0)
-            output_tokens = result.get("eval_count", 0)
+        resp = _get_llm_client().chat.completions.create(
+            model=CARD_READER_EXTRACTION_MODEL,
+            messages=[{
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": prompt},
+                    {
+                        "type": "image_url",
+                        "image_url": {"url": _image_data_url(image_bytes)},
+                    },
+                ],
+            }],
+            stream=False,
+            extra_body=_NO_THINK_EXTRA_BODY,
+        )
+        full_text = resp.choices[0].message.content or ""
+        if resp.usage is not None:
             logger.info(
-                "Ollama photo-analysis complete: %d prompt + %d output = %d total",
-                prompt_tokens, output_tokens, prompt_tokens + output_tokens,
+                "LLM photo-analysis complete: %d prompt + %d output = %d total",
+                resp.usage.prompt_tokens or 0,
+                resp.usage.completion_tokens or 0,
+                resp.usage.total_tokens or 0,
             )
         raw = _parse_json_response(full_text)
         new_fields = _coerce_types(raw)
@@ -1970,12 +2178,34 @@ def _post_extract_heatfuel(data: dict, text: str) -> dict:
     on separate lines (Richmond County VA) can still be read.
 
     Override (LLM emitted a non-canonical fuel like "ELECTRIC C-AIR"):
-    correct it. If the LLM already has a canonical fuel value, leave it
-    alone — the LLM has full document context and the wide window risks
-    a false positive.
+    correct it. If the LLM already has a canonical fuel value AND the
+    "Heat Fuel" label is followed CLOSELY by a DIFFERENT canonical
+    value in the OCR text, override — the labelled card cell is the
+    authoritative source. The narrow 60-char window keeps this from
+    firing on cards where a stray "GAS RANGE" / "GAS FIREPLACE"
+    appears far from any heat-fuel label.
     """
     existing = data.get("heatfuel")
-    if isinstance(existing, str) and existing.strip().upper() in _CANONICAL_HEATFUEL_VALUES:
+    existing_canonical = (
+        isinstance(existing, str)
+        and existing.strip().upper() in _CANONICAL_HEATFUEL_VALUES
+    )
+    if existing_canonical:
+        # Tight-window override: only correct when the explicit
+        # "Heat Fuel" cell value disagrees with the LLM. The window
+        # is narrow (~60 chars) so we don't accidentally pick up a
+        # nearby fireplace fuel.
+        for m in _HEATFUEL_LABEL_RE.finditer(text):
+            tight_window = text[m.end() : m.end() + 60].upper()
+            for pattern, canonical in _HEATFUEL_TOKEN_MAP:
+                if re.search(rf"\b{pattern}\b", tight_window) and canonical != existing.strip().upper():
+                    logger.warning(
+                        "heatfuel overridden from explicit label: LLM said %r, "
+                        "%s label says %s",
+                        existing, m.group(0).strip(), canonical,
+                    )
+                    data["heatfuel"] = canonical
+                    return data
         return data
 
     for m in _HEATFUEL_LABEL_RE.finditer(text):
@@ -2011,7 +2241,11 @@ _ROOF_STYLE_TOKENS: tuple[tuple[str, str], ...] = (
     (r"SALTBOX", "SALTBOX"),
 )
 _ROOF_COVER_TOKENS: tuple[tuple[str, str], ...] = (
-    (r"COMP\s*SHGLS?", "COMPOSITION SHINGLES"),
+    # Cover the common assessor-card abbreviations: COMP SH, COMP SHG,
+    # COMP SHGL, COMP SHGLS, COMP SHINGLE(S). The trailing optional
+    # "TO 235#" / "30YR" / etc. is matched generously by the loose
+    # word boundary, but we don't try to capture spec text.
+    (r"COMP\s*(?:SHINGLES?|SHGLS?|SHGL?|SH(?!\w))", "COMPOSITION SHINGLES"),
     (r"COMP(?:OSITION)?\s*SHINGLES?", "COMPOSITION SHINGLES"),
     (r"ASPHALT\s*SHINGLES?", "ASPHALT SHINGLES"),
     (r"ASPHALT", "ASPHALT"),
@@ -2023,6 +2257,11 @@ _ROOF_COVER_TOKENS: tuple[tuple[str, str], ...] = (
     (r"TILE", "TILE"),
     (r"RUBBER", "RUBBER"),
     (r"BUILT\s*UP", "BUILT UP"),
+    # Last-resort: bare SHINGLES with no material prefix. Some county
+    # cards (Henry County VA InteractiveGIS) print "Roof Cover SHINGLES"
+    # without specifying composition / asphalt / wood. Listed last so
+    # the more specific prefixed patterns above win first.
+    (r"SHINGLES?", "SHINGLES"),
 )
 _ROOF_LABEL_RE = re.compile(
     r"\bROOF\s*(?:TYPE\s*/\s*MATERIAL|TYPE|MATERIAL|STYLE|COVER)\b",
@@ -2130,6 +2369,15 @@ _ZONING_CODE_RE = re.compile(
 _ZONING_BLOCKLIST = {
     "CLASS", "CODE", "DESC", "DESCRIPTION",
 }
+# Plain-word zoning values used by some county cards in lieu of (or
+# adjacent to) a letter-digit code — e.g. Charles City County VA prints
+# "Zoning: AGRICULTURAL" with no separate "A-1" classification. Used as
+# a last-resort fallback when no letter-digit code is found.
+_ZONING_PLAIN_WORDS_RE = re.compile(
+    r"\b(?:AGRICULTURAL|RESIDENTIAL|COMMERCIAL|INDUSTRIAL|FORESTRY|"
+    r"MIXED\s*USE|CONSERVATION|RECREATIONAL|OPEN\s*SPACE)\b",
+    re.IGNORECASE,
+)
 
 
 def _post_extract_zoning(data: dict, text: str) -> dict:
@@ -2143,6 +2391,10 @@ def _post_extract_zoning(data: dict, text: str) -> dict:
     Search window is wide (~150 chars) because grid-style cards print
     label rows and value rows on separate lines, with the zoning value
     several columns down the value row.
+
+    If no letter-digit code is found in the window, fall back to a
+    plain-word zoning value (AGRICULTURAL, RESIDENTIAL, etc.) — some
+    counties (Charles City VA) only print the descriptive word.
     """
     if data.get("zoningcode"):
         return data
@@ -2157,6 +2409,14 @@ def _post_extract_zoning(data: dict, text: str) -> dict:
         data["zoningcode"] = candidate
         logger.info("zoningcode recovered from ZONING label: %s", candidate)
         return data
+    pm = _ZONING_PLAIN_WORDS_RE.search(region)
+    if pm:
+        candidate = re.sub(r"\s+", " ", pm.group(0).strip().upper())
+        data["zoningcode"] = candidate
+        logger.info(
+            "zoningcode recovered from ZONING label (plain word): %s",
+            candidate,
+        )
     return data
 
 
@@ -2254,10 +2514,209 @@ _NON_ATTIC_VALUES = {
     "DRY WALL", "DRYWALL", "PLASTER", "PANELING",
 }
 _NON_EXTWALL_VALUES = {
-    "COMP", "COMP SHGLS", "COMP SHINGLES", "COMPOSITION SHINGLES",
+    "COMP", "COMP SH", "COMP SHG", "COMP SHGL", "COMP SHGLS",
+    "COMP SHINGLES", "COMPOSITION SHINGLES", "SHINGLES", "SHINGLE",
+    "SHGL", "SHGLS",
     "ASPHALT SHINGLES", "ASPHALT", "METAL SHINGLES", "TILE", "SLATE",
-    "RUBBER", "GABLE", "HIP", "FLAT", "GAMBREL", "MANSARD",
+    "RUBBER", "GABLE", "HIP", "FLAT", "GAMBREL", "MANSARD", "SHED",
 }
+
+
+# Canonical exterior-wall materials. Order matters: longer/more specific
+# patterns first so HARDIPLANK isn't shortened to PLANK, and ALUMINUM
+# SIDING beats a bare ALUMINUM that could accidentally match adjacent
+# inventory text.
+_EXTWALL_TOKENS: tuple[tuple[str, str], ...] = (
+    (r"HARDI(?:PLANK|BOARD)?\s*(?:SIDING)?", "HARDIPLANK"),
+    (r"FIBER\s*CEMENT(?:\s*SIDING)?", "FIBER CEMENT"),
+    (r"VINYL\s*SIDING", "VINYL"),
+    (r"ALUMINUM\s*SIDING", "ALUMINUM"),
+    (r"WOOD\s*SIDING", "WOOD"),
+    (r"BRICK\s*VENEER", "BRICK"),
+    (r"STONE\s*VENEER", "STONE"),
+    (r"BRICK", "BRICK"),
+    (r"STUCCO", "STUCCO"),
+    (r"VINYL", "VINYL"),
+    (r"ALUMINUM", "ALUMINUM"),
+    (r"LOG\s*(?:SOLID|HOME)?", "LOG"),
+    (r"FRAME", "FRAME"),
+    (r"BLOCK", "BLOCK"),
+    (r"STONE", "STONE"),
+    (r"CONCRETE", "CONCRETE"),
+    (r"METAL\s*SIDING", "METAL"),
+)
+# Labels on assessor cards that introduce the exterior-wall value.
+# Matched as a label before scanning a small window for a material token.
+_EXTWALL_LABEL_RE = re.compile(
+    r"\b(?:exterior\s*(?:walls?|cover|finish)|ext\s*walls?|"
+    r"wall\s*type|siding\s*type|primary\s*siding)\b\s*[:\-]?",
+    re.IGNORECASE,
+)
+_EXTWALL_VALUE_WINDOW = 80
+
+
+# Building-square-footage labels in priority order. The first label
+# that yields a plausible integer value wins. Order matches the
+# preference rule in the extraction prompt: a "Living Area" /
+# "Heated SF" line beats a generic "Total Area" line.
+_BLDGSQFT_LABELS: tuple[str, ...] = (
+    r"total\s+living\s+area",
+    r"living\s+area",
+    r"heated\s+sf",
+    r"heated\s+area",
+    r"finished\s+area",
+    r"gross\s+living\s+area",
+    r"main\s+area",
+    r"total\s+square\s+foot(?:age)?",
+    r"total\s+area",
+)
+# Integer of 3-5 digits with optional thousands-comma. Strictly an
+# integer — building sqft is never fractional.
+_BLDGSQFT_VALUE_RE = re.compile(r"\b(\d{1,2}[,]?\d{3}|\d{3,5})\b")
+_BLDGSQFT_VALUE_WINDOW = 80
+
+
+def _post_extract_bldgsqft(data: dict, text: str) -> dict:
+    """Recover bldgsqft from explicit area labels when the LLM drops it.
+
+    On HTML-rendered cards (Stafford County VA) the heated-area row is
+    "Total Area\n1,050 1,050" — value on the next line, doubled. The
+    chunked-CSV extractor occasionally aligns this into a different
+    slot or omits it entirely. The label-anchored fallback walks the
+    common heated-area labels in preference order and picks the first
+    plausible integer.
+    """
+    existing = data.get("bldgsqft")
+    if isinstance(existing, int) and existing > 0:
+        return data
+
+    for label in _BLDGSQFT_LABELS:
+        label_re = re.compile(rf"\b{label}\b\s*[:=\-]?", re.IGNORECASE)
+        for m in label_re.finditer(text):
+            window = text[m.end() : m.end() + _BLDGSQFT_VALUE_WINDOW]
+            cm = _BLDGSQFT_VALUE_RE.search(window)
+            if not cm:
+                continue
+            try:
+                value = int(cm.group(1).replace(",", ""))
+            except ValueError:
+                continue
+            # Sanity: residential dwellings are typically 200 - 30000 sqft.
+            if 200 <= value <= 50000:
+                data["bldgsqft"] = value
+                logger.info(
+                    "bldgsqft recovered from %s label: %s",
+                    m.group(0).strip(), value,
+                )
+                return data
+    return data
+
+
+# Match an explicit "Acres" / "Acreage" / "Tax Acres" / "Total Acres"
+# label. Used by the taxacres recovery to locate the numeric value
+# that follows.
+_TAXACRES_LABEL_RE = re.compile(
+    r"\b(?:total\s+acres|tax\s+acres|deed(?:ed)?\s+acres|"
+    r"acres?(?:[\s/]*plat)?|acreage)\b\s*[:=\-]?",
+    re.IGNORECASE,
+)
+# Decimal acres value: at least one digit, a decimal point, at least
+# one fractional digit. Plain integers are rejected — they're more
+# often counts (lot #, vision ID, year, dollar amount) than acreage.
+_TAXACRES_VALUE_RE = re.compile(r"\b(\d{1,4}\.\d{1,4})\b")
+_TAXACRES_VALUE_WINDOW = 120
+
+
+def _post_extract_taxacres(data: dict, text: str) -> dict:
+    """Recover taxacres from an explicit ACRES / TOTAL ACRES label.
+
+    On column-style cards (Henry County VA InteractiveGIS) the "Acres"
+    column header sits on a different line from the value, and the
+    chunked-CSV extractor mis-aligns the cell or drops it entirely. A
+    label-anchored scan that walks ~120 chars forward looking for the
+    first decimal token reliably catches these. Plain-integer matches
+    are rejected — almost no real assessor card prints acreage as a
+    bare integer, while ZIP codes, vision IDs, and unit counts are
+    full of them.
+    """
+    existing = data.get("taxacres")
+    if isinstance(existing, (int, float)) and existing > 0:
+        return data
+
+    for m in _TAXACRES_LABEL_RE.finditer(text):
+        window = text[m.end() : m.end() + _TAXACRES_VALUE_WINDOW]
+        cm = _TAXACRES_VALUE_RE.search(window)
+        if not cm:
+            continue
+        try:
+            value = float(cm.group(1))
+        except ValueError:
+            continue
+        # Sanity: typical residential parcels are 0.01 - 1000 ac. Anything
+        # outside that is almost certainly a different number (a price, a
+        # square-footage, or OCR garbage).
+        if 0.01 <= value <= 10000.0:
+            data["taxacres"] = value
+            logger.info(
+                "taxacres recovered from %s label: %s",
+                m.group(0).strip(), value,
+            )
+            return data
+    return data
+
+
+# Words that, if they immediately follow a candidate material token,
+# mean the token is part of an adjacent LABEL ("Frame Type", "Vinyl
+# Siding Type"), not a value. Used to suppress false positives on
+# column-aligned cards (Wythe County VA) where labels and values are
+# rendered in separate text regions.
+_EXTWALL_LABEL_SUFFIXES = re.compile(
+    r"\s+(?:type|system|class|code|cover|finish)\b",
+    re.IGNORECASE,
+)
+
+
+def _post_extract_extwall(data: dict, text: str) -> dict:
+    """Recover extwall from an explicit 'Exterior Wall' / 'Exterior Cover' label.
+
+    The chunked-CSV extractor frequently drops extwall when other
+    materials (foundation BRICK, interior DRYWALL) sit in the same
+    column block — the LLM picks the wrong row's value or omits it.
+    Cards reliably print the wall material next to a label like
+    "Exterior Walls", "Exterior Cover", "Wall Type", or "Siding Type",
+    so a label-anchored fallback is much safer than what the LLM
+    guesses from a column-shifted row.
+    """
+    existing = data.get("extwall")
+    if isinstance(existing, str) and existing.strip():
+        # Already populated and not in the misplacement-blocklist —
+        # _strip_misplaced_struct_values runs after us and will discard
+        # an obviously-wrong value, so leave it alone here.
+        return data
+
+    for m in _EXTWALL_LABEL_RE.finditer(text):
+        window = text[m.end() : m.end() + _EXTWALL_VALUE_WINDOW]
+        for pattern, canonical in _EXTWALL_TOKENS:
+            cm = re.search(rf"\b{pattern}\b", window, re.IGNORECASE)
+            if not cm:
+                continue
+            # Reject when the matched token is the leading word of a
+            # nearby LABEL ("Frame Type", "Siding Type"). On
+            # column-aligned cards (Wythe County VA) the row labels
+            # appear in a stacked column with values in a separate
+            # region — picking a label word as the value gives the
+            # wrong answer. Real values aren't followed by "Type" /
+            # "System" / "Cover".
+            tail = window[cm.end() : cm.end() + 16]
+            if _EXTWALL_LABEL_SUFFIXES.match(tail):
+                continue
+            data["extwall"] = canonical
+            logger.info(
+                "extwall recovered from %s label: %s",
+                m.group(0).strip(), canonical,
+            )
+            return data
+    return data
 
 
 def _strip_misplaced_struct_values(data: dict) -> dict:
@@ -2278,11 +2737,22 @@ def _strip_misplaced_struct_values(data: dict) -> dict:
         del data["attic"]
 
     extwall = data.get("extwall")
-    if isinstance(extwall, str) and extwall.strip().upper() in _NON_EXTWALL_VALUES:
-        logger.info(
-            "extwall value %r looks like a roof cover/style; dropping", extwall,
-        )
-        del data["extwall"]
+    if isinstance(extwall, str):
+        clean = extwall.strip().upper()
+        if clean in _NON_EXTWALL_VALUES:
+            logger.info(
+                "extwall value %r looks like a roof cover/style; dropping", extwall,
+            )
+            del data["extwall"]
+        elif len(clean) <= 2 or clean.replace(",", "").replace(".", "").isdigit():
+            # Single-character or digit-only values are OCR / column-shift
+            # artifacts ("1", "0", "2.5") — never a real wall material.
+            # Drop so _post_extract_extwall can recover a real value.
+            logger.info(
+                "extwall value %r is too short or numeric; dropping",
+                extwall,
+            )
+            del data["extwall"]
 
     return data
 
@@ -2344,6 +2814,158 @@ def _infer_heating_from_central_air(data: dict, text: str) -> dict:
     return data
 
 
+# Five-digit ZIP code prefix → USPS state abbreviation. Built from the
+# USPS prefix table; covers every US state + DC. Used as a last-resort
+# fallback when a state field is missing but the matching ZIP is
+# present (typical of poorly-OCR'd scan cards where the state token
+# gets dropped from the address line).
+_ZIP_PREFIX_TO_STATE: dict[str, str] = {
+    **{f"{p:03d}": "MA" for p in (*range(10, 28),)},
+    **{f"{p:03d}": "RI" for p in range(28, 30)},
+    **{f"{p:03d}": "NH" for p in range(30, 39)},
+    **{f"{p:03d}": "ME" for p in range(39, 50)},
+    **{f"{p:03d}": "VT" for p in range(50, 60)},
+    **{f"{p:03d}": "MA" for p in range(60, 1)},  # filler — handled above
+    **{f"{p:03d}": "CT" for p in range(60, 70)},
+    **{f"{p:03d}": "NJ" for p in range(70, 90)},
+    **{f"{p:03d}": "AE" for p in (90, 91, 92, 93, 94, 95, 96, 97, 98)},  # APO/FPO Europe
+    **{f"{p:03d}": "NY" for p in range(100, 150)},
+    **{f"{p:03d}": "PA" for p in range(150, 197)},
+    **{f"{p:03d}": "DE" for p in range(197, 200)},
+    **{f"{p:03d}": "DC" for p in range(200, 206)},
+    **{f"{p:03d}": "MD" for p in range(206, 220)},
+    **{f"{p:03d}": "VA" for p in range(220, 247)},
+    **{f"{p:03d}": "WV" for p in range(247, 269)},
+    **{f"{p:03d}": "NC" for p in range(270, 290)},
+    **{f"{p:03d}": "SC" for p in range(290, 300)},
+    **{f"{p:03d}": "GA" for p in range(300, 320)},
+    **{f"{p:03d}": "FL" for p in range(320, 350)},
+    **{f"{p:03d}": "AL" for p in range(350, 370)},
+    **{f"{p:03d}": "TN" for p in range(370, 386)},
+    **{f"{p:03d}": "MS" for p in range(386, 400)},
+    **{f"{p:03d}": "KY" for p in range(400, 428)},
+    **{f"{p:03d}": "OH" for p in range(430, 460)},
+    **{f"{p:03d}": "IN" for p in range(460, 480)},
+    **{f"{p:03d}": "MI" for p in range(480, 500)},
+    **{f"{p:03d}": "IA" for p in range(500, 529)},
+    **{f"{p:03d}": "WI" for p in range(530, 550)},
+    **{f"{p:03d}": "MN" for p in range(550, 568)},
+    **{f"{p:03d}": "SD" for p in range(570, 578)},
+    **{f"{p:03d}": "ND" for p in range(580, 589)},
+    **{f"{p:03d}": "MT" for p in range(590, 600)},
+    **{f"{p:03d}": "IL" for p in range(600, 630)},
+    **{f"{p:03d}": "MO" for p in range(630, 660)},
+    **{f"{p:03d}": "KS" for p in range(660, 680)},
+    **{f"{p:03d}": "NE" for p in range(680, 694)},
+    **{f"{p:03d}": "LA" for p in range(700, 715)},
+    **{f"{p:03d}": "AR" for p in range(716, 730)},
+    **{f"{p:03d}": "OK" for p in range(730, 750)},
+    **{f"{p:03d}": "TX" for p in (*range(750, 800), *range(885, 886))},
+    **{f"{p:03d}": "CO" for p in range(800, 817)},
+    **{f"{p:03d}": "WY" for p in range(820, 832)},
+    **{f"{p:03d}": "ID" for p in range(832, 839)},
+    **{f"{p:03d}": "UT" for p in range(840, 848)},
+    **{f"{p:03d}": "AZ" for p in range(850, 866)},
+    **{f"{p:03d}": "NM" for p in range(870, 885)},
+    **{f"{p:03d}": "NV" for p in range(889, 899)},
+    **{f"{p:03d}": "CA" for p in range(900, 962)},
+    **{f"{p:03d}": "HI" for p in range(967, 969)},
+    **{f"{p:03d}": "OR" for p in range(970, 980)},
+    **{f"{p:03d}": "WA" for p in range(980, 995)},
+    **{f"{p:03d}": "AK" for p in range(995, 1000)},
+}
+
+
+def _state_from_zip(zip_code) -> str | None:
+    """Return the USPS state abbreviation for a ZIP-code prefix, or None."""
+    if not isinstance(zip_code, str):
+        return None
+    digits = re.match(r"(\d{3})", zip_code.strip())
+    if not digits:
+        return None
+    return _ZIP_PREFIX_TO_STATE.get(digits.group(1))
+
+
+# Match an "X County, <state>" header — the city/county-name + state
+# pair counties print on every page. Captures the state token (full
+# name or 2-letter abbrev). Used to recover parcelstate on cards where
+# the physical-address line has only a street + ZIP and the LLM had
+# nothing to populate parcelstate from.
+_COUNTY_STATE_HEADER_RE = re.compile(
+    r"\b[A-Z][a-zA-Z]+(?:\s+[A-Z][a-zA-Z]+)*\s+County\s*[,]?\s*"
+    r"([A-Za-z][A-Za-z]+(?:\s+[A-Za-z]+)?)",
+    re.IGNORECASE,
+)
+# Long-form US state names → USPS 2-letter abbreviation. Lowercase keys
+# for case-insensitive lookup.
+_STATE_NAME_TO_ABBREV: dict[str, str] = {
+    "alabama": "AL", "alaska": "AK", "arizona": "AZ", "arkansas": "AR",
+    "california": "CA", "colorado": "CO", "connecticut": "CT",
+    "delaware": "DE", "florida": "FL", "georgia": "GA", "hawaii": "HI",
+    "idaho": "ID", "illinois": "IL", "indiana": "IN", "iowa": "IA",
+    "kansas": "KS", "kentucky": "KY", "louisiana": "LA", "maine": "ME",
+    "maryland": "MD", "massachusetts": "MA", "michigan": "MI",
+    "minnesota": "MN", "mississippi": "MS", "missouri": "MO",
+    "montana": "MT", "nebraska": "NE", "nevada": "NV",
+    "new hampshire": "NH", "new jersey": "NJ", "new mexico": "NM",
+    "new york": "NY", "north carolina": "NC", "north dakota": "ND",
+    "ohio": "OH", "oklahoma": "OK", "oregon": "OR", "pennsylvania": "PA",
+    "rhode island": "RI", "south carolina": "SC", "south dakota": "SD",
+    "tennessee": "TN", "texas": "TX", "utah": "UT", "vermont": "VT",
+    "virginia": "VA", "washington": "WA", "west virginia": "WV",
+    "wisconsin": "WI", "wyoming": "WY",
+    "district of columbia": "DC",
+}
+
+
+def _state_from_county_header(text: str) -> str | None:
+    """Return the state from an 'X County, <state>' header, or None."""
+    if not text:
+        return None
+    for m in _COUNTY_STATE_HEADER_RE.finditer(text):
+        candidate = m.group(1).strip().lower()
+        if candidate in _STATE_NAME_TO_ABBREV:
+            return _STATE_NAME_TO_ABBREV[candidate]
+        # 2-letter abbreviation appearing immediately after "County"
+        if len(candidate) == 2 and candidate.upper() in _STATE_NAME_TO_ABBREV.values():
+            return candidate.upper()
+    return None
+
+
+def _infer_state_from_zip(data: dict, text: str = "") -> dict:
+    """Fill missing parcelstate / ownerstate from any reliable signal.
+
+    Sources, tried in order:
+      1. Matching ZIP prefix (parcelzip → parcelstate, ownerzip → ownerstate).
+      2. "X County, <state>" header in the OCR text — covers cards
+         (Richmond County VA, etc.) whose physical-address line is
+         street-only and where the LLM had nothing to populate
+         parcelstate from. Only used as a fallback for parcelstate;
+         ownerstate is more reliably bound to ownerzip.
+    """
+    for state_field, zip_field in (
+        ("parcelstate", "parcelzip"),
+        ("ownerstate", "ownerzip"),
+    ):
+        existing = data.get(state_field)
+        if isinstance(existing, str) and existing.strip():
+            continue
+        inferred = _state_from_zip(data.get(zip_field))
+        if inferred:
+            data[state_field] = inferred
+            logger.info("%s inferred from %s: %s", state_field, zip_field, inferred)
+
+    if not data.get("parcelstate"):
+        inferred = _state_from_county_header(text)
+        if inferred:
+            data["parcelstate"] = inferred
+            logger.info(
+                "parcelstate inferred from 'X County, <state>' header: %s",
+                inferred,
+            )
+    return data
+
+
 def _drop_unverified_none(data: dict, text: str) -> dict:
     """Strip "NONE" string values that the OCR text doesn't actually contain.
 
@@ -2391,7 +3013,15 @@ def extract_data(state: AgentState) -> dict:
     data = _infer_heating_from_central_air(data, text)
     data = _post_extract_zoning(data, text)
     data = _post_extract_roof(data, text)
+    # Strip obviously-misplaced STRUCT values BEFORE the extwall
+    # recovery so that an LLM that fragmented a roof row into the
+    # extwall slot ("GABLE", "COMP SHGLS") doesn't block the
+    # text-driven recovery from a real "Exterior Walls" label.
     data = _strip_misplaced_struct_values(data)
+    data = _post_extract_extwall(data, text)
+    data = _post_extract_taxacres(data, text)
+    data = _post_extract_bldgsqft(data, text)
+    data = _infer_state_from_zip(data, text)
     data = _drop_unverified_none(data, text)
     logger.info("Extracted %d fields from PDF text", len(data))
     return {"property_data": data}
@@ -2420,11 +3050,19 @@ def _eager_warm_ocr_model() -> None:
         )
 
 
-# Module-level guard so the warm thread is started exactly once even if
-# the module gets re-imported (e.g. via importlib.reload). The truthy
-# check is read without a lock; the worst case is two threads briefly,
-# both of which serialise on _OCR_MODEL_LOCK inside _get_ocr_model.
-if os.environ.get("CARD_READER_NO_EAGER_WARM") != "1":
+# Skip the eager warm in spawn-children. _render_pages_with_pdfium spawns
+# short-lived subprocesses that re-import this module to call
+# _pdfium_render_worker — they never need the OCR model, but without
+# this gate each one would still kick off a full docTR load before
+# exiting (logs as a duplicate "Loading docTR OCR model" under the
+# parent actor's pid in Ray clusters). multiprocessing.parent_process()
+# is None only in the main process; in any spawn/fork child it returns
+# the parent Process handle.
+import multiprocessing as _mp
+if (
+    os.environ.get("CARD_READER_NO_EAGER_WARM") != "1"
+    and _mp.parent_process() is None
+):
     threading.Thread(
         target=_eager_warm_ocr_model,
         daemon=True,
