@@ -3,8 +3,21 @@ import logging
 import os
 import re
 import sys
+import tempfile
 import threading
 import warnings
+
+# matplotlib is pulled in transitively via docTR's visualization helpers
+# and tries to mkdir its cache at $HOME/.config/matplotlib at import
+# time. On Ray workers / sandboxed containers $HOME often points at a
+# read-only path baked from the submitting host (e.g. /mnt/big2/home/...
+# on a worker that can't see that volume), and the failed mkdir spams a
+# WARNING on every worker. Force the cache to a writable temp dir
+# BEFORE any import that might pull matplotlib in. Use setdefault so a
+# caller-supplied MPLCONFIGDIR still wins.
+os.environ.setdefault(
+    "MPLCONFIGDIR", os.path.join(tempfile.gettempdir(), "matplotlib"),
+)
 
 import httpx
 
@@ -1602,6 +1615,67 @@ def _render_pages_with_pdfium(content: bytes, page_indices: list[int]) -> list[b
         return future.result()
 
 
+def _dominant_page_image_bytes(doc, page_idx: int) -> bytes | None:
+    """Return raw bytes of a single embedded image that fills the page.
+
+    Used by :func:`_ocr_pdf` to short-circuit pdfium re-rasterisation on
+    pages that are *just* a wrapped scan image. Returns ``None`` unless
+    every condition holds:
+
+    - the page has at least one embedded raster image,
+    - the largest image's bbox covers ≥ 70% of the page area (so we
+      don't mistake a small inline figure for "the page"),
+    - the image has a real ``xref`` (inline images, xref==0, can't be
+      extracted with ``doc.extract_image`` so they fall through to the
+      pdfium path).
+
+    Returning the source bytes verbatim is the entire point — for
+    HTML-image-scan cards (Richmond County VA) the embedded image is
+    already at native scan resolution, and re-rendering the PDF page
+    around it through pdfium at scale=4 only inflates pixel count
+    without adding any detail. docTR happily accepts JPEG bytes via
+    ``DocumentFile.from_images``.
+    """
+    page = doc[page_idx]
+    infos = page.get_image_info(xrefs=True)
+    if not infos:
+        return None
+
+    page_w = max(page.rect.width, 1.0)
+    page_h = max(page.rect.height, 1.0)
+    page_area = page_w * page_h
+
+    # Sort largest-first by image pixel count; iterate so we can fall
+    # back to the next candidate if the top one has no xref (inline).
+    infos = sorted(
+        infos,
+        key=lambda i: i.get("width", 0) * i.get("height", 0),
+        reverse=True,
+    )
+    for info in infos:
+        bbox = info.get("bbox")
+        if not bbox:
+            continue
+        x0, y0, x1, y1 = bbox
+        bbox_area = max(x1 - x0, 0.0) * max(y1 - y0, 0.0)
+        if bbox_area < 0.70 * page_area:
+            return None  # top image doesn't dominate; bail
+
+        xref = info.get("xref", 0) or 0
+        if not xref:
+            continue  # inline image — try the next candidate
+
+        try:
+            extracted = doc.extract_image(xref)
+        except Exception:
+            return None
+        image_bytes = extracted.get("image") if isinstance(extracted, dict) else None
+        if image_bytes:
+            return image_bytes
+        return None
+    return None
+
+
 def _ocr_pdf(content: bytes) -> str:
     """Extract per-page text from the PDF, using OCR only where required.
 
@@ -1630,32 +1704,67 @@ def _ocr_pdf(content: bytes) -> str:
     doc = fitz.open(stream=content, filetype="pdf")
     page_texts: list[str | None] = []
     pages_needing_ocr: list[int] = []
+    # Pages whose OCR input we already have as native image bytes —
+    # no pdfium re-rasterisation needed.
+    pre_extracted: dict[int, bytes] = {}
 
     try:
         for i in range(len(doc)):
             native = (doc[i].get_text() or "").strip()
             if _is_native_text_useful(native):
                 page_texts.append(native)
-            else:
-                page_texts.append(None)
-                pages_needing_ocr.append(i)
+                continue
+
+            page_texts.append(None)
+            # If the page is dominated by a single embedded raster
+            # image (typical of HTML-image-scan cards like Richmond
+            # County VA, where _images_to_pdf wrapped a JPEG into a
+            # one-image PDF page), pull the source image bytes and
+            # hand them to docTR directly. This avoids the
+            # JPEG → PDF page → upsampled PNG round trip that
+            # _render_pages_with_pdfium would otherwise do — for
+            # native-resolution scans embedded into a same-size
+            # page, scale=4 inflates the OCR input by ~16× with
+            # zero added detail and dominates wall time.
+            page_image = _dominant_page_image_bytes(doc, i)
+            if page_image is not None:
+                pre_extracted[i] = page_image
+            pages_needing_ocr.append(i)
     finally:
         doc.close()
 
+    pages_to_render = [i for i in pages_needing_ocr if i not in pre_extracted]
     rendered_images: list[bytes] = (
-        _render_pages_with_pdfium(content, pages_needing_ocr)
-        if pages_needing_ocr
+        _render_pages_with_pdfium(content, pages_to_render)
+        if pages_to_render
         else []
     )
 
     native_count = len(page_texts) - len(pages_needing_ocr)
     if pages_needing_ocr:
-        logger.info(
-            "PDF text: %d/%d page(s) have a native text layer; OCRing the "
-            "remaining %d page(s) without one",
-            native_count, len(page_texts), len(pages_needing_ocr),
-        )
-        ocr_texts = _ocr_page_images(rendered_images)
+        if pre_extracted:
+            logger.info(
+                "PDF text: %d/%d page(s) have native text; %d page(s) need OCR "
+                "(%d via embedded image bytes, %d via pdfium render)",
+                native_count, len(page_texts), len(pages_needing_ocr),
+                len(pre_extracted), len(pages_to_render),
+            )
+        else:
+            logger.info(
+                "PDF text: %d/%d page(s) have a native text layer; OCRing the "
+                "remaining %d page(s) without one",
+                native_count, len(page_texts), len(pages_needing_ocr),
+            )
+        # Recombine pre-extracted bytes and freshly-rendered PNGs
+        # in original page order so docTR sees them in document order.
+        rendered_iter = iter(rendered_images)
+        ordered_images: list[bytes] = []
+        for idx in pages_needing_ocr:
+            if idx in pre_extracted:
+                ordered_images.append(pre_extracted[idx])
+            else:
+                ordered_images.append(next(rendered_iter))
+        ocr_texts = _ocr_page_images(ordered_images)
         for idx, text in zip(pages_needing_ocr, ocr_texts):
             page_texts[idx] = text
     else:
