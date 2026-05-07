@@ -1358,13 +1358,28 @@ def _get_ocr_model():
 
         try:
             from doctr.models import ocr_predictor
+            device = "cpu"
             try:
                 import torch
-                use_cuda = torch.cuda.is_available()
+                if torch.cuda.is_available():
+                    device = "cuda"
+                elif (
+                    getattr(torch.backends, "mps", None)
+                    and torch.backends.mps.is_available()
+                ):
+                    # Apple Silicon — MPS is torch's Metal-Performance-Shaders
+                    # backend. Honours CARD_READER_DISABLE_MPS=1 as an escape
+                    # hatch since some docTR ops have historically had
+                    # missing MPS kernels and silently fall back to CPU,
+                    # adding overhead instead of removing it.
+                    if os.environ.get("CARD_READER_DISABLE_MPS") != "1":
+                        device = "mps"
             except ImportError:
-                use_cuda = False
+                pass
 
-            device_label = "GPU/CUDA" if use_cuda else "CPU"
+            device_label = {
+                "cuda": "GPU/CUDA", "mps": "GPU/MPS", "cpu": "CPU",
+            }[device]
             logger.info(
                 "Loading docTR OCR model on %s (det=%s, reco=%s) "
                 "(first call: weight download + init)",
@@ -1376,14 +1391,52 @@ def _get_ocr_model():
                 pretrained=True,
                 assume_straight_pages=True,
             )
-            if use_cuda:
+            if device != "cpu":
                 try:
-                    model = model.cuda()
-                    logger.info("docTR predictor moved to CUDA")
+                    model = model.to(device)
+                    logger.info("docTR predictor moved to %s", device.upper())
                 except Exception as e:
-                    logger.warning(
-                        "Failed to move docTR predictor to CUDA (%s); staying on CPU", e,
+                    # OOM during .to() leaves the predictor in a mixed-
+                    # device state (some submodules on GPU, some on CPU)
+                    # which silently corrupts inference. Force every
+                    # parameter back to CPU and free whatever the partial
+                    # move allocated, then proceed on CPU. Catching
+                    # `Exception` (not just OutOfMemoryError) covers
+                    # CUDNN_STATUS_NOT_INITIALIZED / driver mismatches /
+                    # MPS missing-op errors with the same recovery.
+                    is_oom = (
+                        device == "cuda"
+                        and "torch" in sys.modules
+                        and isinstance(e, getattr(
+                            torch.cuda, "OutOfMemoryError", RuntimeError,
+                        ))
                     )
+                    logger.warning(
+                        "Failed to move docTR predictor to %s (%s); "
+                        "%sfalling back to CPU",
+                        device, e, "GPU OOM — " if is_oom else "",
+                    )
+                    try:
+                        model = model.to("cpu")
+                    except Exception as cpu_err:
+                        # Mixed-device cleanup itself failed — rebuild
+                        # the predictor from scratch on CPU.
+                        logger.warning(
+                            "CPU-fallback move failed (%s); "
+                            "rebuilding predictor on CPU", cpu_err,
+                        )
+                        model = ocr_predictor(
+                            det_arch=_OCR_DET_ARCH,
+                            reco_arch=_OCR_RECO_ARCH,
+                            pretrained=True,
+                            assume_straight_pages=True,
+                        )
+                    if device == "cuda":
+                        try:
+                            torch.cuda.empty_cache()
+                        except Exception:
+                            pass
+                    device = "cpu"
             _OCR_MODEL = model
             return _OCR_MODEL
         finally:
