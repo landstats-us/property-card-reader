@@ -22,8 +22,12 @@ pip install landrecords-card-reader[all]
 
 ### System dependencies
 
-- **Ollama** running locally or on a remote host with a text model loaded
-  (e.g. `gemma4:26b-a4b-it-q8_0`)
+- **An OpenAI-compatible chat-completions server** (Ollama, vLLM, sglang,
+  TGI, llama-server, OpenAI itself, …) reachable at
+  `CARD_READER_LLM_BASE_URL` with a text model loaded (e.g.
+  `gemma4:26b-a4b-it-q8_0`). The pipeline talks to it via the
+  `openai` Python SDK, so anything that speaks the
+  `/v1/chat/completions` shape works.
 - **wkhtmltopdf** for HTML→PDF conversion of property pages that aren't
   served as PDFs:
   ```bash
@@ -34,7 +38,10 @@ pip install landrecords-card-reader[all]
   ```
 
 OCR (docTR + PyTorch) ships as a Python dependency; the model weights
-(~100MB) are downloaded to `~/.cache/doctr/` on first call.
+(~100MB) are downloaded to `~/.cache/doctr/` on first call. The OCR
+predictor auto-selects CUDA, then Apple-Silicon MPS, then CPU. On GPU
+OOM it transparently falls back to CPU, and on NVIDIA H200 it caps
+its CUDA memory share at 80% so a co-located LLM can use the rest.
 
 ## Quick start
 
@@ -113,23 +120,64 @@ The extraction prompt maps over 80 property card fields including:
 
 ## How it works
 
-1. **Download** the PDF (or accept pre-downloaded bytes)
+1. **Download** the PDF (or accept pre-downloaded bytes). For HTML pages,
+   the renderer picks one of two paths:
+   - **Image-scan HTML** (e.g. richmondcountypropertycards.com) — the
+     thin HTML wrapper around `<img>` scans is detected, the source
+     JPEGs are fetched directly, and they're embedded losslessly into a
+     PDF at native pixel size. This avoids wkhtmltopdf's re-encoding
+     pass that destroys thin glyphs.
+   - **Rich HTML** (server-rendered assessor reports) — sent through
+     wkhtmltopdf with JavaScript enabled and a 4 s delay so async
+     value-history / sales-history tables (Stafford County VA, other
+     PublicAccessNow / Aumentum-rendered sites) finish populating
+     before the PDF snapshot is taken.
 2. **In parallel**:
-   - **OCR every page** via docTR — PDF bytes are passed straight to
-     `DocumentFile.from_pdf` (rasterised internally via pypdfium2) and run
-     through docTR's deep-learning detection + recognition models in a
-     single batched inference call. The predictor uses
-     `assume_straight_pages=True` and runs on CUDA when available
-   - **Extract & classify property photos** — candidate images are filtered
-     by size/aspect ratio, then sent to a vision model to keep only actual
-     photographs (discarding sketches, floorplans, maps, etc.)
-3. **Extract structured data** by sending the raw OCR text to an Ollama LLM
-4. **Reconcile values** — verifies `landvalue + imprvalue == totalvalue` and
-   computes any single missing value arithmetically
-5. **Targeted retries** — if `parcelid` is too short, re-asks; if a heat-fuel
-   label is present but `heatfuel` is empty, runs a deterministic regex
-   fallback then a focused LLM retry; if any registered field's label is in
-   the OCR text but the value is empty, batches them into one LLM retry
+   - **Per-page text extraction.** Each page is first probed for a
+     usable native text layer via PyMuPDF (cheap, lossless). Pages
+     without one go to docTR OCR. As an optimisation, pages that are
+     dominated by a single embedded raster image (typical of the
+     image-scan HTML path) skip the pypdfium re-rasterisation entirely
+     — the source JPEG bytes are pulled straight out via
+     `doc.extract_image(xref)` and handed to docTR. This avoids a
+     16× pixel-count blow-up on cards where the PDF is just a
+     wrapped scan, and is the main reason scan cards now finish in
+     seconds instead of minutes. The OCR predictor is a thread-safe
+     singleton — only one copy is loaded into VRAM per process.
+   - **Photo extraction & classification** — candidate images are
+     filtered by size / aspect ratio, then sent to a vision model to
+     keep only actual photographs (discarding sketches, floorplans,
+     maps, etc.).
+3. **Extract structured data** by sending the OCR text to the configured
+   LLM via the OpenAI-compatible chat-completions API. The model emits
+   one labelled CSV row per chunk (~14 chunks of ≤10 cells each) — a
+   chunked positional format that bounds counting errors to a single
+   chunk instead of cascading across all 80+ fields.
+4. **Reconcile + recover.** Several deterministic post-passes run after
+   the LLM call to backstop common extractor failures:
+   - `landvalue + imprvalue == totalvalue` is verified and the missing
+     value computed arithmetically when any one is absent. When all
+     three disagree, the smaller component is treated as a sub-row
+     mistake and re-derived from the total.
+   - **Label-anchored fallbacks** scan the OCR text for explicit field
+     labels and recover values the LLM dropped or mis-aligned:
+     `heatfuel`, `heating`, `cooling`, `roofstyle` / `roofcover`,
+     `extwall`, `zoningcode`, `taxacres`, `bldgsqft`.
+   - **Misplacement strippers** drop values the LLM put in the wrong
+     STRUCT slot (a roof material in `extwall`, a digit-only artefact)
+     so the recovery pass can fill the slot from the labelled cell
+     instead.
+   - **Inference fills** add `parcelstate` / `ownerstate` from the
+     matching ZIP prefix (full US state map) or from a "X County,
+     <state>" header, infer `heating` from a "Central Air" signal
+     when the card only shows a heat fuel + AC %, and translate
+     bare HVAC codes ("C-HEAT", "C-AIR") to canonical values.
+   - Unverified `"NONE"` strings are dropped when the literal token
+     doesn't appear in the OCR text.
+5. **Targeted retries.** If `parcelid` looks too short to be real, one
+   focused LLM retry asks for a better candidate. If `analyze_photo=True`
+   was passed, a separate vision-model call fills any remaining
+   building / exterior fields the text-only pass couldn't determine.
 
 ## License
 
