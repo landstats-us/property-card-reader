@@ -1,0 +1,208 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f677638d98436f06b265a35b99e7ec4681569e75f78ed870dd59c230a6ba5349",
+  "claims": [
+    {
+      "id": "claim_7de13eab03594c4d9d561e0dc74b5b4a",
+      "statement": "AgentState (src/state.py) is a TypedDict with eight keys — pdf_url, pdf_bytes, pdf_content, pdf_text, property_photos, property_data, result, context — that serves as the single shared state contract across all pipeline surfaces; node functions take the state dict and return partial-update dicts merged by the caller with state.update(), a convention that also lets LangGraph drive the same functions as graph nodes.",
+      "evidence": [
+        {
+          "resource": "repo://src/__init__.py#L80-L100",
+          "version": "repo-lines-v1:sha256:54ba63a7db78ca8035ef7e0611477ead37f807213846c7cd7612588d1920c3fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiMzI4YTdkZjE1MmI1N2IwN2JmMmU3MGIzNDRjODkwYThkNDMwZTJmM2JlNzZlZTg1MThiNmU0N2Y1MzYwNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxYTQ4NmMzMDc4NGNhNjVlNjNmYjgzYTAzYWY1NDNlNTJiYTM0NzYzMzNkYjRhY2YyM2M5YjVmN2E0OTdhN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVkYTJiNWMzNDE2MGU3MTI2OGIwYjA1MjJmZWEwZGFmNTNhZTUwZTJhZDkwNTY5NjdjNjEwNzdhMDUwNTgxMjUifQ"
+        },
+        {
+          "resource": "repo://src/main.py#L30-L45",
+          "version": "repo-lines-v1:sha256:540449cdcb257ef5ff7920d64e16724ec564ba27f57fcadca039c10c0c38d98f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiMTk3MTliOWFjMTFkYTMyNDQ5ZGRkZWRkZDJiY2M2MjM0YmZmNTFiNmI0MzczZDQ4N2E3YTFmYjMxMWE5YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NDkxZTcxNGUzOTZkNzFmY2IwZGY5NjdmZGVlNWFkZDNmYTcwMGZiZDc1Y2ExYWNjYTdkMDZmNWM0ZDI2NTMifQ"
+        },
+        {
+          "resource": "repo://src/state.py#L1-L12",
+          "version": "repo-lines-v1:sha256:7511206172555c08ca00f414d8f5f1a7d412713babd376cef9b34f9cc3941a51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNTVmZThiMzViZjdhNTBmOTEwMzEyOTViZDY0NDkwMDkxYjU1MDA5NDdiN2Y3OTMxYjhhMjgwMmNiMmFhYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1N2ViYWUxMGY2OWJmNWY1OThiMTdmMzBjMGNhMjQzMmY1ZGM3NTg5OTc3YjA1OGY2ZGRiYmUwOTU4NWFjNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7b351baa4b941b5a8a249941a1427e5",
+      "statement": "The three non-graph entry surfaces (read_property_card, read_property_card_from_url, and the CLI in main.py) drive the same node chain download_pdf -> extract_pdf_and_photos -> extract_data, each constructing an identical eight-key initial state literal before invoking nodes.",
+      "evidence": [
+        {
+          "resource": "repo://src/__init__.py#L45-L110",
+          "version": "repo-lines-v1:sha256:a3a4625cd4d4d09d6a16c113704672a97ca3b23b340d53636a343e04abaab120:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNjFkN2RiNTE3ZTdmM2RkYTE3NWY4YjkyYzM0NTgyNDNmODdhYzU2NDZhOTBjYjRjZDdmMDUxZGQ2NjViZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYjQwOWFkZmNhYTI1YzljZGUwZWZhM2ViOWY4Y2MxMmYwZWJhNzAxMDQ0ZWE2ZDhlMWMwNjE3NTI2MDE2YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVhYmY2YWQ3NWYzMGU0OWFkNmUxZWUxYmIxOGJjMjAyNTgyNjhhYTFkMjE4ODI0Njg4MTAxZDExZWNiOTI5YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxYTA3OWQ3OWE3NjMxOGRiMTA2OWY2NWE3NDdjNWQzNzA5YTA2MmE1MGZhMmI2MWM2ZWNiODk3OTYzMTYzNDkifQ"
+        },
+        {
+          "resource": "repo://src/main.py#L30-L48",
+          "version": "repo-lines-v1:sha256:2584a5aec417af9c569b7769b0bd43ccfb991d36704d157927aed08a3e4829b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiMTk3MTliOWFjMTFkYTMyNDQ5ZGRkZWRkZDJiY2M2MjM0YmZmNTFiNmI0MzczZDQ4N2E3YTFmYjMxMWE5YjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhNmE3ZmZlZWQxYWY4M2NlZDgzNzA1NDk0OWUwYjJmZGYwZTU2OGZlM2Q0YzJlMjBjMjI5ZWMwYTk3MDdjYzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_84b6932108264fd890e019f9fd5980aa",
+      "statement": "read_property_card catches NotAPropertyCardError raised by download_pdf and returns the sentinel ({}, None) immediately, avoiding the expensive OCR and LLM passes for content that is clearly not a property card; read_property_card_from_url applies the same early return after its own pre-fetch check.",
+      "evidence": [
+        {
+          "resource": "repo://src/__init__.py#L158-L163",
+          "version": "repo-lines-v1:sha256:9dba4a2fb21d476adc42d50729900c47f6c433a501cb486f79597d6864e72210:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdiYjhmZDMxYTZjM2M0MjNjODNkMzJhZGIzYmE5NjZkYzc2OGE1Y2NiNWMzN2I3MGM1ODc1ZDBiY2IzYTJkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGZiYTAzNjAzYmJjYmU4MjZhOTQ3ODU0MzJmYzg5Njc2ODg1MTkzMDFiZjI0ZWUwN2JmMjE0NTYzN2QwNGU0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzZkZGY3M2M2OGY4OWRlYTg0MzNmNzIzYmM3NTJjM2QwMDU0Y2EzNjE4YWU0NTJmZjQ2ZmM1ZDE0MTIxMWFhYyJ9"
+        },
+        {
+          "resource": "repo://src/__init__.py#L92-L97",
+          "version": "repo-lines-v1:sha256:cf1912de40834bca219c591afec64979a8185ba220d8085e16f071eea40e517f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdiYjhmZDMxYTZjM2M0MjNjODNkMzJhZGIzYmE5NjZkYzc2OGE1Y2NiNWMzN2I3MGM1ODc1ZDBiY2IzYTJkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmUxZTE1NGY5ZjE0ZjM3NDc2NWVjYjZjM2UxZjBhYThlODg3MmJhNzUyODExMmE1MGEwZWI1OTJkMzM5MGYzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjEwYTBhYzZkYTY5NzM1ODRjNGU3NDgyYWFmNGU5M2M1OTJhYWFlYWIzNGRhM2YwODVmNjRhMGUzMGY0MTM4YiJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L953-L961",
+          "version": "repo-lines-v1:sha256:6c9339368538bd1672ec3c2b18cfb43c679d7f22eaae0d6145ea8920f85d5add:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDUyMjc5ODEyYWFlYmE4YjU0ZmUwZDdiZDBlNWQwODVjOTc1MDdiZWNkY2IzODQ3MjQxNjE2M2Q4YTAwMThmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIwYWRlMzc5ODQxNzE3Yzk3ZTA4NmEzZTgxMmFjMTNjNjQzYzI3ZmY5ZGFiM2Q5MmQ4OTRiYjliMWJjOTg3NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRjZWU3Zjk3NDA1MzIxZTZkMzNjNzYzMjk4Y2I0OGYyNjhhODE2ODNlYjNmN2ZhNWE4ODVjMGI5YjU4NjIzNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDJiMjU3OGQ4NWYwNTQ3ZmE5MTdkYTdiMThkMjA3ODk5MTgyOWE1MzgyYzc5MTI4YmUxNmY2ZjEwODhmN2FiNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_239c7d0d8aa64ddbbe053c6324e06e3e",
+      "statement": "NotAPropertyCardError is raised by _check_is_property_card, a cheap pre-flight run right after download and before HTML-to-PDF conversion, OCR, and LLM passes; it fires for GIS service endpoint URL paths (geoserver, wms/wfs/wcs, arcgis rest/services, etc.), XML/SOAP/GIS-capabilities response bodies, and content that is neither PDF nor HTML.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1011-L1051",
+          "version": "repo-lines-v1:sha256:e21517a5f11a8ba5d7f08d4b5a43b0c2867d88ca7d47412e327a7726b751cc48:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxNGI1M2JiMmI0MDdhNmU2OWIwN2ZkMGJjN2QzZDM3YWNlNWI2MTM5M2M2NTM2YjJiZTdiOWIyZjI5ZjhhODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwZjcwYTI1OTNiM2Q0ZjdmOWMyOTA4OTU0NzI2MDc2ZTkyODE0MWEyOWMxYmM1YzViZjA4ZGYyMzk3OWQwYjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNmYzZWMxYmQ3ZjVhMmRjODIxMjFkNDE3YTc1OTQwYTc2MzBlOTRkODI4ZjI3N2IwYzhiMzJlZWI5MDkyYmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmMjk0NjE0ODI0ODM0NDgzOWIyZDU3MGRmYjk4MzVlYjM2MTYwODE0NTQzMmZlY2JiYTE2Mzc4ODE4ZjJlZWUifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1226-L1253",
+          "version": "repo-lines-v1:sha256:856e69c3dc6ddce3e6e6c30897a31675ce19b851f46f9eae1eeb71a1f4e7d522:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YWU2MzlmN2Y3ODAyOTY4ZTczNWZmNDVhZTIyYzlmNzAwODE4M2Y0YmExZjdmYzY5ZDFmODk4OTRkMjhkODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NmNkMjNmOGJjNTAwZmI5YjIyOWY5NDhjYTlkMGI0YzRhMjZhODlmYjcwNzQ0Yzc4MjJlNjhkMDk1NGM3YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4OGZjMTAxNmJjODY5M2RhNjIyNjczYzU3MDIwMjE3MGVhYzY3YzI5N2I4ZWU2Njc2ZWQxYmE4MDUzOWFlNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMzIxMzU1OWU5ODM1Yjc0NTVlNDdjODNlYWQzMWZlMTY0YWQ0OTVkZDg2ZTc3NGQwNjcxOWI3Zjg3ZmNjYjUifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L964-L994",
+          "version": "repo-lines-v1:sha256:88263957e2f14c45891c6bb9f30dbf3b0ff191f22b5f9bb08d1ddce3f93b7123:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkYmExMjlkZmNlODJkMTM2NGRmZTNlNjZmMmRlMDBkN2NiMmUyY2FjMzg1NzU0MzFjODk2ZjZjOTg2NTczNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkMWIxNjliMWVlZTc4OGUwNTI1M2VkOGIyMDk4MzViNWJmNTBmMmUxYmQzNzUxOTQ4ZTgyY2RiM2M1M2I3NTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f76318fe7d3b4fdb809dec0eb1bba0ea",
+      "statement": "extract_pdf_and_photos runs page-level OCR and embedded-photo extraction concurrently in a ThreadPoolExecutor(max_workers=2) — each opening the PDF independently to avoid PyMuPDF state contention — and merges {\"pdf_text\": ..., \"property_photos\": [...]} into a single partial update.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1864-L1885",
+          "version": "repo-lines-v1:sha256:ee04b0aac59ca5c115bedb1749577819bc3712e5711ec898a4dafe25c62839d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZWI5MTQ5MjdkYmY3ZDNjM2RkOGU5MTM3ZDUwZjY1ZjQzZDM4MGYwZTdmNTNmMjk3ODQzNTAwZmY0Yzk3N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ZDc4ZTFiOTFjYjI4NDRkODhlN2ZhNGMwYjhmM2NlNGE5NGE4NTNkNzA3ZDc0NmRlZTc4MmMyNTNhOTRlMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlN2JhNTZhODc4ZDY5MmMyYTZmOTA0MTc1NDU3MzQ3OTUyMWIwODcxYmMwMTY0MGEwOTk5Y2JjMWQ4MjM0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzZTFjMjdkZTZkOWIyNmFjYzVhZGM2ODc1NzU3Zjk1N2Q0M2QzMjQ5YjMwOGI2MDEwZTk5NTZlNDU1NDJhMmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8047bf7f16664ba4b5ed0b9d46a431fe",
+      "statement": "The optional LangGraph path (src/graph.py, requires the [graph] extra langgraph>=0.2.0) wires START -> download_pdf -> extract_pdf_text -> extract_data -> END, using the OCR-only extract_pdf_text node instead of extract_pdf_and_photos, and the extract_property_photos node plus its edges are commented out — so the graph path never populates state.property_photos.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L38-L46",
+          "version": "repo-lines-v1:sha256:070c513c96f8a84aadf30b93093f928f5faa624f17577efd8d94afa38a5a6d2a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjUzN2M4NzI1YTY1ZDZlMGUzZDMzN2ZjY2VjNWNlZTIwODEzYzg1NzhlY2MxOTg4ZDExNWNiYjg4ZTUxNjAzZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE2Y2QzNDJhODJkNmJkZDU1MmZjM2YwYTYwZjA4MGU4YWI1ZTgyOGI3NDI3YmY1NGQzNmZkYjJlY2M3MjYwMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQzNGRhZWIyMmM4Y2E1M2JmOTlmZjJkNmRkMjAxMmNjNjAzYWQyNzBjODk3OGMzYmIwY2M0Y2FjZDIwZWJhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGVhY2E2YzYwMjNiNzYzMTQ1NmI5MDE1MTVlMTA5MzAyMzdmNmQxNWYwZTM4NjA2NGYwZDc3YWUzZTdmN2M2NiJ9"
+        },
+        {
+          "resource": "repo://src/graph.py#L12-L36",
+          "version": "repo-lines-v1:sha256:3043d4686961d646030524ea48aaf6bc5dc9caaa722751bb53a197d0fef0ab35:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkN2JiZTc3N2UzNGE5MTE0Y2M1YzhhZDY3OGU2YzAyOTEyZDE3ZGZlMmI5ZmVmMGFlYWE4Mjc4MmY3ZDk1NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkNTJmODc0ZDlmYzZlODc5MWVjMTVmMDA4YjA2MWMzMjE1Njg1ZmI2NTI2YzFkOTA2NjQ2MjgxNDZhMDJmNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlNzMyYzlkNmFkNTUwNGExZjRlOTQwZjYyMTMzYmQ4NGU0NjJiMDI1Y2E5MjYzYTc2ODhhM2IzYThkMGE5ZDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3d1ed665843482e8737797cf1b847e4",
+      "statement": "read_property_card is the only surface with the optional photo-analysis step: when analyze_photo=True and a photo exists, it calls fill_from_photo(data, image_bytes); the CLI has no photo step and only prints state[\"property_data\"] as JSON.",
+      "evidence": [
+        {
+          "resource": "repo://src/__init__.py#L99-L110",
+          "version": "repo-lines-v1:sha256:b9121fca39c8d0b78597ae28397658fc75cc71a4ab6f807433995c69e4fae0b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMzg5ZDcxNDA4OTM0NDExNDIxNDA5YTJlZmRjNTgyYTgyOGQ5Yzc1OTYzMTIxMTAxNmNiYmNiOWYzMTVmN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmYjQwOWFkZmNhYTI1YzljZGUwZWZhM2ViOWY4Y2MxMmYwZWJhNzAxMDQ0ZWE2ZDhlMWMwNjE3NTI2MDE2YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0OTVkNWQ3YjI5OWNhNjQ0OTA5YWM3NmQ1MGFmNjAyYWVkYWYyNmYzNTI4ZjgwNDVjMjg1NDBmZTNiMTBlNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxYTA3OWQ3OWE3NjMxOGRiMTA2OWY2NWE3NDdjNWQzNzA5YTA2MmE1MGZhMmI2MWM2ZWNiODk3OTYzMTYzNDkifQ"
+        },
+        {
+          "resource": "repo://src/main.py#L43-L48",
+          "version": "repo-lines-v1:sha256:7f1fe4044fc84c323bab404dc4acb57d297121eefd8ae3ee05dd21969ee2f023:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTEzODlkNzE0MDg5MzQ0MTE0MjE0MDlhMmVmZGM1ODJhODI4ZDljNzU5NjMxMjExMDE2Y2JiY2I5ZjMxNWY3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzdiZDQyZDk5MTI1NTUyN2UzMjNjMWZiYjg5ODNlNDRlZTBkMzczMmYzYTYxNDZhZTgzZDAyZDRlMDg2ZTBhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWE2YTdmZmVlZDFhZjgzY2VkODM3MDU0OTQ5ZTBiMmZkZjBlNTY4ZmUzZDRjMmUyMGMyMjllYzBhOTcwN2NjMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0b1ec9cf2134e2ba52dc958cfa6e0ee",
+      "statement": "fill_from_photo uses the vision model to fill only fields in PHOTO_INFERABLE_FIELDS that are missing from data, never overwrites populated fields, and on any failure logs a warning and returns the input data unchanged rather than raising.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2235-L2290",
+          "version": "repo-lines-v1:sha256:9290b3981d5af876c71e3262b8b8e3d536bc368973239ea541329b0660d0ee2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2MWRkZGY3NmZhNjIwZTI0M2Q3ZjQ2NTc3YTU1MDY0YzM5MjdkZGI2MWQzNzNhNDdkMDEzYzFmYzBjN2U0MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmNGQxYmUzZjA4ZDFkODgyMTkzN2UzZjhhZjJlZjRjNTVhYjUwZTQ5M2ZlYzg5ODk3NzQ3MDkxMzEyY2JkMmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a63b9040d3eb4e8a9f5d9c0e8a16d35a",
+      "statement": "extract_data short-circuits with {\"property_data\": {}} when the extracted text has fewer than 50 non-whitespace characters; otherwise it runs the extraction LLM followed by a deterministic chain of post-extraction reconciliation passes (value totals, parcel-id retry, heating/fuel codes, zoning, roof, extwall, tax acres, bldgsqft, state-from-zip, dropping unverified nulls).",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L3159-L3192",
+          "version": "repo-lines-v1:sha256:2589cfef7df8617d8011adc19640826dba2abe220e652a869fb45b0aae18fff7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZjJkNTk4NTRmMjAyOWRlYTc4OWEwZWM5YmMyNTY5YTAzZjA4MzM0NjBlMmZkMjgzNjVhZDNmMGFiMmQyNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhYTY4N2E0NzY5NmI4NTRjYjJlYWY5MmFkZDgyNjBlOGMwM2VhMTc0MzY4Mzk3MTQ4MmFlMzUzYTMwZjQxOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0NWUzZjRkYjM0YzQ5ZTE1NTRmZmE3ZWM2OTAyNGY5ZjAxMTA3M2UxNjFjM2MwNzlhMjljZjkxZDQwYjAzZWYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f8a93340b73849c9981a7c75e04a1a45",
+      "statement": "Importing src/nodes.py has operational side effects: it redirects MPLCONFIGDIR to a writable temp dir via os.environ.setdefault (caller-supplied value wins) to keep matplotlib's import-time cache mkdir off read-only $HOME; suppresses unverified-HTTPS/SSL/urllib3 warnings and pins the matplotlib.font_manager logger to WARNING; and starts a daemon thread named docTR-ocr-warm that eagerly loads the OCR model so concurrent callers hit the populated singleton on the lock-free fast path.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L10-L44",
+          "version": "repo-lines-v1:sha256:10918dfd1f1d87368674dfaf384d3a8d72102e05175ae8600fd2a5de710a2ec9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4MzQ5ODY1ZDBjNTBmM2VkOTI1Y2U4MjRjZTA4NmIyN2U2Y2M4NjFiMzlkMmVlODMzNmE0ZWY1MGNkN2E1ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyMzFhOWVkYzBiNjJlMjdjMWJhOGM1MTY2MzYwNzA4NTQ2ZTkyODUxYTM1OTI1ZjY5MzJmOWUyNDM3MmQwZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3NmE4MTAxNDA0MTA2ODM2OTUwOThmNTUzOGQ5NGM2YjgwOGZjMGZkZGRiNmU0ZDRkZGI2MjU4NWZjMmJjZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIxMjJiMmYwOGQ1YTExM2M2YmY2ZDM0ODc3NjUzYTFlNzZkYWM1NWQ2Nzc3NjFlMTFmMWEwMjlmOTMzZTE0MjEifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L3194-L3232",
+          "version": "repo-lines-v1:sha256:1b51527721b61dba6f5368460d55845cdf168a8f9e4edf73515ad8ef61d196cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MDhlNTk1ODYwMGYzM2Y2YTdmYTY5MDM3YzczODRiNTg1ZTZiMDNlODdkZWJkNzM3YjRiMDQ1NDBmNWZhOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNDAwYjUwOTVjNDhkODc0OWFkYzAzN2I1YTMzNWE5M2RkOWVkMTA2Zjc3N2UwNjY0ODc3MzAyZjlmMTZjZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0ZTU3N2MyM2RkYTExZmU2MDkwYTc5ODA2OTVjODI4YjI2N2E3MGI3YWVkMWRkZDUyMTVkMDUwNzMyZWUyMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_465b1394aaa444cfbe2313157bb41fa0",
+      "statement": "The eager OCR warm daemon thread is gated by two conditions: it is skipped when CARD_READER_NO_EAGER_WARM=1, and skipped in multiprocessing children (runs only when multiprocessing.parent_process() is None) because the short-lived pdfium render subprocesses re-import nodes.py but never need OCR; warm failures are swallowed so the lazy lock-protected _get_ocr_model path remains the fallback.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L3213-L3232",
+          "version": "repo-lines-v1:sha256:1b2bf9b8f93231d9e1f8dc74381340ab38c2f6865025370e78b30e6c280265c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNDAwYjUwOTVjNDhkODc0OWFkYzAzN2I1YTMzNWE5M2RkOWVkMTA2Zjc3N2UwNjY0ODc3MzAyZjlmMTZjZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlOGEwNzMyNTkxZTZkODkwMDUzYWU5YjM0MzgwODU3NDU1MTJjMzY1MjE0ZGMyOGU2N2NjYTQ4YWQ4YTNhNTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_09ec298374944e20afbc2e0c6d24d617",
+      "statement": "download_pdf honors pre-downloaded pdf_bytes from state (skipping HTTP), otherwise downloads with httpx using a 60s timeout, redirects, verify=False, and a browser User-Agent (_BROWSER_UA) to defeat anti-bot heuristics on county assessor sites; non-PDF content is then converted via _html_to_pdf (pdfkit/wkhtmltopdf).",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1226-L1253",
+          "version": "repo-lines-v1:sha256:856e69c3dc6ddce3e6e6c30897a31675ce19b851f46f9eae1eeb71a1f4e7d522:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YWU2MzlmN2Y3ODAyOTY4ZTczNWZmNDVhZTIyYzlmNzAwODE4M2Y0YmExZjdmYzY5ZDFmODk4OTRkMjhkODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NmNkMjNmOGJjNTAwZmI5YjIyOWY5NDhjYTlkMGI0YzRhMjZhODlmYjcwNzQ0Yzc4MjJlNjhkMDk1NGM3YTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4OGZjMTAxNmJjODY5M2RhNjIyNjczYzU3MDIwMjE3MGVhYzY3YzI5N2I4ZWU2Njc2ZWQxYmE4MDUzOWFlNDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmMzIxMzU1OWU5ODM1Yjc0NTVlNDdjODNlYWQzMWZlMTY0YWQ0OTVkZDg2ZTc3NGQwNjcxOWI3Zjg3ZmNjYjUifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L53-L60",
+          "version": "repo-lines-v1:sha256:03cf76eb3ec6716dcf79750a617cd34cc5fd7d04480d654e93aabd6860c5362f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzE0ZGQyZjI1ZjdkNjM5NmZjZmQ5OGI4ZDA1NDcxM2E5ZWUyZTYxMzY1OGQwOWFmNGI4MmFlODEzODE4NDk1YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI0M2ZkOTMzNGNkZDhhOTA0YjMwMDkzNDg0MDE5NWFmZjRiNTFiYTE5ZjljMmU1NDE0MjQ5OTQ5OGIyZjRhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg5YzRlZTYwYmU1Y2YyOWJiYjhjZmYzNTcwYmZiYWJmMjAwMzU2NjM1ZjQ4Yjk0Y2RmYjBiNjFiMmY2ZTBhNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODI0ZGJjZmFmNDI5YmQxYTNjYzJmYzRkZTlkYzI2Zjg0N2NkMTIxODM1NjI0NmEyMjQxYjQxZmFiZmVhMTVjOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f9058d1f67645189982066dd074f805",
+      "statement": "read_property_card_from_url pre-fetches the URL with httpx, runs _check_is_property_card itself, converts HTML to PDF via _html_to_pdf, then delegates to read_property_card with the bytes in pdf_bytes so the download step inside download_pdf is skipped.",
+      "evidence": [
+        {
+          "resource": "repo://src/__init__.py#L113-L173",
+          "version": "repo-lines-v1:sha256:2b3df29a8f0ac00b3f5eb2b9102e6ab81fccbb1ae19cf13ee513e8d49101421a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMjdmMWUxNmQ1NzY0Zjc0MWQ0OWU5MjE0YTVmMzNjZjg3NWY1NTg5ZWVlMGFmNGVhMzRkODQ5YzY0NmEwY2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmOGYwYjhkYWMyYjM3MTA1ODA5MTI3NGRjOTI0MTZkODNhMjQ5MTI4NmFjOGI3NDQzNDkzZTdhZjY5ODYwM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1adeee8742b4b14a859e602bc8eda48",
+      "statement": "src/config.py runs check_os_dependencies() at package import time, raising RuntimeError with install instructions if wkhtmltopdf is missing from PATH; the check can be bypassed with CARD_READER_SKIP_DEP_CHECK=1.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.py#L15-L59",
+          "version": "repo-lines-v1:sha256:088b6506f4ecaf0b8cc290187f8148c156d5ae1f293caa41985c14c884d96748:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyODBlNzgyNjllYTgxMjFkNzI4OTc5MGM0MTcwMTFmMjA2YWU5NjQ2OGI4YmFhMTRlY2Y1ZjYyNzYxNWI2NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmY2Y1YTFkMWMxNmNmODhhYTA4ZmYyZWNiNGVjYjVjMjdmOWI3MDY0ODVlZDk2OTU3MzFhNWRjN2U1ODlkNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYzUxZWNhZWJmMTJiNjJkZWQ1MDdlNDk3ZGM3MTliNGMxYmZhZDc4MDdiMjM2ZTNjNGE3MDZjN2FkOWIyNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed90387c8b8944bd8fe73ec22890681b",
+      "statement": "The CLI is installed as the landrecords-card-reader console script pointing at landrecords_card_reader.main:main, with src/ packaged as the landrecords_card_reader import name per pyproject.toml; the public warm_ocr_cache() helper is the explicit blocking version of the eager OCR warm for deployment pre-warming, with weights cached in $DOCTR_CACHE_DIR (default ~/.cache/doctr/).",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L57-L70",
+          "version": "repo-lines-v1:sha256:3b7e34a5bb8a25a280b0b4393daf6e0d477a6452b6b195f2754eb0525aaddcc5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzUwNWYyMmY3NmMyMzZlNGJmMzg3OTI1ZTY4OGI4MDNjNWRhY2Q5OWY3YTUzODBjYTI2MTU5YmJjZWUxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2NTQzNjU3ZTM5NTFmMTMzM2YyY2E3Y2RmMmE3YmY5YWYxMzFmOGQ5NjAzMGZiZTEyYmU2ZGZmN2JlODhlNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiNWE2NmYwYWI1NzFjYjBiMDI1YTBhNjM3OWNkNTk4NDc1YzgzZWUwN2MwZmNhNGUzZTQ2YjY0YTM3NmFmOGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4Njg0NWFhZWE2YmM0NGY3ZWUxMGI0ZTVjYjcxNmQwMjhkNzk4ZTQ0Y2E5MzRmOWUzMjhkMGM5YTQxYjdlNzQifQ"
+        },
+        {
+          "resource": "repo://src/__init__.py#L28-L42",
+          "version": "repo-lines-v1:sha256:8c1199a1cad084c406b1d7de2a59c42c001a17989c2ea460a836d3624509052f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOGQ5NzQxMzhlNWRkMjU3MTEyNmQ2MTk0MGUyY2JiYWZlYmY0N2NjMWE3Y2M5MWJjYzc2YmUxOWIwNTgxNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYmNhZmE2Yjg1Mzc2NTlkYTUwM2VhYmZmYTk5ZWViNGRkOTAxMmIzNjU4ZjBiNjIwYWIwMWE3MzgxODllZWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkNTJmODc0ZDlmYzZlODc5MWVjMTVmMDA4YjA2MWMzMjE1Njg1ZmI2NTI2YzFkOTA2NjQ2MjgxNDZhMDJmNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1NzhiM2MxYzE2YTUxMjk3MDY5OTBmYzk3YTQwMWMzMmY0NWFjNTZhMDExY2Q5ODkxNTZkZDkyYzMxNGNhYjkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:55:39.127Z"
+  }
+}

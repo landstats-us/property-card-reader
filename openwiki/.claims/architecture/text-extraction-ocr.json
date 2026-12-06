@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:492cd239c681cd860e2aafcba3a1d779dab942cd3cb1f217cafae11872fc1a78",
+  "claims": [
+    {
+      "id": "claim_d535558e07ac4aa4a096aa39e49b999d",
+      "statement": "_ocr_pdf routes each page independently: PyMuPDF get_text() plus the _is_native_text_useful probe decides per page, native-text pages are used verbatim, and only pages without a usable text layer are OCR'd with docTR; extract_pdf_text exposes this and extract_pdf_and_photos runs it concurrently with photo extraction in a 2-worker ThreadPoolExecutor.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1732-L1848",
+          "version": "repo-lines-v1:sha256:e56238c9ef31d7e2e562e1faee7971daf5d3073c83554c7852d31eeff8a7f872:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlMTg3YzlmNjZhNzk2ODQ5NGE0NTNhMGExZjlkMmU4MWIyYzE0M2Q2YTczY2Y5ODYwNDY5MjlhM2ZlOTQxNjY3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJkNzAxNDllMDY5YWQ2N2VjY2Y0NzM2NDZmZjFjNzUwMDUwZDMyOWQxMTAwMThkYzU3NjY4NzhlYWZhMWQ2MDdkIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiM2Y4ZTc3NzBiMTUzNzkxZjMzZTdmYWE2N2ZiYTc2NzIyYmU3Mzc0ZDk5NTJmODI2MDU1YjdjY2I4NTE1OGE4In0"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1850-L1882",
+          "version": "repo-lines-v1:sha256:e002617446a35a3dc80fe5dff373e446fce8535de575f655f8f2cf27198813a6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMDNiNDYyZDEzZWY5Y2ZjODM3YTQ5NzkxNjEwY2ZlNjRhZDg5MWQ5YTI2ZmIxYTEwMzE0MDZhZGIwN2EyNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NWM3ZWUyNzJiOTgxZDIwY2MwZmY5ZDA3ZjExNWVmYTE5YzQ0YzAxNTJlNmEyNWFjNDY4ZWZjNTA2MTljNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMDE4YTlkNjNhNGNlZmFjNzVmNGNmNzBhYTU2MjZkN2FlNDFjYTgyMmJmOGJiN2E0MGQyYjEwNjI3M2ZkMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmNDgzNzVmOTJiODBkMjRhMGUzZjRiMjBhMTJjOWI2ZGU4MzdlMWRhMTJkMTA5ZmIyM2NhMGVlMmIzZWEzNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c2ddbc20d0c4c39a16c00470c24d667",
+      "statement": "_is_native_text_useful requires at least _NATIVE_TEXT_MIN_CHARS=100 characters AND a digit-token ratio of at least 0.20; the digit-ratio check exists to reject degenerate text layers (Henry County VA interactiveGIS cards drop entire value sections, observed ~15% digit tokens vs 29-37% on healthy cards) so such pages fall through to OCR.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1452-L1492",
+          "version": "repo-lines-v1:sha256:ea5067e0c6da21c63b31729a4343bb6e2c89186f6cde29afd9298e8142dc7783:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NjUwMjQ0MjMwNDc0OTU0YjVjMTU3ZjdjYWIwM2RjNTQ1MmMyYjdlYzk5ZDgyOGUzNDE4MTA4N2Y3NWM5MTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwY2Y2MjU2MzM2NWViZDdiMmE1N2RkMDRhNDQ4ZjNjYTA5ZDRmNGFiMTM3ZGJlNDZlYzAzOGFiMWJlZTU5MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiOTI1NTg1NWZjNTU1OTgzNWJkMGU4MzcwMDQxMTc4NTU4MWEwYmFmYjNlYjczYzI2OWRjZTRjZDlhN2VlMTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b2d637d3c094e14b18d07e406b527cd",
+      "statement": "_dominant_page_image_bytes short-circuits pdfium re-rasterisation for pages that are just a wrapped scan: it returns raw embedded-image bytes only when the largest image's bbox covers >=70% of the page area and it has a real xref extractable via doc.extract_image; those bytes are handed straight to docTR, avoiding the ~16x pixel-count blow-up that rendering a same-size wrapped scan at scale 4 would cause.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L131-L142",
+          "version": "repo-lines-v1:sha256:3b829004602082c1632b62bbfc0585ea42da8339e06d725711decdef89485e6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmZmNkNDc4NTBlZWJkYjU3ZGM5Y2MxZTA5YTY5NjY5ODc4N2MwNDA2YzMwZDllYmIwM2IwNGMwOGZkYzg4NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwNTczMGQzZWJkZWVmMDZjOWIzNDlhNGMwMjIzMDEyYzllYjk0YjczNTQ5OTgxNmJkM2JmNjdkODZhMDJlYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0NmM2OTA2NmY3NWY1YjY5OTIzNjBhOWZiOTY3YjQwMTE4ZDU4YmZmZjJkZGZiODI2YjA1YzQ3MmQ1ODk0NWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmMDhkYmMwNzlmNjdjOGUzNmUyZWE0ZDQ3NWQzMDQzYWYwNDdlNDllNzA3OGYwYTgzNzJhNjU5YzQ0NWVkMDEifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1671-L1730",
+          "version": "repo-lines-v1:sha256:9e106a55c4a5cebd0b8fd1b95ba53263a66a18deb3dc0b06b778246afbc2a48e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMDdjZWM4ZTkyZWZlZjQ5ODE2NjMxNTJiZTM0YWEyYzc3ZWM2NjYxNjUzNzZjMjQyMDZiZTVhZTViNjBiOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ2MTM0ZDFiYzUzODQ3MDc3MWI1YzA4MGY4NTI5MjAxZjUxOTI0MWYwZmVkN2IyZTk4MzNmMDExY2EyNzJlZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0YWZkM2ZjNmZlMDQ0YjUyNzBkZjVhNjRjNTQ2MzE2YjdjOWFmZTg2MGRhMzJjMTBmNTQ4ZDk4OGQxMGJlZDUifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1772-L1790",
+          "version": "repo-lines-v1:sha256:4190070b6789e752454de2babb141580e598367aa2c2542c8818274acff76db5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjZThjZjdiYmI0ODQ1OTQ0MGJmMjUyNGRkMDFmZTU1NzVlM2JiODFlNjk3YWQyZTcyZGUxZTE4Zjg1OWQ1YzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYThjODhhZWViMDNiOWUyNWVkNzczMTRlMTY1YzhmYzgzMzE1N2UxZWE3OTRjZmZjMmQwMjRkYWM1NDBkZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YThlYTA4ODA4NTIwZDkwYzQxZWI3Mjk4ZGFiZjQwYTc4YmZjYWE4N2M4OWY0YzM1Y2ZjODg1NmE4ODNjZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyZTg0YWI1NjM1NTI0MDNkYjFkM2I2MjA5NDk3YTgwMDQzOTFmNmVmZjhkZmIzNGNkMTRlMmNlZjczNWQ0MzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26de411f7a2948148cbffaba1a9cab23",
+      "statement": "_render_pages_with_pdfium renders OCR-bound pages to PNG in an isolated single-worker ProcessPoolExecutor on the spawn context (not fork), with module-level _pdfium_render_worker as the picklable child entry point; the isolation exists because PDFium's C API is not thread-safe under the concurrent pipeline and because mupdf/PDFium segfaults on wkhtmltopdf-generated PDFs must not kill the parent process.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1516-L1539",
+          "version": "repo-lines-v1:sha256:4b431b1b630f134a674fcac89e31cf622a9e318299da483ae8493b034425e061:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZDNiNWZmNmJkYzk3YjA4N2RmZWNlMmQwZWZhZWY3MzUwMmNiMTZiNmE0OTVjNDI1MTY1NzNiNzVlN2M5YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiMjk5YzI4NzFmZjAxODk4NDUzOWMxMmNhMDZmZGY5ZmQxZWE1NTIwMGU4ZjhiNGUzYjZjMTVkNjFjNGNkZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2YTg1MTY3ZWU2MmFmODAxMDQ2YTM2ZmExNzdkMmVjZGEyYmIxMjEyYTk2Zjg0Y2NhYTk1N2ExMWZlM2RmMjUifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1632-L1668",
+          "version": "repo-lines-v1:sha256:6158c536f4570752b84ab1e06441b9326a81b2e9f1c2074def62a60d088da6da:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YjdhYWRkN2RlZGRjOGUyZDUzYTJkZTYyZTQ0MWE4ZDg2ODQ2MTBmYTg1NzBkN2MwYjAxMGExYTViYWZmMjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNTIyZGMzYTEzMTM1MDVmODZiODU0NDZlZmRjOGE2NDM2ZDU4MTcwMmI0NWYwYWY1OWZlYmQxNWUwZjIyM2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljZmUwZTM4NDQ0MmNhZWE5MzRjMDM1MzVhZGJlMjljM2U1MzI2ODBjNGU1YmI1ODU1NjQ2NjQwMjQzZGIwMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5NDc3ZjhkZWRlYWM4ZmI5NmViM2FmYTY4ZmNhOTkzYjNjNDkyNjljMTRkZjY1MzBlOTliOWQxOWJmMTFlNjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1955e27167864d6b90a9433ce756c074",
+      "statement": "The pdfium render scale is CARD_READER_OCR_RENDER_SCALE with default 4 (~288 DPI); default scale 2 (~144 DPI) was rejected because adjacent cell glyphs touch in the rasterised image and the recogniser emits spurious characters, and scale 4 is the tuned quality/cost balance.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1284-L1290",
+          "version": "repo-lines-v1:sha256:052cfaefe594b8ccbae70d15a22226ee3a05e9c4c5922a07bee68fd4a85070fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YzN2FjYzkwMDk3MmZlZDAzYWE3NDQ0NGY5YWRjOTZjZDJkNzBkMTFkMDgzNjk4NjE4OWY5YWQ0MzY0MDNlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDkxZGFlNTA2YjIxOGZkNjY0ZGE2ODg2ODcyOWFkYmNmYWQ4OTk1NzE1MWUwZDM0MDZlZGUyNzE4MTY2NzllOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTYxZWE5ZjA4NGI4ZjZhOTAyZDRhYTFhODM3MTFmZDU2MmZmMDFlNTIwYzAwYzU5MmM5NjdjMWY4OWYwNmUwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWFlMDhlYmEyZTZkYTMxYjQ2MTNkNDJjZWM3ZmJiM2NhZjAxYzBmN2UzNTMzNTc3ZjFmNzFjNjgwYjJmMGMxZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_d240aa44dba64fafb8058ab10bc543ff",
+      "statement": "_ocr_page_images recombines bypass-extracted image bytes and freshly rendered PNGs in original page order into a single DocumentFile.from_images batch and runs the shared predictor once over the whole list, returning one text block per page (words joined into lines, lines into blocks).",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1494-L1514",
+          "version": "repo-lines-v1:sha256:9898bdc51036f915fc4c3a21e8aeb505d36bc98cad850ba68737bb34591bd5d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1YTU5OTg3NzlhNDU3ZGI3YWY3YzIxMDViNzY3YTllNjg1YzBhY2RmMTdiZmU2NDAzOTk4NTM3MDA2ODAxYjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NTI2YWZkNzhlMmJiZGM0N2QwODZmNjliOTdhZjYwZTQ5MjAzZDNjNDlhMTAwMDNmNTQxNzEyODlmOTYxZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyNTUwOWZjMDdiNTNjYmMyYWFjMDBiYjBkNDU3MjMwN2JlNGIyNDY5Yjc5NGI3ZDI1NjEyMjRlMDQxZGYxYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0OWE4ZmZiN2U1OThmODVkZmQwMjJkMjdiNTExMzdjM2I5N2M1ZTkzNGU0YjdmZjhjZDJlNjY2Y2FlOTliMzMifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1808-L1822",
+          "version": "repo-lines-v1:sha256:b9735ae16f433a31f4d46e21bd2799aae42328c2449bd3d8789e24fabfd2d191:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3N2I0ZjY5NTlhYjhjYTcxMzFiODRiZmVhYmViYjA2MWZkNTlhY2RmYzQ2ZWQ3Y2IzYTA2MGVhMjRjYWU2ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNmNjNTZlMzJmZTZiYjExM2I4Yzk5NWJhOGNlODZiMWI2OGY5N2U3NmY1NjAxMGFhOTA2NTBiODg5MGY0YmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4NTlkMzQ3NDEzYjUxNjM0MTFiMDcwZTZhMmYxMjNiNjc1MzU1MTEwYTlmN2RkMmU4ZGUxYWNmZjQ1ODc5ZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YmUwZjdmZDNkNWViNGJhNDVhODFhMjg0ODQwOTlkOGUxY2JkMDllZjBmYWY4NWQ3MDdlNzRiYmVmZjUzNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a063d62953b4540963652495730b0cf",
+      "statement": "_ocr_pdf's output drops empty pages and emits '=== Page N ===' headers (1-based) only when more than one page is populated, otherwise returning bare text; the result is passed verbatim as document_text into EXTRACTION_PROMPT, which frames it as raw OCR output, and extract_data skips the LLM when the text is under 50 characters.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L151-L166",
+          "version": "repo-lines-v1:sha256:9b25033ce748eb814b6c8ae3659dc6adcec3edbc1ba058b3a00305cb91fe4c5c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMjY4ZjVhNWNlNDRlYTM2NjhlYjg1YWRmZGJiNzc2MDRmMmNkMmQ2MTYyMjI2MTUwOGFhNTE0MmQxY2EyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZjNkNjBmMmZhZTM1ZWFiOGY4OWE1NmNjNjA2OTA2ZjU3ZWM0MTU0YjYwMmEyODBiODk0ODA4ZDU2NzcyNWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxZjI5YmI2NDg3ZjgzM2FlYjI0YWMwMDVlYjA2YTM0NzNmNmQ3YTg4NzZkNTUwMzA3NTA4ZWMwM2IzZGExZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4YzI3NzA2YzAxMjg1ODE2NTAzZjY3OTI5ZTFmOWM1MjdiODg3YjBmNjM4Nzc3NTRlNThhOTY1YzFmNTQ5MGEifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1829-L1848",
+          "version": "repo-lines-v1:sha256:be04855bc8d641e771f9ad0d41c08b90f462e2d6a973c7762f4fe4904124204b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYzRlN2Y5ZjMxNmFmYTkwNWQ2YTM2OGVkYTgxMmRmODgxMDI5ODQwYjEzNWMwN2FjM2Q3ZTIwNmQyODVhMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyNTE4ZDllZjgzZDVhM2Y4YzMxOTVhOWVmNWFmMWE5M2RmMTViY2JlNTRhMTI1MDI0ZDdkYTEwNjg3M2FjZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIzZjhlNzc3MGIxNTM3OTFmMzNlN2ZhYTY3ZmJhNzY3MjJiZTczNzRkOTk1MmY4MjYwNTViN2NjYjg1MTU4YTgifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L2044-L2050",
+          "version": "repo-lines-v1:sha256:e4d24034bf0898ed4e91c3823389dcc8afb37da82060d6546f0a8c5b43806b42:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZhNzE1MjU3MmVlODRmMTA5MDZjNzRiOWYyYTkyNDM0ZGRhYjBlM2M0MjgxM2IwNGU1OTdlZmNlYzk1MWIyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNkMGZkYmJmZDMwNGU5MmY0YmYwN2RkNGI4MTkzYTAxNzVhNjNhNjkxMDZiNzU4ZWYwMzQyMjRmYjQ4YzliYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzk1MDkzOGFhNTg1MDY2ZjRhNmRkMDVkZmZmNDY3OWNhMmNkZDEyM2NiZjFkOTA2ODY1MWE2ODdiMDU0N2NjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjQxYzcwNGViZWQ1YmRjMTUzZjQ0ZjA3ZDFiYWZmOGZkOTE0Y2IyMGY1YTM3YWE1N2FlZjMwNDNiOTZmZWMyMSJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L3158-L3166",
+          "version": "repo-lines-v1:sha256:f3e4a6292fbc22a62fc04c749ee239362b826e267dddda6edefaf1d20229dbcf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2RhYzk5ZGIzZDRkZDA1NGY1NDE3ZmU5Y2I4MTMwMzY3YTBmOWYwNzUzYzMxOTVlN2RhZTBhMzQwMWU3YmYxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIwZDRjN2RmYmE2YTk0ZDBjYjBkZDRmYmY3ZmE0OWM1OThhZWY0YzBhNTMyMjQ5NDFiNWY2ODdlYTNlMjhiMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b83566e5583144a99ec7587f9c182553",
+      "statement": "_get_ocr_model is a process-wide singleton with a lock-free fast path, a threading.Lock (_OCR_MODEL_LOCK) with double-checked locking to stop concurrent threads from racing docTR's weight downloader, and a best-effort cross-process fcntl.flock on .pcr-loader.lock inside the docTR cache dir held for the whole ocr_predictor() call so separate processes (e.g. Ray workers on one host) cannot corrupt the shared .pt weights file.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1255-L1268",
+          "version": "repo-lines-v1:sha256:b557c289f86c296f48141a8245b778fecab0f8c3e4d7bdf3689c0a3fbf17ee3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNGJlYTllNzAyMTUxYmJhODYyZThmODg4OGI3YjcyZWZjYTVkOGZlZThjOTliMGM2NDgzYjVmNWEyNDFkOWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIxN2Q1ZDQ4NTI3YzM2OTU5MTQ4ODdmZTI4YTFhZTVlNzFlM2U1YTlkZjQ3OWMyY2U5ZTc3YWFhMmZkZDY0NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM2MzQ2NmM4OGQwZWU4MjEwODg5Yjg1NGNkNTg1ZmE4NTI0NjhmYjVlNDUyNmEyZjUyN2M1NzM3NWEzMzE2NDQifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1303-L1360",
+          "version": "repo-lines-v1:sha256:ceab2dd369a8bf936d6eb29ac81aa2f5d3662d83239f312170e4155b050070d1:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MjAxYmZlYWU1ZWZhNGE1NDQwNDgzNmQxNGIzMTc1YWM1OGM0ODI4MTFmNTM2MWQxYjEyYjcwYTliZDIyOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmNDUxYTBiOTVmOTQ3MjQ2YzBlYzY4YTlmYzA5NmY5NzVmYzZkMGFjZmVjMjM3NTE1M2UxYzgyNTIzOTM1OTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlYTFjZTkwMGVjNzI5YzhkZjMzZTdkODc4YTg3ZmU1MjAzMGJlMjI3YmM2YTE2ZmRmOTM0ZWY1NDhkMTg0NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwZWUwODJhMDg3MWI5NzJkOWEzMmJlZTM5MjE0MjQwZDdmOTkxNTliNzE3ZTUzMzZhYWQ3MWZlZmYwYjA3ODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0ead1eb148cb45299cbddf5b204eace2",
+      "statement": "The docTR predictor defaults to det_arch=db_resnet50 and reco_arch=parseq (docTR's highest-accuracy published options, chosen because one misread character in dense assessor cells can flip a field), overridable via CARD_READER_OCR_DET_ARCH / CARD_READER_OCR_RECO_ARCH, and is built with assume_straight_pages=True to skip skew estimation since county cards are upright.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1270-L1290",
+          "version": "repo-lines-v1:sha256:d78d90912dc9c2e9650b83432017e7352f5b4b727370644649248d866840ad68:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwN2VmMjdjOTAzMGRjNGI1ZWI2MWYzYjI4MGU4MDQxZmNhNDNjZmEyM2IwMTcyZmQ0MDkwMzA5ZDRiYmY5ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MWRhZTUwNmIyMThmZDY2NGRhNjg4Njg3MjlhZGJjZmFkODk5NTcxNTFlMGQzNDA2ZWRlMjcxODE2Njc5ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4ODRmMTc2MjJiMjIyNWZlOTlkOTQ1OTE5MWFiYjI4YTlmODRjZWE5MjQ1ZWUyMzI5ZTFkOGYwMjJiNWY2OGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhZTA4ZWJhMmU2ZGEzMWI0NjEzZDQyY2VjN2ZiYjNjYWYwMWMwZjdlMzUzMzU3N2YxZjcxYzY4MGIyZjBjMWUifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1380-L1394",
+          "version": "repo-lines-v1:sha256:0d390a63fe9fdc65934fa1a23d9831b6790e1699d9d25e6629809c160019eb4b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNTllMjBkZDA2YjdjODZlYjQxYjlmZTgwZjZjNjEyMDZkNWQxN2I2Y2RkMzkzM2MxM2RlOWQ2MjFhODJjMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxOGIwNTA2NzRhMjJjNmVkZGE5NWJkNmU0Mzc2ODg5M2U1MDc5MTg1MzU5NGEyMGNhNGZmZjI1ZmIwNWY1MWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmMmI3OWU2NGQ3M2JlMjYxNTU3ZjhjZThhYTM4NDNlYThiNzhmMWU0ZGQ3ZTNmYTJiZDUzMzk0OTIwZjBjOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlNzMyYzhlNmI2ZjRjYTgzM2I0ZDYyN2RkYjQwYzc4ZDc0NjM3ZTQ4YzZhN2E0ZjY1MWU1OTk5OGJhZTA5YTgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7488756121ca4e41a187aeb0d9225e93",
+      "statement": "Device selection is CUDA, then Apple-Silicon MPS unless CARD_READER_DISABLE_MPS=1 (escape hatch because some docTR ops lack MPS kernels and silently fall back to CPU anyway), then CPU; if model.to(device) raises for any reason (covering OOM, CUDNN/driver errors, MPS missing ops), the predictor is moved back to CPU — rebuilt from scratch if that fails — CUDA cache is emptied, and inference proceeds on CPU to avoid a mixed-device state that silently corrupts results.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1360-L1377",
+          "version": "repo-lines-v1:sha256:1868b0be186ecacfd6be0f4c5dea45f00f50ab798e0064ad848f39cba99dafc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmNDUxYTBiOTVmOTQ3MjQ2YzBlYzY4YTlmYzA5NmY5NzVmYzZkMGFjZmVjMjM3NTE1M2UxYzgyNTIzOTM1OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MGM5NTI5YzkzZDY4N2U0N2EzMGM2MGJhMTk2ZmY4MjlkMjJhNGQ3YmNjODFlOWNmYjkxOTk5OWIwMmQ4ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNWMyYTQ4ZTViMmFjNzg0YWI3M2JmNWVhODAzZmQ3YzYyOGZhYjczNzYyOGU0Y2QxMGVmN2U4MjEzOGNjYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxZmE0ZDBmMjE3ZGJlZDMwZTU5MTIwYzY3ODEyYjVhYzFkMTc1YjNkOGViYzczYWJlMThlZTY2NWRlNTZiMGUifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1396-L1440",
+          "version": "repo-lines-v1:sha256:6002411255d22a76296a369b1582a334046effa985e058bb35e6f7202a474b39:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMTA4ZTYyYWU1ZWEzNzEzMzU1MmFlYmMxZGRlMDg4ZDFiNmJkZGE1YTBjNzIzYzEwYjQ2YTVlZThiNTVjODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1NWEzOTc2OTk1N2UzZjYwZGVmY2JjOGRkMjFlODc0YTBmMmNlZjk0ZjdhZmI0NmRjOWFmYjc1YTk0Zjc2NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3YjljODQ5MmNjZjgwMjI3YzJmOWVhODgyYTExM2U4NTNmZWIxODdlYTM3M2Y4MGM0OGYzZjA0NzljYzJmYzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2ZGZkZjI2MzJjMDYzZjFjNmU2NWJkOTQ3ZmZlMTI5M2RkZWIyOWZkY2FhOTY2ZGRkZWUxZDBlOTAzOWY2ZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_da1e3358af1e4066bbaf80fbdfbfc340",
+      "statement": "The README documents that on NVIDIA H200 the OCR predictor caps its CUDA memory share at 80% so a co-located LLM can use the rest of the GPU; this cap is a documented deployment-level behavior of the reference environment and is not implemented in the src/ code.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L41-L44",
+          "version": "repo-lines-v1:sha256:65410efb42a0216e3bf3236fadcc8baece0e216c499a9711ac467696738b27b1:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjk5NTAyMGY3OGU2MzQzMTQ1MmJlN2Q5Yzg5N2MwZDMwZjRmMGQ2MDEzYjk0MjFiMjYzZGU0ZmExZTIxZTFjNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE4Y2MyNTM1NjNiY2JlZmEyMGRhMjdmYjdjYTkyMjcxNjk0ZDFlNDNkODdjMmE4ZTRhZDFmZTExZmE1YzBjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjRmOWViYzkzMWNjM2YwMjE2MDk3YWU1NGNkZjc5MzFiODM1YmI1MDFlNjU5YjMyN2QzYWJmYjNhYWFkOGM4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTIwNDk0MTA5MzJhN2I5NzhhNDBkZmU2MWIzMWI0ZjQ2MWE4MWExNjFhZTI0NzdmZWEwMjUyYTkzYzkzNzE2ZCJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1360-L1377",
+          "version": "repo-lines-v1:sha256:1868b0be186ecacfd6be0f4c5dea45f00f50ab798e0064ad848f39cba99dafc7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmNDUxYTBiOTVmOTQ3MjQ2YzBlYzY4YTlmYzA5NmY5NzVmYzZkMGFjZmVjMjM3NTE1M2UxYzgyNTIzOTM1OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4MGM5NTI5YzkzZDY4N2U0N2EzMGM2MGJhMTk2ZmY4MjlkMjJhNGQ3YmNjODFlOWNmYjkxOTk5OWIwMmQ4ZjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNWMyYTQ4ZTViMmFjNzg0YWI3M2JmNWVhODAzZmQ3YzYyOGZhYjczNzYyOGU0Y2QxMGVmN2U4MjEzOGNjYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxZmE0ZDBmMjE3ZGJlZDMwZTU5MTIwYzY3ODEyYjVhYzFkMTc1YjNkOGViYzczYWJlMThlZTY2NWRlNTZiMGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d14cb075d7dc4a2894cf63323a2de1ce",
+      "statement": "Importing nodes.py starts a daemon thread named docTR-ocr-warm that calls _get_ocr_model() so concurrent first callers hit the populated singleton instead of piling on the first-call lock; it is skipped in multiprocessing children (gated on multiprocessing.parent_process() is None, because pdfium render subprocesses re-import the module but never need OCR) and can be disabled with CARD_READER_NO_EAGER_WARM=1; warm failures are swallowed so the lazy path remains the fallback.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L3192-L3232",
+          "version": "repo-lines-v1:sha256:d12e47b08e828710374004d6a5767d9d9e50aedaea1b7a203072310ee714fb7d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhYTY4N2E0NzY5NmI4NTRjYjJlYWY5MmFkZDgyNjBlOGMwM2VhMTc0MzY4Mzk3MTQ4MmFlMzUzYTMwZjQxOGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwNDAwYjUwOTVjNDhkODc0OWFkYzAzN2I1YTMzNWE5M2RkOWVkMTA2Zjc3N2UwNjY0ODc3MzAyZjlmMTZjZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0ODUwMWFjNzhmNWM0OGE1NDJlZmJkY2VhZjU4MzdmMTViNmRkMzUyZDc2OTdhMTE0N2RmZWY2NDJmMDA2ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5dacbe12bf24b438eb2691f845103d9",
+      "statement": "warm_ocr_cache() in src/__init__.py is the explicit blocking version of the eager warm for deployment pre-warming (short-lived workers, fail-fast on egress firewalls); it is idempotent, delegates to _get_ocr_model(), and weights cache in $DOCTR_CACHE_DIR (default ~/.cache/doctr/) which should point at a persistent/shared path so workers share one download.",
+      "evidence": [
+        {
+          "resource": "repo://src/__init__.py#L28-L40",
+          "version": "repo-lines-v1:sha256:d6a9e486f037c3a86bc91680a93afcc7975e7cc09554e9a64e190f7211e14c7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwOGQ5NzQxMzhlNWRkMjU3MTEyNmQ2MTk0MGUyY2JiYWZlYmY0N2NjMWE3Y2M5MWJjYzc2YmUxOWIwNTgxNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkNTJmODc0ZDlmYzZlODc5MWVjMTVmMDA4YjA2MWMzMjE1Njg1ZmI2NTI2YzFkOTA2NjQ2MjgxNDZhMDJmNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5Mjc1YWJhNGIxNTEyM2YwZDYzN2Y0NzBkNWVhYWJjM2E3YmQ1NzUxNDIwZWFkMGNiZjJlYjc3NzNhYTg5NmEifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1293-L1300",
+          "version": "repo-lines-v1:sha256:88dc428464f7b67c5b12df9d1081aa5a7fa1e494be8b540ffbb7b6406f0e0e6c:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTgxOTk5NDcxMTNjY2M2YTAxY2JiZTlkY2ViOWUyYjMxNDExODEwMjg1NTJiZjE0YmRiOTdlY2E0MzA3NWQ1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDc3NWNlNjcxMjA0ZjFlNzY5NDRkNThhMTA1YzYzMmE3MTM4MGNkNWM3Y2MxYzZlODU2YmI2YmFiYzNmY2NlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTMxMDU5NmNkNTMwODI4M2YyODM3ZTM0NTAzZGJkNWJmODE1NjcyNTk0MDIyMDZmNWJhNjI3MTgzYWMxNmU5OSJ9"
+        },
+        {
+          "resource": "repo://src/tests/test_parallel.py#L96-L101",
+          "version": "repo-lines-v1:sha256:97bab86c4594e20d51e3e993917118a1ebfe8d1c1f87ccd8167b86b362eeea6d:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2JiOTZiMjZkMGU1NjViMTExMzA2NGVkOTY4ZGIwOTdjYjMyMDRiY2ExMGI2MWQ5NGNkZWUzMzRkYjc4YTkwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU2YTJjOWIzNzI4OTVmMzI1MjMwNDFkMWFkMTc3MDNlZDNkMTQxNjJhOTFkNzIxMzU2MmY1YTgzMzNjZmFlOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTc3OTc4NzQyNjQ1YjcyOGZiMjRiMzU4ZDdjZTc0ZjUzNWI1ZmViNjZhMDYwN2JhNGFjMmQ4NGFlY2EwMDNiZiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:55:39.127Z"
+  }
+}

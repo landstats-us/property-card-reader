@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:49f28030e5fb877850d89a058f7fd4add8d96ab7778f911e483e16192493da02",
+  "claims": [
+    {
+      "id": "claim_f11dadd727c743b1bda7e5fdf83ec43f",
+      "statement": "download_pdf in src/nodes.py fetches state['pdf_url'] with httpx using a 60s timeout, follow_redirects=True, verify=False, and a spoofed Chrome/macOS browser UA (_BROWSER_UA), because county assessor sites ship broken/expired TLS certs and reject the default python-httpx UA with HTTP 403; the module silences the resulting Unverified HTTPS/InsecureRequestWarning noise at import time. It short-circuits when state['pdf_bytes'] is pre-supplied.",
+      "evidence": [
+        {
+          "resource": "repo://src/__init__.py#L148-L156",
+          "version": "repo-lines-v1:sha256:c1d7767b0dd2a3bacd8d16343aab9469452da3dbb472dae22378f72f12b7066c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NkNGU5MzcwMGM1NDU1MzY1ZDVjNjk1YjExYTYyYmU1NzY0YzM5YWE0ZTBiNjQ0MjUyZTIwYTFiYWFhM2M1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2UwYTY1ZjY5Zjc0MjMyNTBjZWJlMjNkMzhjODQ5YzBkNGVjNTBiN2MxODIyMzY5YThkYTc5MDk3ZTJkMDM3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI0MzEyYjRmMTczNDFmMzQ0NGViYTY3ODJlZjc5NWRjNjU0ZGQ0YzY0NTkyMmFhYjYzMzRjNWY3NjY3M2U0NyJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1225-L1255",
+          "version": "repo-lines-v1:sha256:fb5a3699ae903ec46b4272b90b6a77104891dff22f30f10e911321fc1545cecd:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NWUxZDNmM2I3NzRlYjhiNTU0Njg1YzI5OTczMjgyMzc4YTFjZjNhNjljNTdlYzcwMTZmZDFlOTc4YjVjMzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwNWY2NWNjMjI1NmUyYThlNjA0N2FlNDcxZTI2ZDdiY2E4Yzk2ZDc0YTNiOGRlNDYyNDViYWNiOWE4YjRkZTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzYzcxYmNmZDFlMDI0ZWQ4MzFhMTllMTIxNDJiYjZhNjFmNjg1MDc4ZTg5M2NlNWYwMTI4M2ZjMzEwZWJkNjUifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L24-L60",
+          "version": "repo-lines-v1:sha256:5f04c2daa0bdd8d695e897c86eae80756dffd67e62faf940b83de21be2ac9166:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5ZWJhZWNjZjMyNzJjZTY1YjRmNDk5YWRmNzJkYjU2NTE3YTBmOGQxZmNlYWE2Mzk5YjEzYWQ4ZDJlMjYxNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiNDNmZDkzMzRjZGQ4YTkwNGIzMDA5MzQ4NDAxOTVhZmY0YjUxYmExOWY5YzJlNTQxNDI0OTk0OThiMmY0YTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxOWI1ZjQzNjZiYzdmNDg5MzEzZGQ1NTgxNjQwNGViNzQ3NmRkZjg1Mjg3ZTZhMzAzMjgwNmI2ODBkNDYwZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyNGRiY2ZhZjQyOWJkMWEzY2MyZmM0ZGU5ZGMyNmY4NDdjZDEyMTgzNTYyNDZhMjI0MWI0MWZhYmZlYTE1YzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_edda249dd4bf470bb02248a0dc63e5fc",
+      "statement": "Content triage uses three byte-sniffing predicates in src/nodes.py: _is_pdf checks the b\"%PDF-\" magic prefix; _looks_like_xml_service_response matches the whitespace-stripped lowercased first 512 bytes against _NON_CARD_CONTENT_SIGNATURES (<?xml, WMS/WFS/WCS capabilities, servicedescription, arcgis_rest_endpoint, ogc/soap tags); _looks_like_html accepts <!doctype html/<html or any leading '<' that is not an XML-service signature.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L948-L950",
+          "version": "repo-lines-v1:sha256:f554ebf659d8843d8eb4b19b11284346544699afc7701368838387f5889508d3:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjM1OWNhMGE3NjFiODYwMWFkNDhlNTJlYWU0YjUzZDc4OTZlMzg0MjhmNWQzZTAyOWMxNmE4NTcxOWYwODc1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVmNTE2MDE1NzczZGNkMTkxZjI2MTczZWExZmM4ZjE0OTQzY2YzYTdmOWY5ZGY1OWE0ODQzNjNjZjViMWY1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDgyNjc2Yzg4OGMxYTRkOWZhNzcyZmNkYzMwMmY3NzNiYzcyOTBlZWJmZjlkYTM2YTM5ZjQ0YzMyMTE5ODM4NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjk5NGQ1NWE2YzM5ZTVhYjI0ZTljMmE1ZGU0ZDI5Mjg3OTVhNzkwMmM4NzEyNjNkMDE5OTZhMGE2NzIyODk2MSJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L983-L1008",
+          "version": "repo-lines-v1:sha256:18d82a96ea67d402c3411447403762c6fa0c3672306b3498983b9d60afb252fd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3OTU0MzhkZGI2ZGRmZTEwYmJmZDdhYzAxYTYyMTIyOTk1OWIxNTBlNWYzZjQ5NWUxY2NkNDQ2YTU4YTY1ZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNTk4NjIxMmUyMmQ4NjFjODllNWMwNTAyYzZlMTkzM2M0ODI2MGE5ODYyZjFkMzEzOGNkZDQ5OTlmMGUxNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyOWE3YWI0YWJjZmNmYmM0YjE0MjUzZTJjN2Q0Y2E5NmMzYTlmMjUyZDRjZDJlMzFjYzI2MTlhMTUwZGU4Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2NDY3YzkyMjI1ZTg3ZjM0MGUzM2ExMDdhMTAzMjNlOGFmNWM3M2MzNzhiY2M3OGJmZGJhYmI3NjBiNmYxNTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5445ffdc8ac0435a912471ed04271596",
+      "statement": "_check_is_property_card runs immediately after download and raises NotAPropertyCardError (a ValueError) for: URL paths matching _NON_CARD_URL_PATH_RE (geoserver, arcgis/rest, arcgis/services, mapserver, featureserver, imageserver, wms, wfs, wcs, wmts — matched on path only, not host), XML/SOAP/GIS-capabilities bodies, and content that is neither PDF nor HTML. Both public entry points (read_property_card, read_property_card_from_url) catch it, log a warning, and return ({}, None), so dead ends fail fast before OCR/LLM instead of after a ~30s pipeline.",
+      "evidence": [
+        {
+          "resource": "repo://src/__init__.py#L160-L163",
+          "version": "repo-lines-v1:sha256:e2f75f185b49c3b6586f5c19ea381afa0f5fb6e1c0f932f3a1b9fb34ab3f106d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU4NDQzNTNiZGI3NzU3N2VlYzJlYWE4ODZkN2NmNmRjMDJhZWI1NTgzYjM5NjgxOWNhMmUyMTk4ODllZmQ2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdiYjhmZDMxYTZjM2M0MjNjODNkMzJhZGIzYmE5NjZkYzc2OGE1Y2NiNWMzN2I3MGM1ODc1ZDBiY2IzYTJkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzI0MzEyYjRmMTczNDFmMzQ0NGViYTY3ODJlZjc5NWRjNjU0ZGQ0YzY0NTkyMmFhYjYzMzRjNWY3NjY3M2U0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzZkZGY3M2M2OGY4OWRlYTg0MzNmNzIzYmM3NTJjM2QwMDU0Y2EzNjE4YWU0NTJmZjQ2ZmM1ZDE0MTIxMWFhYyJ9"
+        },
+        {
+          "resource": "repo://src/__init__.py#L93-L98",
+          "version": "repo-lines-v1:sha256:0770c6f232203573e52daaabbbe70d762e4982cbb4e7fd993cc6056dcb1ec771:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRhNWM2NmUxN2IxNDUzOTc4MzRiOGM4NTRkYzQxOTNlMjEyNTE4MGE4OTk2YTE0YzMxODgzMzI2YjJlZmJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWE0MjllOGEwZDhkYTUyMzk4ZTBhYzI3ZmJkZDA4NDE3NTMxN2IwZGQ3YWUzMjQ0MTIwODcyZWUxN2MxMjUxMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDBiNjE1NTk0NjM2ZTUzNzk2ZDVmZTlmMTY0Zjk0ODRiNDdhNzliYWI3Mjk4ZGEzOWJiNDIwYmM2MzUzNWMwNyJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1247-L1248",
+          "version": "repo-lines-v1:sha256:09bddbdd9914ea7c9d60e6410d1542019e22240cf10b595a0a8e29c518a8786e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJkYmI2YmM2NTA2ZWNkNjAyNjU4MmE1YzBhODViN2RkZjI5MWZjYjZiYzM5N2E1YmM0NGE3OWQzODM1MTE0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjNlNGI1YjU0NzBiYWQ3YjE3ZTAxMzcyOWRkYmVmNjFkYTljMjY5OGUyMjRmZTAxZDgwM2M0YzBhMzFhMDQ5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjMwYjlhNzI4NTQ2ZjJkMDZkZWY2MzY2NmE1NjAyMjczMmVhMzU2ZmYyNTNkYmIyNDA0MGZiZjcwYmQwNDFmYiJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L953-L1046",
+          "version": "repo-lines-v1:sha256:94f89a9cf9968476e3ce93d5ec276b5a0c677bc99eee096489aef406b0328cf0:eyJzZWxlY3RlZExpbmVDb3VudCI6OTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MjI3OTgxMmFhZWJhOGI1NGZlMGQ3YmQwZTVkMDg1Yzk3NTA3YmVjZGNiMzg0NzI0MTYxNjNkOGEwMDE4ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0Y2VlN2Y5NzQwNTMyMWU2ZDMzYzc2MzI5OGNiNDhmMjY4YTgxNjgzZWIzZjdmYTVhODg1YzBiOWI1ODYyMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjMWRhMDMyNWUzZjM4OTk5ZGQ1ZGNjNmM5NzM5NjliZjZlMzljMDVmMjc1ZDhhNWMxZWZiODE1NjBhYjlhN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7df1aee8d4ad46eea4b1f93dd6fc6ffc",
+      "statement": "_extract_scan_image_urls returns resolved image URLs only when (1) at least one <img> src is a raster scan (.jpg/.jpeg/.png/.tif/.tiff, not data:) that passes the _SCAN_IMG_BLACKLIST_RE chrome filter (logo|icon|banner|spacer|pixel|favicon|sprite|background|placeholder), and (2) body text after stripping script/style/comments/tags is shorter than _SCAN_IMG_TEXT_THRESHOLD = 1000 non-whitespace chars; any uncertainty falls through to wkhtmltopdf.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1049-L1121",
+          "version": "repo-lines-v1:sha256:322a4c9018392d3c5c0d843e59a685b59090142ae153e9f92a7e141f6cbd3af0:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMTI5ZWQxNTAwZjRjNDcwZDVhOTFjMGFlNTU1NTQ2YjI0YjkzYjBiYzYxMDBlOTZiOGM3Y2UwOGZkMzI3MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YWQ1YmZmOWUzMjg4NDUwZmUzMzE5N2E3NTY1ZDJmZDE0ZGMyZDUyNDY4ZDc5ZTNmYjc0ZTE4NWYxOGE4NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1NTQ3YmM5MzE2MTcyOWUzOGM0ODUzYzA3NmU5ZjcwYjJiYzRjZmFlZjYwZjI2ZTlmMTFhMDZhMDViMGI3NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3OTUwMTA1NzQ2NWQxMzk1MDc5Mzg2ZmYyOThmOWU0ZTg2ZjNlMTI5MTdjYjYxYWU1NzNlZWFmZmNmMTc1ZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3da2091e89e646c79190b9cf33f20d73",
+      "statement": "The scan-image constants are calibrated on specific county sites: _SCAN_IMG_BLACKLIST_RE exists so rich-data pages like Arlington's property search (which embed a county logo) are not falsely routed through the scan bypass; the 1000-char threshold keeps Richmond County (~860 chars of boilerplate) inside the scan path while excluding Arlington (~1467 chars of data text).",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1049-L1066",
+          "version": "repo-lines-v1:sha256:39b127f22e76bbbb25ddc6923d470566cb13c1decabc831db0ad880ec90b0f7c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMTI5ZWQxNTAwZjRjNDcwZDVhOTFjMGFlNTU1NTQ2YjI0YjkzYjBiYzYxMDBlOTZiOGM3Y2UwOGZkMzI3MWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1NTQ3YmM5MzE2MTcyOWUzOGM0ODUzYzA3NmU5ZjcwYjJiYzRjZmFlZjYwZjI2ZTlmMTFhMDZhMDViMGI3NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkNzJlN2UyZTFiNzBlODYxODZkNWFhZWRjOTUzZTMzMTU0NDI4MzAxZGMwZDFlNzliMjA2ZjFjODVjMWJlOGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c19b961c1b654676bc63bbc85d5815f2",
+      "statement": "When the scan heuristic fires, _images_to_pdf fetches each image with the same browser-UA verify=False httpx client, flattens non-RGB/L modes to RGB (PDF cannot carry alpha), and writes the pages via PIL's save(format=\"PDF\"), which embeds JPEG bytes verbatim — avoiding the wkhtmltopdf re-encode + pypdfium2 re-rasterisation double lossy pass that would erase thin glyphs (e.g. the '1' in an 'A-1' zoning code).",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1067-L1085",
+          "version": "repo-lines-v1:sha256:9f291ae54be45fd60a59aec3314ced8c9e8930e7f2f3df0ce1fe818bf61a2555:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyYTUwMTNjNThhNzJkYmVhY2M5N2QwNmEyZjIzOTVjZjdmMGM4MDI1ZmEyMDMzMzk2MDI4ZTFhMjkwN2QzODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyY2I1YWFlNGMwYjJjYzJhMWM2MDA0NjI1N2ZhYmRmYjBiZWUzZDdjNDg5NmEwNjQ0OGMwZmYwYjNmMDgyZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMzgwMjUxODcxMjQ3ZmY2NmVlYTQyNDNlNGFlZGRhMGU3MzNkMTg3MWZkYjU5NTU4YTAzZjFjMDU0ZGUyNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1OTQ1ZGM4YWRkZDk3NjlhMzQ0MmJkM2ZhMWNkMWI4MjRiNWYzNDc2ZmI5NDAwOGUyMWUzNTljZmRmMzkxNDIifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1124-L1158",
+          "version": "repo-lines-v1:sha256:d6b38adbda443bf2b82e66c539578afd16e2dd46839fc8030eb8945e1f00f89e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmYWNjNzdlMjBmNWY3MjQ2YjE4NDY2NGU5MjIxYTgyNDEwMmNjNzE4OTBiOWNjOWMwNWFjZTljODdlNTUzYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZTQwOGVjN2ExZjBjYzRlYTY0M2ZjYTE3ZmMxYTlkYWRiZjI1ZGVmMjNlNjQzOTA0MTVlMzUyYmM3YTQxYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ZjMzYjdlMGQ4N2MwZjQ1MzdlM2QzOGMyOTY2ZDEzOWZlYzRmM2RjMWM5MmE5MDNlZTNhZmZmMGY5Y2E4MmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM5NmIwMmQ3ZDlhM2MxNWQ5ZjlmZmMzZjEzYmFmZDdjNjU1ZGIyYWViN2U5ZDdlYzY2YzhmZTdhYzRjYzllY2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ecdf1603828e414a848aadc7d03be4d5",
+      "statement": "For rich HTML, _html_to_pdf injects a <base href=\"<url>\"> into <head> (or prepends it) so wkhtmltopdf can resolve relative/protocol-relative sub-resources, then calls pdfkit.from_string(html_str, False, options) — passing the page on stdin so wkhtmltopdf never re-downloads it — with load-error-handling and load-media-error-handling set to ignore and JavaScript enabled with javascript-delay=4000 because sites like Stafford County VA (PublicAccessNow) and Tyler/Aumentum populate value/sales-history tables via on-load JS (~1.2-1.8s observed), and tabbed panels stay in the flow since wkhtmltopdf prints the full document.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1161-L1222",
+          "version": "repo-lines-v1:sha256:be9e10a09e20413574f285c270c0946d9c0a9a786eb00498c54d2a5f28c592c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MTBmZDIzMDZmMjA0MmRjNDE3YmM5N2U0Y2Q5NjE2ZTQwZGRkNTE0OGJhYTg5ODY5OGM2NGU5M2ViYTNmZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NjdkZDA1YTA0YzljZGJlMWM2OTYyMGFjNWY2YjIyZTYzOWU2MmQ4ZDY1MTExZWUzZDQyN2MyZjNjZjk0ODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwYTlkZmFkNTRiNzMzMWI2YmM1OWEwYzc1ODJmMWFlYjg1MjFmOWY0ZWM4MzgyNDhiNDk5NzlmNzFkZWY5YzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY4OGZjMTAxNmJjODY5M2RhNjIyNjczYzU3MDIwMjE3MGVhYzY3YzI5N2I4ZWU2Njc2ZWQxYmE4MDUzOWFlNDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e467a80728ca49d99bd362d7161806fc",
+      "statement": "wkhtmltopdf is a required OS binary enforced at package-import time: src/config.py's check_os_dependencies() (called at module bottom) raises RuntimeError with per-OS install hints when shutil.which fails for any _REQUIRED_BINARIES entry; CARD_READER_SKIP_DEP_CHECK=1 bypasses the check for environments that never exercise the HTML path.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.py#L15-L59",
+          "version": "repo-lines-v1:sha256:088b6506f4ecaf0b8cc290187f8148c156d5ae1f293caa41985c14c884d96748:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyODBlNzgyNjllYTgxMjFkNzI4OTc5MGM0MTcwMTFmMjA2YWU5NjQ2OGI4YmFhMTRlY2Y1ZjYyNzYxNWI2NGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmY2Y1YTFkMWMxNmNmODhhYTA4ZmYyZWNiNGVjYjVjMjdmOWI3MDY0ODVlZDk2OTU3MzFhNWRjN2U1ODlkNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYzUxZWNhZWJmMTJiNjJkZWQ1MDdlNDk3ZGM3MTliNGMxYmZhZDc4MDdiMjM2ZTNjNGE3MDZjN2FkOWIyNDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5e4913c30384466872a9454b7a33ff3",
+      "statement": "The scan/wkhtmltopdf routing for specific counties is pinned by integration tests: test_html.py drives the rich-HTML wkhtmltopdf path end-to-end against a Pulaski County VA card, and test_richmond_va_837.py exercises the HTML-wrapped-JPEG scan path for Richmond County VA; both skip automatically when the LLM server or pdfkit/wkhtmltopdf are unavailable — so changing _SCAN_IMG_TEXT_THRESHOLD or the regexes changes routing for these verified county sites and can cause OCR regressions detectable only via those tests.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_html.py#L1-L49",
+          "version": "repo-lines-v1:sha256:6bb64c91f800582d85569f05b3d2f04ab30b08c114102da389903b6d4cdb16db:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MzA3MzM4NGNjYzBiOTY3YTI4MWRkNzkwODEwMjZhZWIwNTUwZmRiZGY2ODg1YTRkYTI0ZWRiZWQwMTU1ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhMzg1OWIzMTY2MDZiYzFhNTAyZDdmNTE4Y2E0NjgyMjUxY2U5YmRmNDU4ZGU4OTk3NjU3OTg4OTRlNzQwNGMifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_richmond_va_837.py#L1-L24",
+          "version": "repo-lines-v1:sha256:031909e4b33498e1b2c6caa26d5bb09a5e9a651371b162e64c7eb516e3746fba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMjVhMmQzNGU3ZDJmNjEyZTdiY2JiMjIxYTE4MTAyM2YzOTZjN2E0MDQxZGVlZmE2NDg4NjIwZDc1Nzk2ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ef4182f52634af9a7eba76e945227d4",
+      "statement": "download_pdf is the LangGraph entry node (START -> download_pdf -> extract_pdf_text -> extract_data in src/graph.py) and the CLI entry point in src/main.py, and its output key is pdf_content within the AgentState TypedDict (pdf_url, pdf_bytes, pdf_content, pdf_text, property_photos, property_data, result, context).",
+      "evidence": [
+        {
+          "resource": "repo://src/graph.py#L13-L37",
+          "version": "repo-lines-v1:sha256:e0e772d30b7cbc4825a447ff84ea428f0c9376818e0d60dfed139f89ea9ae1ba:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjYzg4NGJmYzk4M2Y3OGE3YTZlNDMyN2NkOWVlMWEzNzIwODJmZDEyZTdhMDJlYzVkMjkzNjRiZjY1NzhiOTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNzMyYzlkNmFkNTUwNGExZjRlOTQwZjYyMTMzYmQ4NGU0NjJiMDI1Y2E5MjYzYTc2ODhhM2IzYThkMGE5ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjZWNhZTRhNzUyOTJmYjIxY2Q2YjQyZGQyOWVjYWI1OTg5NmE0ZWU4OWM0OWU4ZDc4ZmQyMWExYjdiZmY1MjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/main.py#L32-L46",
+          "version": "repo-lines-v1:sha256:eec326446a86f840af4ac727f1769dcbbee694e2ba14a48ac1107119153c7b61:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmM2Q0NzA3M2YyNGFkMjdhZWUwMTMxMWE0NjFmZmE0MDFhOGM0MmFhNjA1MzM5NjM2MzU4ZTgxODI0ZjA1Y2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOWE5YjRlMTdhNjZlYzU4ZjllODg0NDYyNWY1ZjUxNGViOTlkMTJiYmMzNzVkOGMyYjcyNTk4ZWY4YTA0N2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5NTgzY2YxMjM3YjRkODAzMjE1YzRlZTAyMTcyNzcyYWY4NDc1MTQwNmMxMWZlYmZlYmM5NTYzNjk4NjJmNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNDEzNDBjYzIzOWExNTljZTliNjAyMmU5ZjYzMjI4MzJlMmVhZDc2Y2FlOWU0NzU0ZDIxMGViOGZiNmQ1ZTgifQ"
+        },
+        {
+          "resource": "repo://src/state.py#L4-L12",
+          "version": "repo-lines-v1:sha256:a34f861b5643ddd453546446f2350d6a2c5b5b15da05fd866f51aa3ad4bfd266:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDg2NzU5YTk1N2I0YjkxNjBkYmUxYjMyMDAyMmQ3YzY5N2Y3ZjY2MDMzYzk4ZGMwYWU0MjY1YmNmYmJhNjRiOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU3ZWJhZTEwZjY5YmY1ZjU5OGIxN2YzMGMwY2EyNDMyZjVkYzc1ODk5NzdiMDU4ZjZkZGJiZTA5NTg1YWM2ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGNkYjQ5ZTZhZmM2YWFiNTQxNGQyYjBiMmRkZGM4NmRlYTIyZDhlOTc1NDYxNGYyY2RlNDk0NzQ4ZTU2ZTQzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:55:39.127Z"
+  }
+}

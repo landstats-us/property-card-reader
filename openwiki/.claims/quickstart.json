@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3535d0ad0a7c7b4b60917d880c5bd78035fc6eaf2785da5ff1bf3a4ee278e98f",
+  "claims": [
+    {
+      "id": "claim_237294842f7347378cdd951eca4422f4",
+      "statement": "The landrecords-card-reader package (src/ packaged as landrecords_card_reader, with src/tests/ shipped as landrecords_card_reader.tests) turns assessment card PDFs and HTML property pages into a dict of ~94 property fields plus a photo, exposed through read_property_card, read_property_card_from_url, warm_ocr_cache, the landrecords-card-reader CLI, and an optional LangGraph graph — all driving the same nodes in src/nodes.py.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L54-L64",
+          "version": "repo-lines-v1:sha256:7fee38226ec7c3128f59b9a394c064d049dfcc255e604ae852a2766605d7554d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlYWI0ZWM2M2RlNTE3ZGE0Y2Q4ZTVjODMwN2ZiMmM3NzM3ZDM5MTkwYWI2OWYzMmE1ZTllZjgxZWE0NDE2ZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NzZlNjQxNDY1YTY1NTFlOWU5Y2ZmZDdmYWExZTZhNDJmOWI3MjQ4MDk4MTNjOTAzZDdlZGNiNTJmMzAwNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0MDkwMTYzN2RhZTkwMjliNWM4YTkyNDBiZjU1NjZiMjVjZGU2ZWJkNjAxM2YyZjZiZjdmNTVjMGZmZjEzZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyMGVhZjAxODkyYjZlNTk2NjNjZDc4ODM2NzUxY2E4YWI3ODBhOTVkZGY2MTk5M2I2ZjBlNWJjZmRjZjJkZjYifQ"
+        },
+        {
+          "resource": "repo://src/__init__.py#L1-L24",
+          "version": "repo-lines-v1:sha256:9a86f3d468dafc81fa512098d33377c9966f4182159ee553553487fdf6a9f66c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0YWEzMmQyOGU0MWUyODBiNmVjM2Q5NGY0ZGEyZDU5ZjM0YjZlMWY5MGJkNTcxOGY2YWMyZWQ0MmRkOTIzNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkNTJmODc0ZDlmYzZlODc5MWVjMTVmMDA4YjA2MWMzMjE1Njg1ZmI2NTI2YzFkOTA2NjQ2MjgxNDZhMDJmNzEifQ"
+        },
+        {
+          "resource": "repo://src/graph.py#L24-L37",
+          "version": "repo-lines-v1:sha256:b717f440d96ea15538cbd887bf291c82377a2217f1caa0fbc1117bee52fa55cc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1ZWEwYjgzM2NlM2U0MjhjMGQ1MDIzZmZkNTllMjkyYTJmZDVlY2EwNTI4NmRlNzllYTQwZWVkZjMwZjk3MWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNzMyYzlkNmFkNTUwNGExZjRlOTQwZjYyMTMzYmQ4NGU0NjJiMDI1Y2E5MjYzYTc2ODhhM2IzYThkMGE5ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiZTkyZTNkZDE4NDE1ODhmZTA5ZGQ3MDEwOTJmMjU4NzRmZDNiNjlmM2ViNDMwZTRlOWE5ZmM3OWU2NGViODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/main.py#L41-L46",
+          "version": "repo-lines-v1:sha256:b63a0b2e96ea20af85add5fcc7cb4d2921b0caf56b7a735333de64af4add989e:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmY5YTliNGUxN2E2NmVjNThmOWU4ODQ0NjI1ZjVmNTE0ZWI5OWQxMmJiYzM3NWQ4YzJiNzI1OThlZjhhMDQ3YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzdjZmEwNWZlZDhmZDAxZTk1ODZlYTljMDc3ZDYzYTQ2MDc1YmIzNTQyZmFkMWNkODFkNTIwMWQ2MmJiMDMxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q0MTM0MGNjMjM5YTE1OWNlOWI2MDIyZTlmNjMyMjgzMmUyZWFkNzZjYWU5ZTQ3NTRkMjEwZWI4ZmI2ZDVlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_14a980aaea014f779e27939680f856f2",
+      "statement": "Adding a property field requires updating VALID_COLUMNS and assigning the column to exactly one EXTRACTION_CHUNK; an import-time assert compares the flattened chunk columns against VALID_COLUMNS and raises an 'EXTRACTION_CHUNKS drift' AssertionError on missing, extra, or duplicate columns, so chunk membership must stay in sync with the column set before the package can import.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L110-L146",
+          "version": "repo-lines-v1:sha256:4462368521c5bd0130980177be8151f582ee04494a2bf8cf6eec1714ffe92c85:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NjA3NjkxMTQ1MWE0MjlmN2E5YjA3ZThmYmFjZjg4MTJlNGZiNjE2OTEzZGQ0ZDc1ODk1YzYwMDg4ZmU0ZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2N2Y4M2MwNTY3ZGM0NTRiMzZkODllZjI1ZWM2MDk4N2Q3MzZjYjEwMjQ4Y2ZlMDZlNTIwYWY0MGRjN2UzNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhNmQ0NDg1MDViZWQ3YmEwZTkzYjI0NWMwY2EwYTk0NDBkYWE3MjI0NjYzZDMwMDY1OWFhYTFhZmJjMDQ1MDMifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L65-L84",
+          "version": "repo-lines-v1:sha256:b5369b28ed5ecdfda12215320e085b3983e5e6519b993e9a5ea72de2c7f74d8c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NWM0ZDhhODY5NGNmODFhMDAyZDE5OTA4NjJiMTQ1OTBjYTUyNjQ3MjQ4NjIyZTcyNjEzODJlZDE3Y2VmNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1NzBmOTM2MDA0MjhiZjg0MjdiYmFlMzU3Y2I2ZmNiNDA5NjQ0MGUzOGE0NDQwYjg0ZTRjOWQxMmUxMjQ3YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjljOGExZDRhODdhYmFiMDkzYWJkMzc4NTgwYThkNGU4NzIzYzhmY2ViYjAxZDRmOTQ5MGE3YzI1MTBlMWQxOGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3838b43b6eae4027bc840fa5ec70f8bc",
+      "statement": "EXTRACTION_CHUNKS is a positional CSV schema of ~14 chunks with at most 10 cells each; chunk order and column order within a chunk must match the prompt's CHUNKS section because the LLM cannot recover from column-order drift and downstream code would mis-attribute fields.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L91-L137",
+          "version": "repo-lines-v1:sha256:7cc33dd69a1838595fa2de2d046902758c9183e26e5c3434b8b34781573bfccf:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MmJmYjllZDdkZTcyZjBlMTg3OTA5MjEyNzExMWRjMGMwZGZkMjdkOTg0MDZiNTc1YzVkZDRmZWUyMjM4MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YmUzZDBhYjIzMTMyNWFkZWY4Y2ZiODZmZDNlMjEzZWFkNTdlNGI3YWU1YWUzYTQ4MWRmNzIyNDRhYjA3ZTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwODQ4OTM1ZTM5YmIzNGMxZjRlNDIxMmMzNTQzYzA1OWY3OGExMzJmOGI4MTgzMDhlN2FlYjQxNDkyZTZkODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmOGQyYTFmZjU0MjJlYjhjOTUxMDljNzQwODI1YmRiNzc5ODRlYjJiYzMyZjU1M2JjYThhNTJkOTM1YTE4YmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a59e782d29124239a94f255ea1f84e57",
+      "statement": "src/config.py loads a .env file via load_dotenv() and raises a RuntimeError at import time when wkhtmltopdf is missing from PATH (with per-platform install hints); the check is bypassed only by setting CARD_READER_SKIP_DEP_CHECK.",
+      "evidence": [
+        {
+          "resource": "repo://src/config.py#L1-L59",
+          "version": "repo-lines-v1:sha256:18eef5da0494910aeebd68229ca0d61e54ba669c660edf3cc2b81252f8f95186:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjdhZGZmNTI0ZTA2MTYwMjJlYWRkOGY0YWYyMWEwNzc4YjI5ZmM0Yzc3YmRmZWZkMWFmY2UyY2JmNWU0YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmY2Y1YTFkMWMxNmNmODhhYTA4ZmYyZWNiNGVjYjVjMjdmOWI3MDY0ODVlZDk2OTU3MzFhNWRjN2U1ODlkNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_05119dc7737848378763d50e02a79517",
+      "statement": "The default LLM environment is: CARD_READER_LLM_BASE_URL=http://graybase:8000/v1, CARD_READER_LLM_API_KEY=dummy, CARD_READER_EXTRACTION_MODEL=gemma4:26b-a4b-it-q8_0, CARD_READER_PHOTO_CLASSIFICATION_MODEL=gemma4:e2b; the pipeline talks to any OpenAI-compatible /v1/chat/completions server via the openai SDK.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L18-L27",
+          "version": "repo-lines-v1:sha256:b53b0a67bdcee7c88f3741d23b23aacd287fc3810645596202f0d1c5e028d308:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJkYmViMTg1YmYyZWRmZGE5YzQ5NTRkOGI1Zjk4MDE5ODZjYTdkNmE0ZDIxNDFmMDJlMjE5MjU4N2NkNGVkYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzYWIzOTJhOTU3NWE4MTAxY2E4YzI0NGU0NzEzYjBhYjU5MWIxOTRlYjcxNzYxNmZiNThlYTJjZWEyZGIyOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkMzllZTFlYTNmZTE0YjMxNGY3ZDRmZTc0MTg1MDExODRhNGY0MjYxYTU3MGQwMmYwODg5OGJlNTQyMjBmOWIifQ"
+        },
+        {
+          "resource": "repo://src/config.py#L8-L11",
+          "version": "repo-lines-v1:sha256:1081e7152f379046f13f45868ab13c9428c8e53a24c02db62eded9c76a2a0b5f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjM2Y2UwOWFhYmY3MzE4NjY0ZTIyNTkwMGJkNjUxMzg5NGNkZTU3NjMxMjQxOGU5MTQ3M2Q5MDA4MjE0MzBhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmM3M2I0YWEwYWY0NDMyZGY2MmRlZmU3ODhlZjY1ODkxNzRiNGY1ZTI4NTJkOWQyMzQwYTcxMzIyYWUwZGZkZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmQxMDU2ZTVjYTZkZjhmZWY2YjBjZjQ1OWFhMDAxYjcxMDNhMjRlZTAwOWY4NDU4MDgxYmI4ODQxMDJlYjUzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGZjNTFlY2FlYmYxMmI2MmRlZDUwN2U0OTdkYzcxOWI0YzFiZmFkNzgwN2IyMzZlM2M0YTcwNmM3YWQ5YjI0NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_16001afd526a4e788ee5f5cc00c52394",
+      "statement": "The pytest suite requires a reachable OpenAI-compatible LLM server and skips automatically when it is unreachable; src/tests/conftest.py forces CARD_READER_STREAM_TO_CONSOLE=1 with DEBUG logging, and pyproject.toml sets addopts='-s' so raw stderr streaming from _stream_llm is not buffered by pytest.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L66-L76",
+          "version": "repo-lines-v1:sha256:5d4cc7fd3d297e634a92da2667daa9bccb48516b4eae6d4f685714e5caa1e04e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMjNmYmIxZGNmMTMzNzMyMjg2MmRjOTZiOGIwOGQwZTk0N2IxNDE2MWFkNmE2MmRiZWUxODJmYjlkMWQ1YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMzFlNDFjNjg0ODM3ZWQxNjBmNzU2MTNkMTYwMTg0NWIyZGE2ZTQxNjhmMWZiM2Q1NmMyZjgxZGE4OTkwNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNWIxOGY0NTA0ZDY0MzY0MmY0YjQ0ZGJjNTFmYmFlY2EwNTAyMWE4MWRmNWJjYTJkMGZhOTU5ZjAxNDI2YWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/tests/conftest.py#L1-L62",
+          "version": "repo-lines-v1:sha256:615150036651f1e8c7df0f9a584d51d1d7c93af1c9bcd6f3fc927761b2ffdea7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxZTQxYmIyMjFkM2VmYmVmMDAxNDI1NjIzODk4MDIxNzM1OWFjN2I4ZDliMDJmMzJhOWY3ZWVlMzE1YThlODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNjEzNGI5NmJhMWU0OWQ5NjExNmE4YjYzZDY3ZGYzMGY2ODJiZmIxOWU0ZjgxZDE5MmNlYjM0YjE1MDZlZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L13-L13",
+          "version": "repo-lines-v1:sha256:190ec381a08698faebbb86fa0b7c9c6505e376fffc30ad7ad9ba5f567f6eced4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkwZWMzODFhMDg2OThmYWViYmI4NmZhMGI3YzljNjUwNWUzNzZmZmZjMzBhZDdhZDliYTVmNTY3ZjZlY2VkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTkwZWMzODFhMDg2OThmYWViYmI4NmZhMGI3YzljNjUwNWUzNzZmZmZjMzBhZDdhZDliYTVmNTY3ZjZlY2VkNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDRjZjExZDIzOTNmOWJiODBhNmNlOTIwMjhiOWM5OGJhOGZiNzE0ZTljYmQ2MTk5NjgyMjlkZGY3NTg1YzZiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjFiNDA0ODJjNTEzNTAwY2E4N2U0ZWZlZjljMWJkNzJmMWJkYTA0NjFkNDFiN2MyNDZhYTg5ZDcyM2UwNzE4MyJ9"
+        },
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L330-L343",
+          "version": "repo-lines-v1:sha256:76fdd0dc26465392a7878aebd2bab6e94626e417dc6f0e415b8ccf0649f0caa0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwODZjNmUwZTRmZjYwMWYxYjdhZTc4ODEzZTQ4ZjE5ZWY3ZWM3MzRhNjkwZDNhMTgwZTc2Zjg5ZjAwZDQ4YjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwYWFjZjU5MzA4NDAzMTY4ZDNlNmUzMjQ5ZWQ1YWEyZjczZDZkYTE2MzRjOWRiZDVjNmI5MjA5NWIxNWQ5ODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMzhlMzAwYjg1N2YwYTEzNTdiMzliOTE5NWZiNmFlYTJmZWNmOTRkNmUyZWUyNDFjYTA2ZTk5MWMwMzYyZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_340aa5ea56454941a6c0096f947c78b9",
+      "statement": "AGENTS.md mandates treating source code and tests as authoritative, using the openwiki/ evidence index just-in-time rather than as startup reading, and preferring the narrowest quiet validation that proves a changed behavior while preserving complete failure output.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L1-L16",
+          "version": "repo-lines-v1:sha256:3f65427f27766385406120665601b3866f854937467101977cfcd5ab695bd575:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMTgwZjljMTI2OTAzYmNjMzMxYWE5NTQ1NmU0OTQ0NGE3ZDRkMDExZThhMmE4M2Y1ZGM4NzAyMzkxODEyZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5Zjc4NzE0ODkzYWE3Nzk0MmNlYTFjNGEyZTAyMzFkYmI3ZmEyYTQxYTcwYzgxNDYwYTNjNjc1NjJkYTNhYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6aa26e5d13c149479f8b3f6dc74721eb",
+      "statement": "The OCR predictor model weights are downloaded to DOCTR_CACHE_DIR (default ~/.cache/doctr/) on first use; warm_ocr_cache() force-loads the model so short-lived workers avoid first-call download latency, and it is idempotent.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L31-L36",
+          "version": "repo-lines-v1:sha256:acdbc203ec9955141cca0c3cc023bd5c4b94ac43f6cbd0ca9893602e66aba4b4:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDliMzAyYzRmZjAxOWEyZmE2NDNiMDUxNmU5MTlhYmM3M2Y5NzAxMjBiMzEwM2JjZjUwMjg5NTQ3NTcxOWVmNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTg0ZDM1NmI5OTZkODA0ODJlNGEwMmVkNGRiM2NmZWQ1MDM2NGM4YTg1YWFkZGM1N2E2MDExZGJkOGJmOWQyOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQzOWVlMWVhM2ZlMTRiMzE0ZjdkNGZlNzQxODUwMTE4NGE0ZjQyNjFhNTcwZDAyZjA4ODk4YmU1NDIyMGY5YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM4MDdiZDc4MmNjMWQ3ZDcxMDk2OTg3NDdlMWUyZjU5N2Q1YmMzMGM0YjM5ODVjZTU1NTQ4OWI5YzU5ZjJkMiJ9"
+        },
+        {
+          "resource": "repo://src/__init__.py#L27-L44",
+          "version": "repo-lines-v1:sha256:9665961b801b7156da8f09b519e320f3d64896dfa42571e93ad6544fc18dd940:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyNWQzNTllZjEwZmNkMTIzODRlMjA3MGYzNzgyZTQ5ZWQyNzVmMTQyYzlkNjE0OTQ0ZmNmZGQwZDFiZTExOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNlZWYyYjVjNGFhZWQxNThhMzVjZTFmMzc1ZGYwZDMwOTNmZDY0YTk3NWQ3M2JmMDZjOWRhYzMwMGEyMDVmODQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:55:39.127Z"
+  }
+}

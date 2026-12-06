@@ -1,0 +1,236 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:2450598cba9fab4286e0ae4f81a6b212dd18db1337a6925d529648fb83f4b2bc",
+  "claims": [
+    {
+      "id": "claim_241b6ace9f6d48639a3c07c0bddb1f2a",
+      "statement": "extract_data short-circuits: when pdf_text has fewer than 50 non-whitespace characters it logs and returns an empty property_data dict without invoking the extraction LLM or any post-pass.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L3159-L3172",
+          "version": "repo-lines-v1:sha256:90a78563a8e697eaac6a7ddeae9220044b5a96675166316009b0aaddfc4fd753:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZjJkNTk4NTRmMjAyOWRlYTc4OWEwZWM5YmMyNTY5YTAzZjA4MzM0NjBlMmZkMjgzNjVhZDNmMGFiMmQyNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZDZkOWIzMGJhZjc4M2M0MDhmMjcyY2RiNjBhMDMyZWY4NGZmODQyMmNjM2IyM2IzYzZlNDFiYjkxYmMzM2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxNmJhNmRmZDljMjdmZjRhN2MwYjU1ZTY3YzU1ZDRjNDkwODc2OTVhZGQxOTU3ZGFmMzVlYWIyNDcwOTQyNTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_09e931aca7ce40bcadcc46ff48731e02",
+      "statement": "extract_data runs its post-passes in a fixed order: _reconcile_value_totals, _retry_parcelid, _recover_heatfuel_from_hvac_chunk, _post_extract_heatfuel, _post_extract_heating_cooling_codes, _infer_heating_from_central_air, _post_extract_zoning, _post_extract_roof, _strip_misplaced_struct_values, _post_extract_extwall, _post_extract_taxacres, _post_extract_bldgsqft, _infer_state_from_zip, _drop_unverified_none.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L3174-L3189",
+          "version": "repo-lines-v1:sha256:713540f4057e3657bad0607c6393dd71ed67b22de99368e2a825901044f2059d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNTZjZGRiOGMyMDg2M2U0MDk1YTlhM2NhMGRjMWNlNGQ0YWNlODMwYTM4OTYwZjRhNzU1YjgxZWRkMGMzMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZWU1YzBjNGVjYWQwZGJiN2IzNjNhZGI0NmZlZjhmYzY1MjViN2E3YjgwYzBhYjVmNmIyMjFlNGNiMjVlMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ODc3NzNhOWM1MzY2YmEyNDI3MDA1MjZjZWY2Y2I1Y2JjMmUyY2ZjZGIxOWYxOWU5OTFlZTYyZjM1ODYxNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0NmQwMzkzOTQ2MDJhMzgwNzI0MTExOTc3NzhiNmY5YjAwNWI2OTAwMzQ2MjhiMzQ3YzkzYTAzYTNhNTA0MDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b2b550e9c0b4be298c80d6c895aac57",
+      "statement": "_strip_misplaced_struct_values must run before _post_extract_extwall because the extwall recovery returns immediately when extwall is already populated; stripping contaminated values (roof tokens or numeric/1-char artifacts) first unblocks the text-driven recovery from a real 'Exterior Walls' label.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2841-L2856",
+          "version": "repo-lines-v1:sha256:d7edda98fce7a850e1c3788275bb546de3f42c39f82ca2f192b12263aa8f8519:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MDExMzEwYzcyZjE1YTU3NmI2NWY3ZTA1NGQxMzZhZjU5YjQ5ZWVhMWEzODYxZjQxYTExZWJmNjA5NGE5MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiODZjODRmNWFhMTc2YjZhYjU5YTQ3MmM0ODU4YjNjOTRiYTliMjA5M2I0NzBlOWY1ZTE5ZTAxYzZjOGFlZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0MTZkNDAyNDJjM2VkMmE1MWI2YzZmMjBjMDMzNDNhYzUwZTUwZjg5ZjU0ZjZmMTdlMTM4ODIwZjI4YjMxZTEifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L2884-L2918",
+          "version": "repo-lines-v1:sha256:3ff0558e038e9ef0ca3531c611bb542b08f92afb8230b2f1cd64d11b2a16a04f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZGNjZWRkMWM4OGI5MmU3M2E3YWMwMjVhZWFkYjNlYzAyNjU3YTg5YjA3MDllZjYwM2YyZTQ4ZGMxZjQ3NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L3181-L3186",
+          "version": "repo-lines-v1:sha256:cc4b102ec10c3a5cf3aca13df0f958c9c81175876e5890b82de5c41ab59037d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjE5NDRmYjJmZTJjYzFmMmRhZWQ4NTI3YzJjNjEzYmM0OTVjNTc1Yjg1MDVjMmFhYWI5NDlmOTI5NDYyYTMxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzI3NDQ2NjcyZTE4NDE5ZDk4MGUwMDM5NGZlMmQ2NTJlNmU4NGE2MmFjN2VjM2Q1MzdlM2Y1NTk3Y2I4ZWZjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2YwY2IzYmM0NWY4NmEzNDcwZjdjMGI2M2I0MmMyYjcxZDAxNzk1ZTYwYjFjM2E2NDczZWVlMzViMzAyNWQwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTcwZjUxZjQwN2EzODYyOWUxZWQyZDZlNGE4ZTAwMzIxNzEwYmI3MWYxNzY2M2IyNjc4NTE0ODdkMDg0MzU0NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_41b89b95f4a6453ca0dba966b217e3d5",
+      "statement": "_reconcile_value_totals enforces landvalue + imprvalue == totalvalue: it arithmetically computes the missing value when exactly two of the three are present, re-derives the smaller component when the sum is short (sub-row mispick heuristic), and recomputes totalvalue when the sum overshoots (stale total), logging WARNING on each correction.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2071-L2153",
+          "version": "repo-lines-v1:sha256:15589a498722d85fdb0c65f49fa068fabcf9966003bdade66b9089e7152da8f1:eyJzZWxlY3RlZExpbmVDb3VudCI6ODMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZDllMGQ1Y2I2M2I0MTkwMDM0MjAxMjc0N2FlNjVkZjNkN2MxODczOTdlMThkNTMyOTU0MmE3NmZjZjUwNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZjYxNjViYjAzM2JlNTRhMjE1OGY4YjBlNTcyZDg2ZjJjNTU5ODQzNTRkYjI3NDNmZWNhOWNhMjIzYjVkMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyMTdjZTBkZDY3N2NiNzZkMWU0ZDllZmZhYzEzYWFmOTE0OWU3ZDllNDU1MTE4YmJiYzlmMGU5OGI1M2RkNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NjMwM2Q0YWI0N2FiZGVmMjU0MTE1OTA5OWNjZTRjNDE5ZWMzM2Q3ZjdhNTM5NjJiZTNmNDJkYzZjNmJjNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_20de562484ac4ff6a7c125d9c111644e",
+      "statement": "_retry_parcelid re-queries the LLM exactly once, via PARCELID_RETRY_PROMPT, when parcelid is a string shorter than 3 characters; a corrected value is stored stripped and uppercased, while a non-JSON answer or still-too-short result keeps the original value.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2156-L2211",
+          "version": "repo-lines-v1:sha256:710975a9908288d3168fee2fc40f0ec0084a48d02a5e12ebc84173acbfe806fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYzgzMjcxNDg1YzY5ZWQ0MWRjZmZlMmYyMTFjMjRmYTE5M2QyOWYwMDY1Mjc1ZDVjZDNlNmU4NmY4NTc1ZDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0N2MwMTc5ZjBjYjk5Mzg0NmE4NmE0ZDYwYjViNWMzZmJkZmVkNDMwYTFlMzU0YjEzOTE3YWI4Y2ZkY2NhNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_563aaadd11aa482bbc444b50f34e3c25",
+      "statement": "_post_extract_heatfuel anchors on 'Heat Fuel'/'Heating Fuel'/'Fuel Type' labels (never a bare 'fuel', to avoid fireplace entries): it scans a 500-char window to recover a missing heatfuel, and only overrides an already-canonical value using a tight 60-char window so stray 'GAS RANGE'-style tokens cannot fire it.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2296-L2410",
+          "version": "repo-lines-v1:sha256:65721544dfdff0d7ae828cad8466afe229cb89d8121b93e885f0dd03ac90f28f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE1LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0ZDZlNDgxNjJiMjJkMmE3MGUyMzM2ZGE5NmRkY2MyNDZiMzZkMTUxODM0OTQxYjM2NTljYjQxNmQ5MzhiMDU3IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJlMjNlMzFiMzUxNjdkMDkxMTA1ZGE4ZDY2ODI4YWYxODE3YjQ5NWJkZmIzYmFjMzUxYzdhZjE4YmFkNzYxNjI2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1YjEzZThlMjI4NmI4MmQ0MWJkYmUzMTg0YjAyMjUwMjQwNDdkNjNmNWQyNjkxYWEyMDYxZWEwN2I2ZDkxNjQ2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJmMjk2MWM1MDAyNzU5Njk0ZjNjYzNiNzE4MDY2OWYzNmJmMmQ3ZDAyNDFlOWFiMzczMmU4MmQ1NzNiOThmMDYzIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ffe3699384a46cc8c01528eecbc15d8",
+      "statement": "_recover_heatfuel_from_hvac_chunk is a text-free realignment pass: when heatfuel is missing and the cooling or heating slot holds a canonical fuel name, it moves that value into heatfuel and deletes it from the source slot, targeting the known 3-cell HVAC-chunk misalignment (e.g. 'HVAC:,,ELECTRIC').",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2585-L2613",
+          "version": "repo-lines-v1:sha256:241e823e4a0af81ff56e5e701b4f6c0423c21ffb8b9a175a2b077320be42c1c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiNjBiZWE1MTBhYjhlNDQ0ZWI4NWFmNjM5MWU3MDA5ZTFhM2ZjYWQzNGZlZGQzZGJmMmMyNmZjNWRkNTE0ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZjYxNjViYjAzM2JlNTRhMjE1OGY4YjBlNTcyZDg2ZjJjNTU5ODQzNTRkYjI3NDNmZWNhOWNhMjIzYjVkMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhYTI4NTVjNzhhYjQ3NGUxMjg4ZTIyNzg1NTJjMThhYTExNWQ4MzEwNDRmMjFiNWE1NTI0MThjZTVkNWEzMzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_53afb0b28ab14e9fb1901b4e37d19bb1",
+      "statement": "_post_extract_heating_cooling_codes sets heating=CENTRAL from a 'C-HEAT' token and cooling=CENTRAL AIR from a 'C-AIR' token, overriding an existing value only when it is missing or is itself a canonical fuel name accidentally placed in the slot.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2616-L2672",
+          "version": "repo-lines-v1:sha256:c9c9e6930012ed1cde4c9e8d6529593d0e57cdb0eb383dfd10fce3332ba4b721:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2NTFiZmJhZTRkNDc1NDU4NDc4MjJmMDVlYWZmZmMwMmU2NjQ0Njg0NTkxNDBjNDc5YjkzNzIzMmM5ZmZkMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZGI1N2M4YmVhMGY3MGViYjM0M2NkYjgxYzVjNTg5ZDNlMGNhM2U5Y2Y0Yjc0ZWZkNjExNTg3ZmFlMjViOGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkZTVmNGZiZWExOWU3YTYzOTY5MTAzMWQwNTNmZWMzMjUxZWNiZjExNjAyZWYwNDYwNjBmZjlmZGMyODU5NjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4b5ddb1ce4d24602b76bf9d786de05c6",
+      "statement": "_infer_heating_from_central_air copies a CENTRAL cooling value into heating only when heating is empty, the OCR text actually contains a 'Central Air'/'Central A/C' token, and the AC percentage is not explicitly zero — the zero-suppression exists for Henry County VA mobile-home cards printing 'Central Air % 0'.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2924-L2982",
+          "version": "repo-lines-v1:sha256:698f73d40e5a72f94748b3af39953d0a9f49cd7696c645545911f8172903c1bb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhM2VmZWMzYjkxMDEzNGYxYWVlZDc3NmQzMjJlODlmODFiZjAyNGMxMjY5ZjRhOTUwMjgzZTNjNTczMzI5YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYmIwNjlmZjc2MWU1YWQwMDk3ZTljZTk3NTdiM2JmMjY0MWUxMzkzMDE4Y2FmZWY5NDBmNDNjNTAwZjZhZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhM2NmNTE5MjM1NGY3MTYxNWFjNTEwMzRiM2U5N2MyMGVkYTk5NjQzZmNhZjViYmU2ZDQxYWQ1OWJkMTIxNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2ZjJhYjA0YWQ4MmVkMmJiYmFiYmRhOTFmYWI5YWY0Zjk4MDU0NGFkYzBjNTNiNjg1ZTA2N2FiYzlmZmQwMWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_98eea288ad704827ad0c3e2eb83affac",
+      "statement": "_post_extract_roof scans a 300-char window after a 'Roof Type/Material/Style/Cover' label using _ROOF_STYLE_TOKENS and _ROOF_COVER_TOKENS to fill missing roofstyle/roofcover and to correct swapped values (a cover material in roofstyle or a style word in roofcover), recovering from LLM fragmentation of multi-word roof cells.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2434-L2543",
+          "version": "repo-lines-v1:sha256:76b08c85bbf321723ee53a5232671534800a5e2486057dea90a691212ed9b3dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2M2ZjYjJiM2JkODFhZTQwMWY0MWNhZGYzYzE5MmExMmNlOTVkZTE4M2IwYWYyYzhjNDg2YjBmZmNlYTZiZWRhIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhOThiMDYzZDliNDdlNjUzNzk2MjU1NzJjY2UxOTc2NjlkNTc2N2UxMmMxOGJlMDc1NjUyYjhjZDk4MWNlOGQ1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjMzllMTkyYzM3OTNiMjhmYzBlMGE3MzEwZmExNDdhYjI1MmFmMDFkNTcyN2ExMWNmNGM1YzZhOWVjZTRmNjBhIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec68055cadf54cf4bf7ec838c3ed8947",
+      "statement": "_post_extract_zoning recovers a missing zoningcode from a 150-char window after a 'zoning' label, preferring letter-digit codes (_ZONING_CODE_RE) while skipping lookalike headers via _ZONING_BLOCKLIST, and falling back to plain-word classifications (AGRICULTURAL, RESIDENTIAL, ...) for counties like Charles City VA that print no code.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2545-L2583",
+          "version": "repo-lines-v1:sha256:01fe0fd8b9f71099d7658d2f32a2e0768cd301b63a1e2177ccc9465d4be6fbc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxODkwN2FiZTgzNGRkZTgwZTk2NjU4OGNhZDlkY2UyOTg4ODAyNzcwYWY1OTVhMWFjNDNlZTRlYzNhMzkwOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUyMDk4ZTcwNTQ2MDY0MTAxMGE3MTVmMTIzNTgzMmQ2ODFkZjgwMWIzZGU5MzI3NGVmZjI0ZTE5MWJjZjg3ZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed9a0631db5b4c13ba25fdbd424db0fc",
+      "statement": "_post_extract_taxacres takes the first decimal token within 120 chars of an Acres-family label (bare integers rejected to avoid ZIP/vision-ID matches, sanity band 0.01–10000), while _post_extract_bldgsqft walks area labels in preference order (Total Living Area first) taking the first plausible 3–5-digit integer within an 80-char window (sanity band 200–50000).",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2741-L2790",
+          "version": "repo-lines-v1:sha256:991f8fea9f24d5860c663f7bc3b73d6822b3e74f0567029e9d2198f8f6a69a9a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxMzdiMjZkODEyYzJkYWRkZjAzYjRlNmIxM2QwYTQ1ZGQ1MDU4NTRiYWI4MWE1OTk4Nzc2MjUxM2U3NmJjNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhODQzMGMyMWMxNmZjMTgxYzFhMjlkNDIxN2MzYjJlNDdhYTU1ZTVhYTYzOTk2ZDkyZmE5ZTk4ZmZmZmFhYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzNjQwY2U3YzA4MjRiNzJmZTg3MzNkMmIxZWI5MDM2NGYzM2Q3NjNiOGQxZTM4NDJmNmEzNGMwOTMzN2QzNGQifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L2792-L2839",
+          "version": "repo-lines-v1:sha256:6ef06a6d74cac2adfebfcbefcb3566c4c2a97ac4e13d259801d3a197c9f8d190:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMjE5MTljNDA2YzFlYjBhZmNjMTAwYjRiZGZhY2JlNDAyMzliMzI5YTIzODAwNjQ0ZTgzYzY3YTI3MTBjNmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMyN2FiODYxMjk5ZmZmYmE5ZWE1OTFlNTBiYTIzYmVkNTFkMzk2MjExYjkyNmZlYjNlMDU1YWVhYzc0ODEyOTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhMGQzOTIwYWU1N2Q4YzBmNDdlM2M5MTQyNTEzMGYwYTEwYjI4ZTNiMzM4NThmYjNiYWIxMmY1ZTk0ZDY4MjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d115fc9439024bab8c344c0b401057f4",
+      "statement": "_post_extract_extwall recovers extwall from labels like 'Exterior Walls'/'Siding Type' by scanning an 80-char window for canonical material tokens, but rejects matches followed within 16 chars by 'Type'/'System'/'Class'/'Code'/'Cover'/'Finish' — those are neighboring column labels (Wythe County VA), not values; it no-ops when extwall is already populated.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2841-L2882",
+          "version": "repo-lines-v1:sha256:9a4e22c7812635942958f4ce691378543815f5bc8459a15a95ba1a37fb3663a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MDExMzEwYzcyZjE1YTU3NmI2NWY3ZTA1NGQxMzZhZjU5YjQ5ZWVhMWEzODYxZjQxYTExZWJmNjA5NGE5MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OGIwNjNkOWI0N2U2NTM3OTYyNTU3MmNjZTE5NzY2OWQ1NzY3ZTEyYzE4YmUwNzU2NTJiOGNkOTgxY2U4ZDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkZGY0MWViNjkwYzRhNWRjZmY5ZTlkNmQ4ZWQ4MGE3YjU4YTAxOGM4MWM2ZmIwZjY1YmY4NThmZGFmZjM1MGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f05ff0118d7c400ea09fac38331d0076",
+      "statement": "_strip_misplaced_struct_values deletes attic values found in _NON_ATTIC_VALUES and extwall values in _NON_EXTWALL_VALUES or that are 1–2 chars/digit-only, logging INFO per deletion, so roof-row fragments shifted by the LLM do not propagate or block later recovery.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2884-L2922",
+          "version": "repo-lines-v1:sha256:b73725ef6d95c3fe7e47b5ab35b8e4093d1233f5e68855d039e76d598958d26a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlZGNjZWRkMWM4OGI5MmU3M2E3YWMwMjVhZWFkYjNlYzAyNjU3YTg5YjA3MDllZjYwM2YyZTQ4ZGMxZjQ3NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2N2IxNWYwNGViYTFlMzdmODk5MDdhMzI3ZWZkMmI2NzM0ZTUxNDRlYThjNTA2ZDgzN2FhMTc3ODAzNmNlOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_47499a6210df44c08a75197b76e88789",
+      "statement": "_infer_state_from_zip fills missing parcelstate/ownerstate from the USPS 3-digit ZIP-prefix map (_ZIP_PREFIX_TO_STATE), and falls back to parsing an 'X County, <state>' header in the OCR text for parcelstate only — ownerstate is deliberately left bound to ownerzip.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L3041-L3095",
+          "version": "repo-lines-v1:sha256:e4440e014410c7b71e31b9c977b9e614b5ae286ad9b0377c369e409574edc886:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNmNiMDY2NTVjNzk1YmIxZjA1ZmQ4YmQ4ZGRlZmJkZTI3ODU2MTNiMTkxYTBjNTk4NGJkZjA3NWUyZjE1MmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4MmUyZWVhMWVhYzBmYmRhOGNjMDk5ODQ0Yzc2ZmJkNzY4ZTBmNDY2NTU5MTIyMTA2YjQ1ODZjOGJmOWQyYTYifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L3097-L3129",
+          "version": "repo-lines-v1:sha256:2c9605024a5e20f409c57fede00f94b977ac014dc0e208a689dd83f78d94dd51:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyMjYyZmE1NTkxMzBlMThmZTgyYTRjM2YxOWY3NTlhOGZlM2U2MTM3ODdjOGE1MDY0ZjA1NGJkNjQ3OTVjMDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MDE0OWUwNjlhZDY3ZWNjZjQ3MzY0NmZmMWM3NTAwNTBkMzI5ZDExMDAxOGRjNTc2Njg3OGVhZmExZDYwN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiMjNkYjU5Y2M2NjQ4YmU0MTA3OWY5OTY4MmQ3MjI5MjFhZTgxOWM3M2JkZDExNjhiZjk3OGY0OWIxODQxNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_01f97fae8c8f41e289efcfb9093cba03",
+      "statement": "_drop_unverified_none runs last and deletes every field whose value is the string 'NONE' when no case-insensitive 'none' token appears in the OCR text, on the premise that the LLM only emits NONE when the card literally shows it.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L3131-L3157",
+          "version": "repo-lines-v1:sha256:725253a6ce1cc28c394954ce68fbdbd323e47025ccf2f974eea4a2f6e5b5d3ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNjRlYWY0ZjAyN2UzYzI0YzhlNGYxOTJkN2JkMzVlNjE0YThlNTU5MzU4ZTcwNzVhY2FiMzc3ZDcwYTk3YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0NzBmNjFiZGMwZDY2NzNmMmQ1MjExYTM1YWY4Yzk1NTkwYWMyYTBjY2ZkNjUxYWY0ODQwMDE1NTJlZDFiYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd2fc291ca264143a79c99d16af5f955",
+      "statement": "fill_from_photo runs outside extract_data (invoked by read_property_card with analyze_photo=True on the first property photo): it sends PHOTO_ANALYSIS_PROMPT plus the image to CARD_READER_EXTRACTION_MODEL, and merges only fields in PHOTO_INFERABLE_FIELDS that are absent and non-empty — fields already populated are never overwritten, so it runs after and respects all reconciliation output.",
+      "evidence": [
+        {
+          "resource": "repo://src/__init__.py#L46-L107",
+          "version": "repo-lines-v1:sha256:2728ab5f12160a183dc701e5bff7dec0710f7b9a354ba402a4a022273ac431ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjM2MzNTg1NTYyZDI4NTEwZDM5ZDZjNTYwNmI0ZDNmN2JhOTUxOWZjZjAwZjdmNDU5MzY5YmQwNDZlYmE3ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MzEwODY1OGY0MmMzYTQwMTBkZDMyMDcyNjYyYzk5MDlmNTQzZDUzZjM4MmZkOTQ3YTVkZmE2MDVhZGU1NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1NzhiM2MxYzE2YTUxMjk3MDY5OTBmYzk3YTQwMWMzMmY0NWFjNTZhMDExY2Q5ODkxNTZkZDkyYzMxNGNhYjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YjNiZjI3OWU0N2JhNGJhMTcyZDg1M2YyNzVmMTA1NWY2NjI2ZjU5OGNlZjdlYjVkYTE1ZTU5ZmU4YjIyMTIifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L2214-L2294",
+          "version": "repo-lines-v1:sha256:f90fc4cf23ef6386a8a855859f9f24ea49defe9f55d9495e8479f18d49b7196a:eyJzZWxlY3RlZExpbmVDb3VudCI6ODEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4YTUxN2RmMjUwMjU1NjJkNzg5ZmU1MzMxYTgyODIxNDJjMDY2YTFiNjdhMzQ2NmIyNDYxNjcwN2VkZTE0YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiYzFiYzIxNzM2OTNiZTA2MmM0MTEwZWViNmZkNTM0M2ZiYzhkNmE3Yjc1MjdlZTUxNGYxYWUyOGYxYmFjNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZjNWI5Y2VjZjY3NzYwZmFlMTY0MDNiMDY1MTdiODY4YzM2M2M0OWU5ZWIwYWM4YjUzNDMxN2I0YTkzMjhkZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjMWZiNDQ4NDY1OTAwOWZiNWU4NDg1OGEyZGE5YjU5NTRhMmZjMDA5MmRhYWY5NWRlNWQ5NjdjYWI5NjI1N2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_796fa9be77834d10960d9fa09158f78c",
+      "statement": "Every post-pass logs when it fires — INFO for recoveries/inferences, WARNING for overrides of LLM output and arithmetic corrections — making these log lines the primary debugging signal for why a field holds a given value.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2100-L2153",
+          "version": "repo-lines-v1:sha256:af923951fab19628e9d7b37731389942c8e534a83c10e7ff88f409704a4c1826:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjZjYxNjViYjAzM2JlNTRhMjE1OGY4YjBlNTcyZDg2ZjJjNTU5ODQzNTRkYjI3NDNmZWNhOWNhMjIzYjVkMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1ZjcyYjEzNDg2MGYyY2UwYjEwNjhiZmQ1MmIyNjczZDljYWUwZThmMjM4MzI3ZjFhNWI0YTgxMzI2YjdmOWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5NjMwM2Q0YWI0N2FiZGVmMjU0MTE1OTA5OWNjZTRjNDE5ZWMzM2Q3ZjdhNTM5NjJiZTNmNDJkYzZjNmJjNDgifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L3131-L3189",
+          "version": "repo-lines-v1:sha256:240d174932ed80947375fc371778d0cb5ea8701ce1569431a5e8c0fe773adbfb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNjRlYWY0ZjAyN2UzYzI0YzhlNGYxOTJkN2JkMzVlNjE0YThlNTU5MzU4ZTcwNzVhY2FiMzc3ZDcwYTk3YTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkZWU1YzBjNGVjYWQwZGJiN2IzNjNhZGI0NmZlZjhmYzY1MjViN2E3YjgwYzBhYjVmNmIyMjFlNGNiMjVlMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0NmQwMzkzOTQ2MDJhMzgwNzI0MTExOTc3NzhiNmY5YjAwNWI2OTAwMzQ2MjhiMzQ3YzkzYTAzYTNhNTA0MDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a9c24c897554a2ea1cf475526c418cc",
+      "statement": "The per-county integration tests in src/tests/ are the behavioral spec for each heuristic: test_richmond_va_837.py pins C-HEAT/C-AIR translation, label-vs-value-row heatfuel/roof/zoning recovery and the value sum; test_henry_va_interactivegis.py pins heating-from-Central-Air inference; test_henry_va_163930006.py pins the 'Central Air % 0' suppression and stray-HP negative case; test_charles_city_va.py pins plain-word zoning.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_charles_city_va.py#L154-L157",
+          "version": "repo-lines-v1:sha256:ffdbe7c11cf0e044abf4f81cf9f989580b39a4fbb413aa41375cf533baa320fa:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDJlZjUxZTU0OTc5YjI0N2JjN2MzZDZhZWY1MTc3NTE5MTIyYTNkNDExOTNlMmE1MzlkMWJkMDFiMGQ0NWQyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDc0OTJiN2VjNzA3MjE4YjFhNzdiODRkNjIzYTEwZTg3ZjkyZTFmNmQ5ZmMyMzI0YjNjNzBhNzEwYTQ1MWM0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2U3OTczYThhMWM3NTMzZGVhM2NhMTE5MDY0Y2EwZjQ0ZDAwMmRhZTk1MDIzNzA2NTNhMDE5MmVhMDUwODUxNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjJmNzdiMjU0NWVmNDQ3Y2Q5ZTI0Y2VkMTJiMzhmZTFlMzg3MTFmZjEwNjg3MjAxMDUwZjYzNmU4M2NkYTNkYyJ9"
+        },
+        {
+          "resource": "repo://src/tests/test_henry_va_163930006.py#L105-L133",
+          "version": "repo-lines-v1:sha256:016539abafb993c74f4b31ca02b341bf6e4df2bb9bf145c53af8c8e52ecfd306:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ZDEwZTI2OGZlNTIzNTNkNWE0ZDE4M2U2YTU5MTAwYWFlMjU5ZGMzMDg1NGE5MTE2MjZhNTE2YTg3MGZlNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiZWFhMWUwYjZmMjA2NWRmODI0MWJlZTU0NmI3YzkwZGYzMjFiZGJkMTk5ODY2OGViYjkxZmU1MjFkNjQ2ZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5ODg4YTkxYjczYjdjMzUwMzI0OTNkOWM3OTBjZmUxZTVmNzYyM2M3ZGZkY2NmMGZkOWFlOGQ1N2QyNWFlMmMifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_henry_va_interactivegis.py#L93-L100",
+          "version": "repo-lines-v1:sha256:805132face0aac54de60f0a967b8981249d15ae42fb57a3ab99a087bb5f2afaa:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzhlMDk5NTMyZDk5N2QxNWZjYjgxY2FmMGJhMWEyMTlkM2JkYTE1ZmEzNDkxYjRhZTA2ZWYxMzlkYjcxYTdlOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDgyY2U0NTI5ZDFhNDg4OWM3YTMwMDkxMzU1YjRiOTA5YjQwZmQxMjRiMTA4NzI2ZGJmMDVlZGMyOWVhM2FlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmE1ZDBiMTk4Zjc5ODQ5MmQ4NTc4ZmUwMWM1NDRmMDY0ODFiN2NjZmFjODVhZjA1MTk4NzlkMzc4MzU3MGFmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDg3N2IzNWVkNjljNzIzNDljM2EyMmFmMzllZmU2MWQ4NmQxMzE5YWQwNDE1ZDMyMDFkMGRkODRlNjMxYmRmYiJ9"
+        },
+        {
+          "resource": "repo://src/tests/test_richmond_va_837.py#L81-L219",
+          "version": "repo-lines-v1:sha256:b5ff1ef4d27d86bc4720414cf523b13720f0e345e809629057e8c8572246beb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTM5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJiOWU5YWUyMTllZDgxNWNlODljNTU4MzU3NDIwOTNlNzg4NGVlMDRlZWE4ZDAwNzVhYzY2NDQzYTkyODdiZjE2IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhNTlhNzVjOTcxOTA0N2QxMmNmNmY2MDdjZGJkZTg2NGM0N2I2Yjg5MGM1ODM1MWQ4ODU1YTdjZjI0MDk2NmRlIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:55:39.127Z"
+  }
+}

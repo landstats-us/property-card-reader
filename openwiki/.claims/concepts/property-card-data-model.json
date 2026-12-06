@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:611664fc2268e959b9cbf17bf65f24cc28e6552c0e36ab50045fcd611502f6fe",
+  "claims": [
+    {
+      "id": "claim_9c41020dee684a0fab34115091a5a4d4",
+      "statement": "An import-time assert in src/nodes.py enforces a strict bijection between the flattened column list of EXTRACTION_CHUNKS and VALID_COLUMNS: it checks both set equality and length, so it fails on missing columns, extra columns, or duplicates, with the error message naming each category; the module cannot import if the two structures drift.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L139-L146",
+          "version": "repo-lines-v1:sha256:5cd79a4c8a5a04379922754180275a2a378ac3ca8d9c991d8bc4aa6a62cf790d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU4NmU1NTcxNzJkMzIwYjhhYTBhMGJiZTVhNGM1MjQyZTgzMDU0M2YwZjI1MzljYzRlYTQzMDBjMjAxMTM3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU1ZjhjMGY1MTIwMmU3M2ZmMjZjMDk3NGI4ZjcyZDQxMzc3ZjExMzUxZWIwZThmNTkzMzFiNjFiMDcyOWJjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWE2ZDQ0ODUwNWJlZDdiYTBlOTNiMjQ1YzBjYTBhOTQ0MGRhYTcyMjQ2NjNkMzAwNjU5YWFhMWFmYmMwNDUwMyJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L65-L94",
+          "version": "repo-lines-v1:sha256:fa487f3d488e6cae133b270b782fe92ed10d0ce42ecf3e6177f197c83d49b858:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NWM0ZDhhODY5NGNmODFhMDAyZDE5OTA4NjJiMTQ1OTBjYTUyNjQ3MjQ4NjIyZTcyNjEzODJlZDE3Y2VmNTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwZmFiYzQxNDUwNDQ3MThjODc1NWRkNDY0ZGY0YzBkMTAyOGYxZGI0MjU2OTY2YzQ3NDExM2IyN2I2MmFkZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1NzBmOTM2MDA0MjhiZjg0MjdiYmFlMzU3Y2I2ZmNiNDA5NjQ0MGUzOGE0NDQwYjg0ZTRjOWQxMmUxMjQ3YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlMDFlMTA4Y2NhNmQ0ZWI1NDNhY2RiNjQwMWIxNWU0MjUyNWFjNWNhNzI2ZjM4ZjcxZWNjZDAwNjk2NDJkNDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a57179c041a84478bf4573ea42d417f0",
+      "statement": "The extraction LLM is asked to emit one labelled CSV row per chunk (LABEL:cell1,cell2,...) instead of a single 94-cell positional row; chunking caps each row at ~10 cells so an off-by-one corrupts only that chunk's fields, per-chunk parsing is independent, and malformed chunks do not poison neighbours.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L96-L110",
+          "version": "repo-lines-v1:sha256:4207e668ff0c59b06666f859e3c9fc32b191976405470753608afc6dcdec149c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiN2Y3YzQ1MjZjOWNkMGNhYTA2N2MyZWFjMjAyZDk5YmQwZmVkNDM3MjE4MGU2NDc0ZmMzZmYzZDBjZjNlZmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NjA3NjkxMTQ1MWE0MjlmN2E5YjA3ZThmYmFjZjg4MTJlNGZiNjE2OTEzZGQ0ZDc1ODk1YzYwMDg4ZmU0ZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkNjZmMGM4YjVkYmY2YzdkYzNkMzcyY2IwNzMwYThhNmExNjYyZjg4N2I3ZTM2ZjkxMWE5YmM1OTEyODViMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3MDY2ZjAwN2FhYmUyYmRhMDQyN2M5NmY0ODFmYzhhZTU3NDBlM2Y1ZWViZjA1YzJhM2ZkZDY1N2MxMzg4YTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8d6c3d9c3b4b4a7cab385b0b0d62f537",
+      "statement": "EXTRACTION_CHUNKS groups the 94 VALID_COLUMNS into 14 ordered chunks: IDS (parcelid, parcelid2, taxacctnum, taxyear), ZONE, BUILD, ROOMS, HVAC, STRUCT, EXTERIOR, VALUE, OWNER, PARCEL, LEGAL, LOC, FEAT1, and FEAT2, each mapping to a fixed list of columns whose order defines the LLM's positional output.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L110-L138",
+          "version": "repo-lines-v1:sha256:56ab0c5e1048c05c9706a9800308d22c8df8b786ff16bc9631bd1577ec25a245:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4NjA3NjkxMTQ1MWE0MjlmN2E5YjA3ZThmYmFjZjg4MTJlNGZiNjE2OTEzZGQ0ZDc1ODk1YzYwMDg4ZmU0ZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZmJhMDUyN2MzOTUzYzRiNmUwZTViNTczOWJhODM2MTJmODA1M2JjZGM5NDY2NzMwMTkzY2QxZDU5MGI0MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2N2Y4M2MwNTY3ZGM0NTRiMzZkODllZjI1ZWM2MDk4N2Q3MzZjYjEwMjQ4Y2ZlMDZlNTIwYWY0MGRjN2UzNjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhYTA5NGQyMzdhMzc5NzJiYWQwNGZjYmYxNzgzYzNiOGNlN2I5YzczMjRkMDM5NDhlNmQxMWI3YWRlNTM4MmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e977a71edf4a4811a937ab17f19aab01",
+      "statement": "The extraction prompt's CHUNKS spec section and worked output example are generated at import time from EXTRACTION_CHUNKS by _build_chunk_spec and _build_chunk_example, so the prompt's column listing and cell counts always match the data structure; reordering columns within a chunk is still unsafe because the model would mis-attribute fields.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L104-L109",
+          "version": "repo-lines-v1:sha256:6891805f4ebcc4d9126e526f49f2b23b4268e27160ba4bdc8114fe2cfd6c7f87:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzJjNDg1OGUyMmNjMmM5NjdiNDIxNTBmYTU1MDU2MmEyYzgzOWMyY2ViY2FhYjkxY2FiZGY2ZjRkYTAyMDAyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmEwYzIxYWVjMjhlNjYyMGZlYzIyNDU4OWU5YTAyNDY5OWVmM2JlOGVmY2FkZGFhMTZiNDM1M2JlYWIyZTU1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjI4YmZkYWE4YjgzYTU5ZDA1ZjFjMjAzMmQ3MGYwYzA2NjEwZmUxZjZkZTVjZmU5YjMwYzAyYzEwYTM4YjM3YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM5NzU1ZTQwODQ1ZDNjYThlNjEyZDY5YTIzNzNhZDUwZjM1NjUxZDU5ZDAzYWRmMGIxMjUwNzZmYTcxYmRmNyJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L821-L882",
+          "version": "repo-lines-v1:sha256:b6f04091bbaf6ef26c005342e9a13e959b35064a0d87aa8a65f4fb300dc039dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NTI2YWZkNzhlMmJiZGM0N2QwODZmNjliOTdhZjYwZTQ5MjAzZDNjNDlhMTAwMDNmNTQxNzEyODlmOTYxZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NjZmZTU2MzQ5YjU5YTM3ZjIzNzZiMzZkOTc2YTEwZjUyYzkzODk2OTA3YjE3YmVmN2E1NTdjMWJhZThiM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NWU5MWJlZTYzNjBiNGJhNDRkZWFhNmZiMWI4ZmNiNTc2NDkyMGE3ZmMyOGNjNWU2ZjdlZDkwNzI1NDE2YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ZjBiMGVhNjhlZmZiZWRmNTgwOGI3ZTcyYmQzZTI3N2NkMjhjYjMyOWZhNzJjYjBlMDAxN2Q3Y2ZmZWFiYTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bd48166f954944c5b4d1a9896857d36d",
+      "statement": "_parse_chunked_csv strips <think> blocks and markdown code fences, skips lines without a recognised chunk label, uses csv.reader for RFC-4180 quoting, pads or truncates rows to the expected cell count (logging a WARNING) instead of dropping the chunk, collapses internal whitespace, applies first-write-wins on key collisions, and raises ValueError only when the response yields zero recognised fields so the caller can retry.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L735-L820",
+          "version": "repo-lines-v1:sha256:4be9ff58008ee3676c37166edf51e59ab1a53a46476ca408fe96087a62925b39:eyJzZWxlY3RlZExpbmVDb3VudCI6ODYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmMjMyOTBiMmU4NmMzNjY5OTA5YjViZjNhMTE3NzM0MzNkOTQ5ZmQ5ZGMyMTA1ZWRjYjYwNTNlMDcyNmViNTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiNDY4YWQwYWJkNWRmODYyMGJiOTRiZGZmZTg1ZjQyMTEwZWNkYThhZjc2NGE0ZDVjM2JhMDZiYWE1Zjc3M2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a0af98550e646cfabd9414db78bf62a",
+      "statement": "Placeholder strings are filtered at two layers: _parse_chunked_csv drops empty cells and values in _CSV_PLACEHOLDER_VALUES (\"\", N/A, NA, UNKNOWN, UNK, NULL, -, --), and _coerce_types drops _PLACEHOLDER_STRINGS again, so absence is represented by a missing key rather than a fake value.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L730-L732",
+          "version": "repo-lines-v1:sha256:40ad03889af7fff85d6736a71f2d9e5f51213e61e25f53bc1c716bb5e065ee39:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmY3Mzk1MmU0MjM2NGFhYmJhMGM5ZWY2ZWI2MWYyNzJkZWYwYTJhMGZjYWY4MjdiZTNiMTlkNjAyYWI2N2VmYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjk3OTA5Nzc0ZWNkNTA1ZTQwZGI4YTU5ZGFlZjhhZDhmZTc0ODdhYmZiNGU1ZWUyOTVjNTVlNzFlYjJkODY1MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTNmZTM3ZGRmNzVjN2ZjOTRlYzdhNTU1NzE4YTNlMTIyYmM4NTM2OWJiZjUwYTQwYWFiNTYxOGE4YjVjNDFlOSJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L806-L816",
+          "version": "repo-lines-v1:sha256:d5bfe5bcd7b5857270e06cdb9d07c2d4a6473310056f633f7a175492468a6454:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NzY0ZmM2MzNiOTYwZjBmNDE3Yzk4ZjRmMzgzMzNmNTMzMjBhYjljOGNhNmE5ZjdhZWJiYjEwZDgxZWExMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkOGFjYmNiY2IxODJlMmM1M2JjMmIzOTRmYTZmNDM5OWQ0OTU2OTJkMzg2YTRkMmRjOWFlOGJiNWJjNjYxNWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1ZTMyYTU5NTJiNTQyNjQ4NTY0M2RkMmEyYzBmNDE5N2RiYmE3ZDhiMTM5YWEzODdmOGU2MWI3NGVlNzhlN2QifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L885-L945",
+          "version": "repo-lines-v1:sha256:f19b1567d693c6bd7ae36c004aa031f30eb486f408149befb76e077ed64973c4:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1N2EzNjdkNGUyODE1YjNhMjVlMWY5OThjM2Y0YjY4ZGJlZjQzY2Y0YTYwNzJjZTNmMGM2NTg5N2Y5MmE3MjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGMyMWFlYzI4ZTY2MjBmZWMyMjQ1ODllOWEwMjQ2OTllZjNiZThlZmNhZGRhYTE2YjQzNTNiZWFiMmU1NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNDZmZWUxMzU5M2NlYzU5NDlkODVkZGRjMTA1ZDhiMzY4ZTVkNmRhYjJhOGZlM2QzZDkxZjA0ZDEzMjVjOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNzdmY2Q3MDE2OGUxMDk2MWVmODhjNWUzNDYwYjZhY2JlNTJlMDBkNzQ2ZWU0MWQ5ZmRiYWQ2NGVjZWE4NzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a109efa7a8bb47af969fc190083c1e37",
+      "statement": "_coerce_types casts count/year/sqft fields and money fields to int (stripping commas and dollars), taxacres to float, keeps saledate as a stripped string, uppercases other string values, converts YES/TRUE and NO/FALSE to booleans, and skips uncoercible values with a warning — so property_data values after _run_extraction_llm are str/int/float/bool, never placeholder text.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L891-L945",
+          "version": "repo-lines-v1:sha256:77f01f83b61971d58efc57600a5804081cc9e9e6fbf00afdc31fd782f6f648cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjODJlMmE0MzNhMzM1NDIxNTY4MzhlMTg4MTIyZjZjZmJiOGMyMmEwZjY5ZDJjZjk5Yzc2OWRkZmY4Nzc4NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGMyMWFlYzI4ZTY2MjBmZWMyMjQ1ODllOWEwMjQ2OTllZjNiZThlZmNhZGRhYTE2YjQzNTNiZWFiMmU1NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZjI0NTU2YzQwYmFmNTg5YTM2NGUzYzJjMjMzNzc0NjY2NDcwYWJkMmZjMjZmOWY3NjM3MjFmMDhjYjNiN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNzdmY2Q3MDE2OGUxMDk2MWVmODhjNWUzNDYwYjZhY2JlNTJlMDBkNzQ2ZWU0MWQ5ZmRiYWQ2NGVjZWE4NzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2bc6edf01e71443ab7b6e2dec4acebf3",
+      "statement": "AgentState is a TypedDict in src/state.py with fields pdf_url, pdf_bytes, pdf_content, pdf_text, property_photos, property_data, result, and context; callers (src/main.py and read_property_card in src/__init__.py) initialize all fields and merge each node's partial return via state.update, and the result field is declared but never written by any current pipeline node.",
+      "evidence": [
+        {
+          "resource": "repo://src/__init__.py#L82-L105",
+          "version": "repo-lines-v1:sha256:2260686d97683fa2e69ac72fd2a786147eed02282f164b0b30db4b199e5c05ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjYzZkY2YxNjNlNTIzZGRiNGQ2MmZmZDJiNzhlY2U0ZDgwZjE3OTBiYWZiMzI4Y2EyZmQwOWM0ZWRmMTYzNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1ODA2MDk1ZGFhZmMyMTM4M2JkNmRlY2M3NDEzYzg4ODViMzcyNDExZDk4NDcyY2E3MGZlZjcyNDkyNmU0MjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkMzY2MDY3ZmNjMGVmYWUxMTEyNzI4ZmRkNjU3Mzg3MDlkNzgwZDljMGE3ZGUyMjdhYzZjMjNjY2RhYmZlOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzMTEzZmViOTBmNzdmYjAyZDgzMWY0MWRjNGY4OWY3MDJmZDhlYzgyZTQzNGM1MmU0YWZmMDk2ZTJkZmJlYzcifQ"
+        },
+        {
+          "resource": "repo://src/main.py#L31-L45",
+          "version": "repo-lines-v1:sha256:2fc6121205fae0102918d73dbb6585709d909e403dd11961372abaa55742838b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNjQyODZiMjRkOWYyZjJiZWUyOTQ1NzY3OTE0YzFlMDg2ZjMzYzcwZWVhYzAzOTgxMThmZjE4MGI2ZWMyNWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2YjA1NDBhM2UxNWJiMTJiN2EzZjc2MmFhMjgyZDE3MzhkNzQ4NjYxYzYyNmU2MTM4YjI4ZDk0ZjEwYTI2MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NDkxZTcxNGUzOTZkNzFmY2IwZGY5NjdmZGVlNWFkZDNmYTcwMGZiZDc1Y2ExYWNjYTdkMDZmNWM0ZDI2NTMifQ"
+        },
+        {
+          "resource": "repo://src/state.py#L1-L12",
+          "version": "repo-lines-v1:sha256:7511206172555c08ca00f414d8f5f1a7d412713babd376cef9b34f9cc3941a51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNTVmZThiMzViZjdhNTBmOTEwMzEyOTViZDY0NDkwMDkxYjU1MDA5NDdiN2Y3OTMxYjhhMjgwMmNiMmFhYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1N2ViYWUxMGY2OWJmNWY1OThiMTdmMzBjMGNhMjQzMmY1ZGM3NTg5OTc3YjA1OGY2ZGRiYmUwOTU4NWFjNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0c2a7fa7c0d42efa730fbd2993b7247",
+      "statement": "extract_pdf_and_photos runs page-level OCR (docTR) and property-photo classification (Ollama vision model) concurrently in a two-worker ThreadPoolExecutor, each opening the PDF independently to avoid contending for PyMuPDF state, and merges both results into {\"pdf_text\": text, **photos_result}.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1864-L1882",
+          "version": "repo-lines-v1:sha256:e51ebe525c52a0248f52eb9bf690578df935a0d9ec3988f74d4885324714876f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZWI5MTQ5MjdkYmY3ZDNjM2RkOGU5MTM3ZDUwZjY1ZjQzZDM4MGYwZTdmNTNmMjk3ODQzNTAwZmY0Yzk3N2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NWM3ZWUyNzJiOTgxZDIwY2MwZmY5ZDA3ZjExNWVmYTE5YzQ0YzAxNTJlNmEyNWFjNDY4ZWZjNTA2MTljNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlN2JhNTZhODc4ZDY5MmMyYTZmOTA0MTc1NDU3MzQ3OTUyMWIwODcxYmMwMTY0MGEwOTk5Y2JjMWQ4MjM0MjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmNDgzNzVmOTJiODBkMjRhMGUzZjRiMjBhMTJjOWI2ZGU4MzdlMWRhMTJkMTA5ZmIyM2NhMGVlMmIzZWEzNzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6bcffd263e348078217cefe331881d7",
+      "statement": "extract_property_photos returns each surviving photo as {\"page\": int, \"width\": int, \"height\": int, \"ext\": str, \"bytes\": bytes}; candidates are filtered by size (smallest side >= 200 px) and aspect ratio (long/short <= 4), deduplicated by xref, inline images rasterized in a contained subprocess, and only vision-classified photographs of property/buildings/land survive; a classification failure is treated as not-a-photo rather than an error.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1885-L1928",
+          "version": "repo-lines-v1:sha256:9adbc8222c816029ecb32ef91e8bb0a3076e651256cae371e49e3b49b7a00d36:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ZDc4ZTFiOTFjYjI4NDRkODhlN2ZhNGMwYjhmM2NlNGE5NGE4NTNkNzA3ZDc0NmRlZTc4MmMyNTNhOTRlMGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3OWMxZTc3MjAwN2M0MTQ2OWViYTE0NWI4MTA0ZWZiMDQzZTM4MzYyZWVlMWFlZjMzODBkZjU2Mzc2YzcwMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJlNGIxNDE4NzlhYTkyNjMwYmNjOWI5OWQ4ZjJmNDIyODg5YWY4NzRlOGU4YTE5OWY2Y2Y4Y2NjYzIxNDM4ZjAifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L1930-L2033",
+          "version": "repo-lines-v1:sha256:a56373c99cd90f0d4f2a9ea6c2563d0c04e6886fe454f63906c6912c90c8e051:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0OTcxYjYyYmQxYzViM2U4MTI5MWZlM2NjOWU4ZGNlMGU3ODQ2MTdkY2M0OTMzYTYyNTlhZmQyOTcxN2MxMmYxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5NTQzZmExNDM5NDlmNjAxZDI5YmMwNzAxZWU2YTc5NGM2MGE1MmJhYzY1NzI3MDFhNzU5NGJkZTQzYmVlZWFmIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJmOTllZmVkZmQyZDk3MDZkODkxYzdiYTk4M2U3Zjg0ZTA1YWQwZTAxOTFjMTMyNzk4YmU1ZTNjMWNjNTMwNDI2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlZmFiNmFkMmM4NDU2MjI4MDc0ZjJiYjY2ODM3NGE1MTgyYTc4NzhlNDMwYTMxYzM5YTcwYWU0NzM0YWE3MzZhIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_f15ca36094a148868709bb64fd96d53f",
+      "statement": "Safely adding a new property field requires adding it to VALID_COLUMNS, placing it in the correct chunk of EXTRACTION_CHUNKS, documenting it in EXTRACTION_PROMPT's field mapping guide, and adding it to the right type set in _coerce_types if numeric; the import-time drift assert catches omissions between VALID_COLUMNS and EXTRACTION_CHUNKS before the module can run, while the prompt's CHUNKS spec and example regenerate automatically.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L139-L146",
+          "version": "repo-lines-v1:sha256:5cd79a4c8a5a04379922754180275a2a378ac3ca8d9c991d8bc4aa6a62cf790d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmU4NmU1NTcxNzJkMzIwYjhhYTBhMGJiZTVhNGM1MjQyZTgzMDU0M2YwZjI1MzljYzRlYTQzMDBjMjAxMTM3NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTU1ZjhjMGY1MTIwMmU3M2ZmMjZjMDk3NGI4ZjcyZDQxMzc3ZjExMzUxZWIwZThmNTkzMzFiNjFiMDcyOWJjNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWE2ZDQ0ODUwNWJlZDdiYTBlOTNiMjQ1YzBjYTBhOTQ0MGRhYTcyMjQ2NjNkMzAwNjU5YWFhMWFmYmMwNDUwMyJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L821-L882",
+          "version": "repo-lines-v1:sha256:b6f04091bbaf6ef26c005342e9a13e959b35064a0d87aa8a65f4fb300dc039dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NTI2YWZkNzhlMmJiZGM0N2QwODZmNjliOTdhZjYwZTQ5MjAzZDNjNDlhMTAwMDNmNTQxNzEyODlmOTYxZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1NjZmZTU2MzQ5YjU5YTM3ZjIzNzZiMzZkOTc2YTEwZjUyYzkzODk2OTA3YjE3YmVmN2E1NTdjMWJhZThiM2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NWU5MWJlZTYzNjBiNGJhNDRkZWFhNmZiMWI4ZmNiNTc2NDkyMGE3ZmMyOGNjNWU2ZjdlZDkwNzI1NDE2YWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2ZjBiMGVhNjhlZmZiZWRmNTgwOGI3ZTcyYmQzZTI3N2NkMjhjYjMyOWZhNzJjYjBlMDAxN2Q3Y2ZmZWFiYTQifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L891-L945",
+          "version": "repo-lines-v1:sha256:77f01f83b61971d58efc57600a5804081cc9e9e6fbf00afdc31fd782f6f648cc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjODJlMmE0MzNhMzM1NDIxNTY4MzhlMTg4MTIyZjZjZmJiOGMyMmEwZjY5ZDJjZjk5Yzc2OWRkZmY4Nzc4NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGMyMWFlYzI4ZTY2MjBmZWMyMjQ1ODllOWEwMjQ2OTllZjNiZThlZmNhZGRhYTE2YjQzNTNiZWFiMmU1NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZjI0NTU2YzQwYmFmNTg5YTM2NGUzYzJjMjMzNzc0NjY2NDcwYWJkMmZjMjZmOWY3NjM3MjFmMDhjYjNiN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNzdmY2Q3MDE2OGUxMDk2MWVmODhjNWUzNDYwYjZhY2JlNTJlMDBkNzQ2ZWU0MWQ5ZmRiYWQ2NGVjZWE4NzMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:55:39.127Z"
+  }
+}

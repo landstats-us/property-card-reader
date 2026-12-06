@@ -1,0 +1,190 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:a99943e5b8e340e335c2735c8e45e723d53692101b936019ac980e0bfd31266a",
+  "claims": [
+    {
+      "id": "claim_a518ae8ed10443f6a15da2f9db232560",
+      "statement": "EXTRACTION_CHUNKS defines 14 positional chunks covering the ~94 VALID_COLUMNS columns of the reftable, each capped at ≤10 cells, and the model must emit one labelled CSV row per chunk (LABEL:cell1,cell2,...) rather than a single 94-cell row; chunking limits counting errors to a single chunk's fields, keeps per-chunk parsing independent, and avoids emitting per-field key strings.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L151-L167",
+          "version": "repo-lines-v1:sha256:f46b2b6b1b76ebff0accf4632a5351f59ae05bde3f1a35c3ae3d88a4d88bd14d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkMjY4ZjVhNWNlNDRlYTM2NjhlYjg1YWRmZGJiNzc2MDRmMmNkMmQ2MTYyMjI2MTUwOGFhNTE0MmQxY2EyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMzFmYzEwYzUyNzhhNWY4MzM5NTY1Njc5NDljOTQ1NTU4YWE0ODI0MmYwYTRhYjUxOTViNjk2N2VkOGQ3ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMxZjI5YmI2NDg3ZjgzM2FlYjI0YWMwMDVlYjA2YTM0NzNmNmQ3YTg4NzZkNTUwMzA3NTA4ZWMwM2IzZGExZGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA0NWRiODYzOTI5NTQ0MmQ4ZGM1ODhhMDI4NTU5ZmY1NmVlYWVlMDU5OTAzMTJiNDIyM2ZlZjg0NmMzYjZmZmYifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L98-L165",
+          "version": "repo-lines-v1:sha256:0c396d3050ccb82808218a7a67abe58b7cb8aee4c4cf72be3245ea828ce20079:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzOWI2MzE1MTI5YTlmOTg4YTYzMjQ2ZTJiYTljNzM1Mjk3Yzg1NDE5MzljOTI1MDAzMGZmMjk4Y2U3ZTIzZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlMDFlMTA4Y2NhNmQ0ZWI1NDNhY2RiNjQwMWIxNWU0MjUyNWFjNWNhNzI2ZjM4ZjcxZWNjZDAwNjk2NDJkNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2MzRjNjA5NzUxMTkwYTVhOWRkMTM3NWJhYzUxMDRhZmFkYjc1ZDlmMzgwZGI1MmJmMzkyZmVkZjIxYWE1M2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae0b95c8455f4efb8236f55b1bbfee93",
+      "statement": "At import time, src/nodes.py flattens EXTRACTION_CHUNKS and asserts its columns exactly equal VALID_COLUMNS (same set, no duplicates, same count), making any drift between the positional chunk schema and the accepted-column vocabulary a hard import-time failure with a missing/extra/duplicate diagnostic instead of silent runtime mis-mapping.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L166-L172",
+          "version": "repo-lines-v1:sha256:252cfdac8f134c9eb3e38dc6241991360cffb49f130057e2e6971db42bae175e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjVmM2Q2MGYyZmFlMzVlYWI4Zjg5YTU2Y2M2MDY5MDZmNTdlYzQxNTRiNjAyYTI4MGI4OTQ4MDhkNTY3NzI1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODdjNjE4NjQxOTI2ZjkzODQ0YmIzYzQwOGZmODg3NzYyYTdjZWRmZjYxODZhYzYwZWI5NTAyNDAxN2EwNjE5NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWUxZDM2ODJjMzc3NzA1NWYxYWQ4N2ZkN2RmMGJkZjI5NDNjOWExYjE4MjQ4MTE3MzA3NjMzYzljZjE0NTM5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc0MDc4YzM1MGRmNjU2ZWZjY2E0MGZkN2IxYWFjMzM4MmUwZTBiMTcxNWFmM2MyMjM2NGYwMmUyNzE3MTIxYSJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L66-L96",
+          "version": "repo-lines-v1:sha256:bcd85e2216a6554e32b3c694fc450b8db0f159f7496f0fcc339fae5cb6fbaf96:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3MGE3NjQwMjI4MTQ3ODY0ZjdlMjc0Y2VmMjc1ZDE3OGIxNGEwNTgwMGI0MWEzYjE4YWM3OTk4ODNmYTNhOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiN2Y3YzQ1MjZjOWNkMGNhYTA2N2MyZWFjMjAyZDk5YmQwZmVkNDM3MjE4MGU2NDc0ZmMzZmYzZDBjZjNlZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxYmJkNTEyM2IzMzU2YjQ4YjA5ZTQwYmE3MjMwMDRjZWQyMWUwZTY1ZWU3YWYzZjY1YTlhYTczNzdlNDQ4NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMzc5YWJlMTg3NmVhMDJjODZhMzU1YzhmOGIyNzc4ZWFmYmI3NTc5NTYyZTY0NjBhNWM0ODVhYjkyNzU4NjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c257b6a6c1f8460f95acc21ad1569ad7",
+      "statement": "Reordering columns within a chunk or adding a chunk requires updating the prompt's CHUNKS section; the LLM cannot recover from column-order drift because the positional format carries no key strings, so a shifted cell is silently mis-attributed.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L124-L133",
+          "version": "repo-lines-v1:sha256:a1bbf65bc7eec0bd94243bd66c76ecc1088f5ac7c252684051754616d7e653d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjOGE5Y2Y0YzBlMTk5NzliNDZiMzJjYTFmYTAwMmNjNDliZTEwZGM3MDlhMGViNWU2NjFiODEzYzBiOWEzNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0OTAyZWIxZjIzMWNlNGNlYjc0MDkxNzAzNzE0ZGYxNjI1MTc5ODZmOTVmNGRlYmI4NjdiZTgyZTJjYzkwY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4MzAyMDhhZjAwNmZjYTRlODYyODE3MzBiY2QwY2VjMDAxYzJhNjlhZTlhZmQ4NGM2YjAxYmRmOGUyOWViZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZTlkZDFjYjNmOTNjNDAwMmQzYzM4ZjMwYWJjY2Y3Njg5YjU2MDBkODJmNDk2MTQ3NmE4YjkxOWViZTkyYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_14337e2119454477a136838bae947954",
+      "statement": "EXTRACTION_PROMPT is a template with {chunk_spec}, {chunk_example}, and {document_text} slots; _build_chunk_spec renders each chunk as '- LABEL (N cells): col1, ...' with an explicit cell count, and _build_chunk_example renders a verified real Carroll County VA card (0000033118) extraction with empty cells for absent fields, and both are precomputed once at module import (_CHUNK_SPEC, _CHUNK_EXAMPLE).",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L841-L897",
+          "version": "repo-lines-v1:sha256:0466a2a10116e6a68c4854017582f3cb3a1b2e9c26e3a8c7e95a36e6c916712a:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlMmEzMTkyNTY2MmZjMjc3OGEwNWY2M2UzZGNhMzU1MjFjMzM3YWQ4Y2VlNjYwODI0MTZlOWFlMzIyMTRlNzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkMjVmOGVhZjU3MzVmOTdhMWQ5YmQwNGRlZTY1Y2U5ZGEyMDEyNmViYjJmNzQ2ZTRhMjc5NjhlOTdhMGViYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2YTMwMzA1MDAwZmJlZDZlZjI1MDcwOWU2NDY3M2M0Y2Y2NWI3NWI0YjU0Y2M3ZWRmNDRkMTdmOWNmMTkwZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3MDljMDUzMzIwZWE2YzhiNzI5ZDhmYzI2Nzc0ZTFiZTlkNTQ1NWY5ZjQ3ZmY0ZWVjYjQ4ZjdhYmU0YTMyNjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_05ee235037374bfba7cf7b875400d0cb",
+      "statement": "The prompt's field-mapping guide encodes key invariants: landvalue + imprvalue == totalvalue must hold with all three from the same (most recent) assessment year; imprvalue is improvements-only and must be the parcel-level total; the longer specific zoning code is preferred over bare single-letter type classes; and yearbuilt must use YrBlt/Year Built, never the depreciation-adjusted effective year.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L186-L203",
+          "version": "repo-lines-v1:sha256:da57bd0d0b6134a47a3752ebbfff3981b23234f5539468cc6bab387e3aec9160:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyM2UxNWIxMjA2YWMxMWE1YzgwNjcwMTY1YWM3MDYwYjA2ZTVmZGZhOGVhMDc3OWZjYTFhOTBhN2QxYmVmMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM5MGE1OTRiNGNmODY1YWVmNDAxNTJmNTgwZjZmZjQwZmE5YTVlYzFlZDVhYzY5Zjk3MWMwYTcxMmZjZWM2NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2YjY4N2UyZTc3ZmZmYzEzM2JjNzRkMjBkYzU3M2YzNmU3ZjU5ZmI4ODY3ZjM2NjY4ODkzODIwYTNlODI0NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0ZDkyZWYxMDIzZmI4NmYyZWFmN2NmMDY3YWZjYWRiNWEwOWVjMjI5NGUzNDM4OTQ3NjgwYmYyNzE4ZTE1MmEifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L204-L223",
+          "version": "repo-lines-v1:sha256:3c215011835e406f230e193421e62f581db8346174735eb0c1910deee3b1d6bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmMjViNmY2ZDk2ZDBmODlhNTVmNWRjNDg5YzE2NGI0NWMwYzRiZjFmMGY1YjQ2MGUzYjQzYmZmOWI3OTQ5MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwMmFkZThhNTM2NzhiODJjZTBhYmYzZWFkN2I1MDg1MWQ0MmE4ZjBkNjUyOTE2ODhmY2RlN2JmZThjOTI4NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhOGExYjk5YjlkYzg1MDlkNGMwMjgwNjY1ZjZjNDUxNWU0Y2NjYmNlNjAxOTJmYmM1MmQ0MDRmOGJiYTg5ZTYifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L227-L299",
+          "version": "repo-lines-v1:sha256:3a99ce5cfd842e8fc4d4d65bb4d2f6f0c763786c20dde01a97e92dd32a7808d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYmM1NDAwNmQ3OWQyY2QxZTEyNTViYTViZmIwOTBlODhkYmU0NjRmYTJhZThhMTFkMjk1ZDgzYzQzZjdmZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ZGE3MTM1ZTA4YmExZjE1NDM3YjlkZjBmOWNkZjc2YzJlNjVjZDFkY2FiMDExNDcwMDk3ZWYwYjMyYjM1YTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRhOGExYjk5YjlkYzg1MDlkNGMwMjgwNjY1ZjZjNDUxNWU0Y2NjYmNlNjAxOTJmYmM1MmQ0MDRmOGJiYTg5ZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU1ZjE4NTIzZjY0ZjA3YmQ1ZDBhZGQ4MzdkMzFmZjIyNjA0M2I4NGM3NWFiMDBmNzdhZWZhOTZkNGQwNjBjNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c46d0679190416396cb5a942c52da88",
+      "statement": "_run_extraction_llm accepts an optional caller-supplied context string (AgentState['context']) and appends it to the rendered prompt as an 'Additional instructions:' block, and the chat call always sends _NO_THINK_EXTRA_BODY (chat_template_kwargs.enable_thinking=False, think=False, reasoning_effort='none') to disable reasoning output across vLLM/sglang, Ollama, and o-series-style servers; the same flag is reused on the non-streaming photo-analysis call.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L1-L12",
+          "version": "repo-lines-v1:sha256:6d08f1116522c36230186a33ee050d74bf3799c18e4cd13d8c4bd2a825986ac0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2MWE5MTEyYTI5MThlMmFiYTAzZTE5YTJmMjIxYTAyN2FiNGI2ZjllOTQ2YTZjMzk4MTRmNTRlMThlMDdkZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4YTMyMzhiZWM0ZDZkOTQ2MTQ2ZGE4NjhjZjgxYWRjMmFjNWRmNDBkMmU4ZTExNWIwZDgxNTI1ODJiYmIyYmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyNzYwYTI2NjM1ZWM4ZjRhZjVhNjlhM2FhMzJkNmQ4YjllMGRiNWFiODZiM2RhM2NkNDQ0ODhkY2U5NDIwNzEifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L2036-L2068",
+          "version": "repo-lines-v1:sha256:152a210e7e74fb963c967ae76b253e9ba363c90f6214e0d15b65217c77f47eed:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4YjkyNmQ3YTY3NTViNjg2MjFiYjg4YTg4OTA2MmVkZGZiZjdjMzJlODczMGUzYzMxN2Y5NTdkZDFmNDAxYTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyNjU5MDNjYzU3MmVmODYwMzY1NDY5MzBmZDJkMDBmMGNhZTcyNDI5NzNhODdiOWY4OTk1ZGM3NmRhOWE4Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkNjRkNDFhN2FjZjFlNzgyZmRkNGVlNjBlNGRjZjI4NzEyNTZhMWQxNjAyYzlmNTNhNmI1MjI4YWMyOWVkNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyNmE1OTRkZWNlNmI1NGVlNDI1ODc0ZjdhZjU3ZjFmZDNhMTViNjNhZDhmNTViNDE2NTcyYzY4MzBlYTE0NjMifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L2249-L2268",
+          "version": "repo-lines-v1:sha256:479181ad00d5339caf8897d2b66eacc87fc270a59451dbfeb215c486e1d10b3c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4ZGI3YWMwODdiNTJkMDQwZmQ2MjA0MTM4M2ZiYzczODY5Mzg1NThhOWZkYTQ2Y2ZjMmRhNzdiNmI3OTY0MjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFiY2ZkNTYyYjAzZjhjOTA0OTViY2Q2YTZhZWNiYmVlOTVmZDNkMTA0NDBmMWI3MzU3MjYyNmM5NTk1M2JkNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwMmM5ZmZiZWE5NWJjMzZkNzFmMDNhZmZkM2YwYzAzZmFjZDUzNDllYzIxYTk1MzM0M2JjMTMyODQyNmUzMjkifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L571-L596",
+          "version": "repo-lines-v1:sha256:f2936e18016010daf4de820680aeb6f6354d743d8ec6e7d1bcbb996122a5c622:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjN2QzNzBhZTliMTM0ODRiMzRlNGRhYjhlOWI2YTE4OGE0MTMyYmYwODhlOTU0NzE0MzgyMjI0YjIxOGZjY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMwMDQxOGQ4ZGI5Y2EyYTI5NjVjYmMxNTBkZmVhNjk2ZGM0NzU5ZDFjMTc1YWZlY2NiODhjMDVkN2UwODcwZjEifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L651-L654",
+          "version": "repo-lines-v1:sha256:18d61550bfefe67e742e8227064d14d5e20aabfc232c27475aa07a9818e76dc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzdkYmRjNzkyZDliNDI1Y2E4M2RlMThiMDIwZjhhYjhjY2FhOGM0NWJjMTRkODA5ODM2OGVlZTUzMjkyNjVkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzBjMWYxODhmMTQyZWQ3YTgyNDY4MGIyMDcxNzJjNTUxOWJjNjE0YTQ4ZmRhN2NmMTY3ZWRiOGRkZjc5OTU2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQxY2Q1MzRkNmI0NWM2YjJhNWIzM2MyMWMzNzQzZGEyMWVhM2Q3OGI4MThmN2ZmNjlmZTQ1YWI0MDM3YzA0NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2YwMTk0MTk5MTZjMmEyZTgzNDEyZjMzNTYxNDc4YjRhOWVkZDQ5ODRmMGJjNTc0YmYzZDQ4ZWMzYzBiMjMxYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b03842dc08924f0197407931e9330ca8",
+      "statement": "_stream_llm streams chat completions from a process-wide singleton OpenAI client (double-checked locking, 300s default timeout, pooled connections) with stream_options include_usage; non-standard reasoning_content deltas are echoed live but never included in the returned text; CARD_READER_STREAM_TO_CONSOLE=1/true/yes additionally streams answer tokens to stderr with reasoning dimmed via ANSI codes, decoupled from log level, and every call logs an INFO token/char summary.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L599-L711",
+          "version": "repo-lines-v1:sha256:dfe82a30e8b15b15b5929b7d7efab5d8926756b1b3726e81208003f99a77958d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEzLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIxZmY0ZWRhZDMxODU4MTZjYjEzOGMxN2Q0MjFkNzYwYmExNmJkZmIyYzZlNjhlNzVjZDZmZmEyMzk0ZjI5NWRiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI1OWVhODAxOWJjZGI2NTUwYWZlYTUzZDhhNmYyNzQ1OTFmMTkwMDc4MDIxZTgwMzA3YjhhNzMzYTc2ZGJmMmM1In0"
+        },
+        {
+          "resource": "repo://src/nodes.py#L620-L654",
+          "version": "repo-lines-v1:sha256:594893a5b6cc5125bb5c53bba6c81ccee93ad8f78dbbf0da35293f6d808307d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczMzJkNmQ3YTMyOTJlMTQ4YWRlYWJlODNlN2YzMjAzN2I1NzEyYTdkMTI3YWNlMGFiZjlmYmMyYzMzYWYwNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMDE5NDE5OTE2YzJhMmU4MzQxMmYzMzU2MTQ3OGI0YTllZGQ0OTg0ZjBiYzU3NGJmM2Q0OGVjM2MwYjIzMWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b48d39ac343411bbb2df91344cff03c",
+      "statement": "_parse_chunked_csv defends against model output noise: it strips <think>...</think> blocks and code fences, skips lines without a colon, JSON-syntax lines, and unknown labels (case-insensitive), parses cells with csv.reader for RFC-4180 quoting, pads or truncates each chunk row to the expected cell count with a WARNING instead of dropping the chunk, collapses internal whitespace, drops _CSV_PLACEHOLDER_VALUES (N/A, NA, UNKNOWN, UNK, NULL, -, --), and applies first-write-wins on key collisions across chunks.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L727-L732",
+          "version": "repo-lines-v1:sha256:0445588af32f5c5ff182d3ebcafe9e4278ab366a3c757ce2e7654918d2691442:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2M1ODQ1MDNjMDZjOWFlYjQyZTkxZDEzMTgzZTQ4ZjZlZmMwYWYzMmEyMTcyNTY1YWJmZmMyMGQ4NmJhMmFmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGE4ZWY3NjVhNGEzNDkwNDQzZDUxZTRkMDRhYzVlMjNlNjhiYzZhYjc0YzgyYjk3OGFkNDYyNzc0NGY3YmJmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTNmZTM3ZGRmNzVjN2ZjOTRlYzdhNTU1NzE4YTNlMTIyYmM4NTM2OWJiZjUwYTQwYWFiNTYxOGE4YjVjNDFlOSJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L735-L838",
+          "version": "repo-lines-v1:sha256:bbe2bd5e18cc68df3d643bf39a0ea44a2f695791c231b18516c782c1f2526cf4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiZjIzMjkwYjJlODZjMzY2OTkwOWI1YmYzYTExNzczNDMzZDk0OWZkOWRjMjEwNWVkY2I2MDUzZTA3MjZlYjUxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwOWY5MzA4M2MxOTcxMjFiOTgyNzAwYmE4YWZhYmQxNzIyY2YxZDNlNzQwNDUwOWU4MGVmYTI3MjQ3ZjYyZjA3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxMzFhY2JjYjZiMDY5YTMzNjBkMzFiNDE1ZTQzMTM2NGU5NzUyNGRlN2QzNDJiN2RiNjY5NjExY2QwNzdlMjk5In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a1d37c8abeb4f22aac04337d3d635ec",
+      "statement": "_parse_chunked_csv failure semantics: a malformed chunk loses only its own fields; ValueError is raised only when zero fields are recognised across all chunks (with a 500-char excerpt so the caller can retry), so partial recognitions always return what was parsed.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L748-L764",
+          "version": "repo-lines-v1:sha256:81d70cfd04f014f7957b86bdbb6bb80adb36b6794e01e74905407a5706b147d6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5ZmM0MDhmZWY3ZTJmNDAyNDVhZTYwMzQ3ZWRkYzVkMGM3YjFjM2E5ODdhZmVhZGVjYzBiMzUwZDAwOWQ2NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0Yjk0NTMzNjYwYzg1ZDE4NWRhOTc0Y2Y3YWMyM2ZjMDYwNTAwNTE1NDUxODlkMzRkNzY5YTMyYTYzZWIxMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjM2ZiOTU4NTA0ZTE2YzM2MzVhNjYyMzRmZGVkZTAxMGU5YjMzMzFmYjJhMDNlMWIxY2Q5YTI0YThlZTEwYWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkM2FmZmU0ZjZjY2IwY2UwZTExNWIxNjUzNDFlMzU3NTVlN2MyNWE4MjcyNDQyZTQxODVhYjc0OTI2YTczZmYifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L825-L832",
+          "version": "repo-lines-v1:sha256:fd9341ed84183c49d00ba00888778ed33371a4bc5b4ff1e9470630131a74b7c1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODMyYTE5NTBmMWEzMjU1NzdhNWM0MTVlN2RjOTlmN2I2Y2ViMjJjYjU3YjMzMTk0N2JlYzdlYWVjNjE1ODQ4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZhNzE1MjU3MmVlODRmMTA5MDZjNzRiOWYyYTkyNDM0ZGRhYjBlM2M0MjgxM2IwNGU1OTdlZmNlYzk1MWIyNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmJjYTVkNTZjOTY2NzFiM2M2YWNiNDY0ODllODIxNDQxYTkwOWVlZTU1YjI4MWJiMTUyY2ZhMWQ4YjBiMmZiMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmE3N2U1NDk2YzdjYmNlNDRlY2VmN2ZhMjQ0MjI2NGM3YzQ3ZmU0NmJlY2NiYzc4N2ZjZGRmMzRiOWM4MzJlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b77ce5e3be874035a56d41e9f81e73b8",
+      "statement": "_coerce_types converts extracted string values to reftable types: int/bigint money fields are stripped of $ and thousands commas and cast via int(float(v)); taxacres becomes float; saledate stays a stripped string; other strings are upper-cased with YES/TRUE and NO/FALSE becoming booleans and placeholder strings dropped; per-field coercion failures are logged as WARNING and skipped rather than aborting the extraction. It is also reused by fill_from_photo for the JSON photo-analysis path.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2275-L2277",
+          "version": "repo-lines-v1:sha256:5e0a6f29f9eb4e5519c46a7c40f006a6c42080f6e4611a4c3489fcd48724da48:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwMzJlOTY0ZDA5MzIzNTFlNWQxODUyNjkyODFiMTcxYTNhMDliMDhiMjg2ZTY2MWVhNDcwMzIzYzgyZWI0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDhlMDdlMGRiODAwNWMyODBjYzA3ZmIzMTM5ZGY5MjAyOWRkZWUxNTE0NGZlZTkyODg5OTM0MWY0OGZlNzQ4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2E0YmY5N2VmNzAzOWExZmQyZWQ1NzQ0MzYzNDlhNzk0MjMzMGExOTJkY2M4NTRhN2Q5ZjEyM2FmOTQyM2QwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWZmMjdmMGQxMTE5YjRjMjdjOWQ0ODJhZDlkODRkNGE0YWM3ZjhiZmNkNDIwNThkYzFiNzVjODFkYjc1NzVjOSJ9"
+        },
+        {
+          "resource": "repo://src/nodes.py#L891-L946",
+          "version": "repo-lines-v1:sha256:ede5094368f53c0589f37096a2310dccb6c364c3456bbfb8485faa2a018506dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjODJlMmE0MzNhMzM1NDIxNTY4MzhlMTg4MTIyZjZjZmJiOGMyMmEwZjY5ZDJjZjk5Yzc2OWRkZmY4Nzc4NjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZjI0NTU2YzQwYmFmNTg5YTM2NGUzYzJjMjMzNzc0NjY2NDcwYWJkMmZjMjZmOWY3NjM3MjFmMDhjYjNiN2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhNDkzYmQ4M2MxMWE4NWFjOWI1YTE2MDA5MWVjYTdkMGM2NDE4NmI2MzU0Y2I1MDc0MTkxZDUyOTQwMDRlMzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee5fc912fe05406493af941812ba807c",
+      "statement": "extract_data invokes _run_extraction_llm once per card, then chains repair passes including _reconcile_value_totals (which enforces landvalue + imprvalue == totalvalue) and _recover_heatfuel_from_hvac_chunk (which moves a canonical fuel name out of a neighbouring heating/cooling slot when the 3-cell HVAC chunk is misaligned), reflecting that chunk-local misalignment is the expected residual failure mode of the chunked format.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L2070-L2085",
+          "version": "repo-lines-v1:sha256:ccce8e0015a5ab30749fbc98884992071b379eae12620b475790b34a64e6432a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkY2JiNWEyZDlkYjMyYzk2NTIxODIxNmI2ZjZjNGI2ZmFhZjRmODRkMTQwZmU5MTc0ZjllNzZmYTJjMmY1NWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkNjIyMTA0ZDdlMjRiYWUwODM1MDEwNjkxNTViZTJjODZhY2U0MDE2MDJmNmY0MDU3ZTg0NzQxMzJkMGNhMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlNDgxMjE0YmQ3NWJmNWMzNDk1YTkzYzA3NzZhMTQ0MzgxNjIyMjJhYTkwZjY1NjFlOGM2ZGNkZWE5MzhmMDQifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L2585-L2611",
+          "version": "repo-lines-v1:sha256:081e8a7eb94b4899d1b4df6ce99f3e536e33296ea6e23d460677a1934a25a6e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiNjBiZWE1MTBhYjhlNDQ0ZWI4NWFmNjM5MWU3MDA5ZTFhM2ZjYWQzNGZlZGQzZGJmMmMyNmZjNWRkNTE0ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NTE1NzZhMjc3NDdlYWMxZWZlYWU4MzNmMTA5YzE4Y2M3NjRjYjNhNDZiMzc3NDE2OTAyNmQ3NjE1YmJiMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhNzZmNzQ1MjM2YWUwNGRhNWY4MDQxZDA1M2VhNzZkMTZmNTQ3ZjA3NjNlOGZkNWE0OTFjMGI2Y2MxNjJmZjYifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L3158-L3190",
+          "version": "repo-lines-v1:sha256:621356ad569d2c5ac014dcbc05fe1d0a4a4fdd0a116bf23585da4ad656205ede:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkYWM5OWRiM2Q0ZGQwNTRmNTQxN2ZlOWNiODEzMDM2N2EwZjlmMDc1M2MzMTk1ZTdkYWUwYTM0MDFlN2JmMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ0ZTU3N2MyM2RkYTExZmU2MDkwYTc5ODA2OTVjODI4YjI2N2E3MGI3YWVkMWRkZDUyMTVkMDUwNzMyZWUyMzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fc6c314fb814840a4f9d9ead09fe585",
+      "statement": "Per-county integration tests (e.g. test_carroll_va_0000033118.py) run the full pipeline against a live LLM server, are skipped when the server is unreachable, and use the same Carroll County card whose verified values are embedded as the prompt's _CHUNK_EXAMPLE, so the test doubles as a guard that the in-prompt example stays a valid extraction.",
+      "evidence": [
+        {
+          "resource": "repo://src/nodes.py#L857-L893",
+          "version": "repo-lines-v1:sha256:55b377679359bfaa81a4d1917e32e86a21a32497d43a24fa09a608e5059889eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmNDBiNmE0NDUzMGZjZjBlMzFiMjFkMjNlY2Q0NDU1YzQ2NDEzMTg4YjM1ODA3NzBjYjQzMGVjZGQ2YTRiYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwZjBmOGMyYTg1NjU1NWIzYmI1YTA4OTg5ODQwYTdhZTU0NzUwMjA0ZGQ5NGUxYjlhZDRmZDYwYjM3MDU5MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3ZDIyN2ZkZmQ5YzZlYmZmMWI3YjEwOTE5NjQ3YzhiMTgyZjYxZjEwMzc5YjljZjdlNzA5ZWI3OTFhZWEyNGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJmMTQ3NmM0NjI5MTZlZmY0YTUyNjM3NmIyOTFjYmE4ZjVhYzY4NDA1M2U0NjFlZWFhYWUzMmI2ZTBmMmE3OTQifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_carroll_va_0000033118.py#L1-L60",
+          "version": "repo-lines-v1:sha256:33aa826d0d6f4deed0026e8bf3c885fe579d6316e4c6e4c8ee82aae2faa7d71f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkOTQwMjc1OTgwZWMwMTFlMmE5MGY4ZThiNzUwNzc5Y2RkZDc3MTQwYTc2MDNhMGRjMzk5Mzc3ZDVlMzBlYmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlZmZjOGMyNGM1MGJkYzJmZGNiZDJkYTUyMzk0NzVmZTdlMzY1MWMwZmIyZDE3MDUxNDAyZjg0NWFhYzBiOGIifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:55:39.127Z"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pages": {
+    "/openwiki/architecture/document-ingestion.md": {
+      "pageVersion": "sha256:49f28030e5fb877850d89a058f7fd4add8d96ab7778f911e483e16192493da02",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "50c01407-08fa-4a62-b101-925a485f7c44",
+      "gitHead": "b4721966ebbbc8b7ed479916f76660afad75f67a",
+      "sourceFingerprint": "sha256:c9d03f16b7918d65d31306e2860c45d2106500043e57ba0e2bdc22179850fc7a"
+    },
+    "/openwiki/architecture/llm-extraction.md": {
+      "pageVersion": "sha256:a99943e5b8e340e335c2735c8e45e723d53692101b936019ac980e0bfd31266a",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "50c01407-08fa-4a62-b101-925a485f7c44",
+      "gitHead": "b4721966ebbbc8b7ed479916f76660afad75f67a",
+      "sourceFingerprint": "sha256:c9d03f16b7918d65d31306e2860c45d2106500043e57ba0e2bdc22179850fc7a"
+    },
+    "/openwiki/architecture/pipeline-overview.md": {
+      "pageVersion": "sha256:f677638d98436f06b265a35b99e7ec4681569e75f78ed870dd59c230a6ba5349",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "50c01407-08fa-4a62-b101-925a485f7c44",
+      "gitHead": "b4721966ebbbc8b7ed479916f76660afad75f67a",
+      "sourceFingerprint": "sha256:c9d03f16b7918d65d31306e2860c45d2106500043e57ba0e2bdc22179850fc7a"
+    },
+    "/openwiki/architecture/post-extraction-reconciliation.md": {
+      "pageVersion": "sha256:2450598cba9fab4286e0ae4f81a6b212dd18db1337a6925d529648fb83f4b2bc",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "50c01407-08fa-4a62-b101-925a485f7c44",
+      "gitHead": "b4721966ebbbc8b7ed479916f76660afad75f67a",
+      "sourceFingerprint": "sha256:c9d03f16b7918d65d31306e2860c45d2106500043e57ba0e2bdc22179850fc7a"
+    },
+    "/openwiki/architecture/text-extraction-ocr.md": {
+      "pageVersion": "sha256:492cd239c681cd860e2aafcba3a1d779dab942cd3cb1f217cafae11872fc1a78",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "50c01407-08fa-4a62-b101-925a485f7c44",
+      "gitHead": "b4721966ebbbc8b7ed479916f76660afad75f67a",
+      "sourceFingerprint": "sha256:c9d03f16b7918d65d31306e2860c45d2106500043e57ba0e2bdc22179850fc7a"
+    },
+    "/openwiki/concepts/property-card-data-model.md": {
+      "pageVersion": "sha256:611664fc2268e959b9cbf17bf65f24cc28e6552c0e36ab50045fcd611502f6fe",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "50c01407-08fa-4a62-b101-925a485f7c44",
+      "gitHead": "b4721966ebbbc8b7ed479916f76660afad75f67a",
+      "sourceFingerprint": "sha256:c9d03f16b7918d65d31306e2860c45d2106500043e57ba0e2bdc22179850fc7a"
+    },
+    "/openwiki/configuration.md": {
+      "pageVersion": "sha256:0c0c9408880c6d034d46ed6fec16fffaf696e29d4610cec6af55b07f129da10c",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "50c01407-08fa-4a62-b101-925a485f7c44",
+      "gitHead": "b4721966ebbbc8b7ed479916f76660afad75f67a",
+      "sourceFingerprint": "sha256:c9d03f16b7918d65d31306e2860c45d2106500043e57ba0e2bdc22179850fc7a"
+    },
+    "/openwiki/integrations/llm-server.md": {
+      "pageVersion": "sha256:1393ebff9f94b749687d5b84ae1c7ea3793141c464f3508a32673217910a7f74",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "50c01407-08fa-4a62-b101-925a485f7c44",
+      "gitHead": "b4721966ebbbc8b7ed479916f76660afad75f67a",
+      "sourceFingerprint": "sha256:c9d03f16b7918d65d31306e2860c45d2106500043e57ba0e2bdc22179850fc7a"
+    },
+    "/openwiki/operations/packaging-and-release.md": {
+      "pageVersion": "sha256:873947a0d30fd09434b49c935956ad8f47b2776f1ae65c2596c0999a31ab8279",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "50c01407-08fa-4a62-b101-925a485f7c44",
+      "gitHead": "b4721966ebbbc8b7ed479916f76660afad75f67a",
+      "sourceFingerprint": "sha256:c9d03f16b7918d65d31306e2860c45d2106500043e57ba0e2bdc22179850fc7a"
+    },
+    "/openwiki/quickstart.md": {
+      "pageVersion": "sha256:3535d0ad0a7c7b4b60917d880c5bd78035fc6eaf2785da5ff1bf3a4ee278e98f",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "50c01407-08fa-4a62-b101-925a485f7c44",
+      "gitHead": "b4721966ebbbc8b7ed479916f76660afad75f67a",
+      "sourceFingerprint": "sha256:c9d03f16b7918d65d31306e2860c45d2106500043e57ba0e2bdc22179850fc7a"
+    },
+    "/openwiki/testing/integration-tests.md": {
+      "pageVersion": "sha256:99aa9cfc7e74684d0aeb3aa8812afd8c9ecfe02dd3d909e03d93f63c917cb3fa",
+      "completedBy": "openwiki/0.9.0",
+      "completedRunId": "50c01407-08fa-4a62-b101-925a485f7c44",
+      "gitHead": "b4721966ebbbc8b7ed479916f76660afad75f67a",
+      "sourceFingerprint": "sha256:c9d03f16b7918d65d31306e2860c45d2106500043e57ba0e2bdc22179850fc7a"
+    }
+  }
+}

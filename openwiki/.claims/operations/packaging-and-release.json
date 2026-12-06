@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:873947a0d30fd09434b49c935956ad8f47b2776f1ae65c2596c0999a31ab8279",
+  "claims": [
+    {
+      "id": "claim_1bc545fe35154c64b4b4b0c161b877fd",
+      "statement": "pyproject.toml maps the repository's src/ directory to the installed package landrecords_card_reader and src/tests/ to landrecords_card_reader.tests via [tool.setuptools] packages plus [tool.setuptools.package-dir], so the package directory name (src) differs from the import name and renaming/moving src/ or src/tests requires updating both tables.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L56-L62",
+          "version": "repo-lines-v1:sha256:a987fd8c4493e594edcfb9692eb11056d134e0b10914208f97734b6f0c340f12:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc5OWMxMWI0MTQzNWE0NDA5NGQxNDM3MDIwMWEyMDYwZDM1MzMzNWNlNzFjOTk0YWU2Y2U0NDRiYmZmMzE2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA5MzQ5ZWNhY2RmOGE1NTIzNTYzMzZlMjUxNzhlYjE0NTViZmI4NWU0YTJkNzFjMGY0MjYyMDIxMGFjNzc0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI1YjE4ZjQ1MDRkNjQzNjQyZjRiNDRkYmM1MWZiYWVjYTA1MDIxYTgxZGY1YmNhMmQwZmE5NTlmMDE0MjZhZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c211d79490c14855a0deadbfc378d191",
+      "statement": "The test suite (src/tests, including conftest.py and fixtures) is declared as the subpackage landrecords_card_reader.tests, so it ships inside the installed distribution; this is required because integration tests use package-relative imports such as 'from ..config import ...' that only resolve inside the installed package namespace.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L56-L62",
+          "version": "repo-lines-v1:sha256:a987fd8c4493e594edcfb9692eb11056d134e0b10914208f97734b6f0c340f12:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc5OWMxMWI0MTQzNWE0NDA5NGQxNDM3MDIwMWEyMDYwZDM1MzMzNWNlNzFjOTk0YWU2Y2U0NDRiYmZmMzE2NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjA5MzQ5ZWNhY2RmOGE1NTIzNTYzMzZlMjUxNzhlYjE0NTViZmI4NWU0YTJkNzFjMGY0MjYyMDIxMGFjNzc0MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzI1YjE4ZjQ1MDRkNjQzNjQyZjRiNDRkYmM1MWZiYWVjYTA1MDIxYTgxZGY1YmNhMmQwZmE5NTlmMDE0MjZhZCJ9"
+        },
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L29-L30",
+          "version": "repo-lines-v1:sha256:e179892456eb3318b53816e5f6986ddb814b8a0a54c49be8b934ce9dcb87a75e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjA4Nzk4YmQ0ZDlhYzk3NTA4MjAyMzVjMDQzZjJhMzIyZDkzYjhjM2FkMmY0ZTE5YWE5NTI5MzUwMGM2YmMxMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ4MmE4MTdmNWI0NDAxZjBlYjI2ODg0Y2I3ZjMwOTNkZjY4N2FkZGY5M2Q0Y2RhZjEyNjJjNjU3MjYwZGFlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2ZlZjQzNWUyODE2YzdiMzM0NjM1OTIxZTc1ZGRjMTQ3YjM5YjY4ZDI4YWM0OTkwZWE3NTQ0NDYxMDkwYTU0MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODY0MWZmM2MwZGE2OTY4YWNjYTY5YWM5MTY0YmZkMzExYzE1NmQxODhiNjkzZWY3MjE3ZGM5MDNhYTQ0MzkyMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9c57b68cf4a46c4bc821e072d5ae608",
+      "statement": "The console script landrecords-card-reader is defined in [project.scripts] and calls main() in src/main.py (imported as landrecords_card_reader.main), a thin entry point that parses a URL plus -v/--verbose, seeds the pipeline state dict, runs download_pdf -> extract_pdf_and_photos -> extract_data from .nodes, and prints the extracted property_data as JSON.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L53-L54",
+          "version": "repo-lines-v1:sha256:f537ccbad14a00379cfc0332e177019af39d16405c67d539fd6a6d77accaa6f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGVhYjRlYzYzZGU1MTdkYTRjZDhlNWM4MzA3ZmIyYzc3MzdkMzkxOTBhYjY5ZjMyYTVlOWVmODFlYTQ0MTZkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjZmMGI4MDY2MTBlYjViYTgzOTE0NTRiYjhlODQ1ZTRiYWI4ODJkOWJlYmY5YzBiMThmMWQ0ODYzODZlNDViNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODBlOWViYjhjNGU4NTE1ZDIwZDg1MGY2NzBkZTc2Mjc3OTBmZTk4N2IzOTUwN2U2OTlhMTYzNTliYjQzMmJjMCJ9"
+        },
+        {
+          "resource": "repo://src/main.py#L10-L49",
+          "version": "repo-lines-v1:sha256:5e58170a3f306d56cec395af77a45797e41cbf91a55ed327c779278910d1d3f9:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ODZmZjVjZjkzNjNiNDQyOTMzNjgwM2IyYzk2MGU3M2RhOGM0N2ZhMGM2ZjY3NjU4ZDE0YjMyM2NkMjJkMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjZmMyZjFmOWUwMzM1NDFjY2I5ZGJhNDcyZDk3N2Y3Mjg4Y2E5MTZiZDNhNjcwNjgwMjkzMGVhZTM2ZmM5MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4ZTk5MjMyY2QzYTMwOWY1MGNiZDZmNjYyMTI3ZWVhYWZjZTFmNzM2MjkyZGVmYjExM2Q5ODFhMjBjN2Q4NTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9d7788e12ef94bff9154a614d760acff",
+      "statement": "publish.sh refuses to build or publish when the git working tree is dirty: it exits 1 with 'Error: working tree has uncommitted changes' if 'git status --porcelain' is non-empty, so a published version always corresponds to a committed tree and the version bump must be committed before running the script.",
+      "evidence": [
+        {
+          "resource": "repo://publish.sh#L26-L29",
+          "version": "repo-lines-v1:sha256:b41c7810685f2a0c65896161b43f9ddcf7e8f091e467729a2e04cb80edca5864:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVhYTVjMDJiNzhjZmI0NWYxNGY0OTUxNzUwYWEwZjZmNDIyYjRjYTk3YzVlNDE3OWJjYWNkMmYwYjg4MzAzNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTRlZGZkYjRkZmY1YjhkZWFjNDFmNDQ2YTQyODc4NzhjZjIxOGNjZTdiZjAxNzZjYzYzYzdlMjEzNzA0NjFiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTkzNWRjMDIxZWE4OTM4OTI0ODYxNzA5ZWM0N2UzNjVjNjVkMmVjNDM3MmRjMGNjYjBlY2E1MzJmZjE5YmQxMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_39d6116719524c9ca414a545f800565f",
+      "statement": "publish.sh derives the release version by scraping 'version = ' from pyproject.toml with a grep/sed one-liner; there is no automated version bumping, so the maintainer edits [project] version by hand and the same string is echoed, embedded in artifacts, and used in the tagging reminder.",
+      "evidence": [
+        {
+          "resource": "repo://publish.sh#L31-L32",
+          "version": "repo-lines-v1:sha256:8f0c382fc81c4cffbd7618907fa5738fdb3b38275c5e3a9b22140f601ac1995a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJlMGIzNjg5OTAzOGFlZjdjMDlhOTIyNTM3OTUxMTgzNGY5Y2M0MjhiMTE3ZjNiNjYwMTgwNTZlNzllY2RkMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmJhMDk1MjU2MzA1OTdjM2QzYjM2MjdiMzMzODYxM2Q5YTQwNzcwMjhiNjYwY2M2MjY1MGZiYWUwNmQ4ZjVmMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjdmMjM3MmRiMDgxMTdkNDQwYjFjMjZmYzQ4NjBjNmUxZTk3YTZmMzNjOTVmMzQyY2ZjMmJiNzdiMjQ3NDJjZiJ9"
+        },
+        {
+          "resource": "repo://pyproject.toml#L6-L7",
+          "version": "repo-lines-v1:sha256:6eac5ac797b032fb7e1d90a6a49a19ba0410f2e89a2fd1faa266daf323892cba:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTc4MTgzNjU5N2NjZWM3MjY0NGUzY2M1ZTcyNjUwNzdiZmZmYTIzNDJiNDU2NmNjNjU5Nzc1NGI4YzlmMzc5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTgxMjMxYWFmZmE3ZWJmN2VhNWM5MzQ4MDEzOGExNDEwNjgyYzFiOGU3Yjc5NWY0ZTljN2ViNWYxM2MyMTNiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRhNDYwMmJlNzcxMDBiMzk4NTVkM2RkZGI1YjY3NzA1ZTBkNGY5ZDVlNWI3YzhmZmI4YzI0NzQzNWNiOGE2NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmUxNTNjMjBhMzdiNmY3ZGI0NGFkZGQ2YjBkMzJkNjI1ZmNmMDRhOTBmOTRjNWQzNWU2YWJmNDY1NTRhNjg2YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a7336a4001c54af98a893431ecd34a2a",
+      "statement": "publish.sh installs/upgrades build and twine, removes dist/, build/, and *.egg-info, then runs 'python -m build' followed by 'python -m twine check dist/*' before any upload, so stale artifacts cannot leak and metadata problems abort under 'set -euo pipefail' prior to the network step.",
+      "evidence": [
+        {
+          "resource": "repo://publish.sh#L13-L13",
+          "version": "repo-lines-v1:sha256:88fc633667d0300731bdd84472dc424e1f9c64175ea2badb666472d91aeb4efc:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmYzYzMzY2N2QwMzAwNzMxYmRkODQ0NzJkYzQyNGUxZjljNjQxNzVlYTJiYWRiNjY2NDcyZDkxYWViNGVmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODhmYzYzMzY2N2QwMzAwNzMxYmRkODQ0NzJkYzQyNGUxZjljNjQxNzVlYTJiYWRiNjY2NDcyZDkxYWViNGVmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjkxZjcwNWIyNmNjOGY1ZDRjOTU0NDQ3MzZmYmJmYzY2M2E2ZjU0ZjQ1OGU1ZTk5MWY0ZGM0NDJmNGI3MWIwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTE1NzZmNWQ4YTkwMDUwNmYwNmI2ZmVmNWJiNjAwZGEzNDY5MmVlZGE3ZmZiYTg0ZGE3NTZiYWNlNTk1MzhiYSJ9"
+        },
+        {
+          "resource": "repo://publish.sh#L34-L38",
+          "version": "repo-lines-v1:sha256:169c9cafca3abc6effba7848582a287ffc7bb1165d71091b53d8f35dbd4e1a32:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTZkODgzNzg4NTRkZmFjOWMwNzNiOWRiYjk4Y2E3YjU5Y2QwMzU1NDBjNTlhNzU0ZGRlNjcyYTllODcwZjM4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGFhY2RjM2JiMDU2MmJjYzBhNGQyNjI0MTk2ZGJhOWU2ZjUwN2ZhY2IxNmI4YjNiZTRkYTc0MmY2MDM2YzI4MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmU0NWIzMTczOGUzNTdkYWMzYTZlZTlhMmQwZTFjMmEwYjcwMTFmNzAzODhkNGJmMDExMGE3MjkxMmQwMjRiMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b33e8eba67cb4b449427da33444b3348",
+      "statement": "publish.sh uploads with twine to TestPyPI when invoked with --test (--repository testpypi) and to PyPI otherwise; credentials come from ~/.pypirc or TWINE_USERNAME/TWINE_PASSWORD env vars, using __token__ with a PyPI API token for token auth.",
+      "evidence": [
+        {
+          "resource": "repo://publish.sh#L18-L24",
+          "version": "repo-lines-v1:sha256:7fa7b378b1909d28bd6be35e93c6e0968fa0770e948b32367fbda6ebe679b98a:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDFhZDZkYTNhMTgzYWU1ODJkNDY0ZGZmZjk0YjlmMGQyMWJjZjQzMjM0ODAwMmFlNTBhMjM2Y2E5ODllNzMyZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjQzZDRkZjU2ZjQ1M2E2ZDQ4Mjk4MjQyODlmOWRiZTcxNWRlZDliNTdjN2Q4ZDI5NTBlNTE2YTJmOGUwNWM5ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJmZWE1ZGRmNmZmY2NjYmYzMGVjNmJmNmVhNWE2NTAwNWVmOWI4MTVhOWVhYTE5NGU2YTIwYjUwMGJiYTgyMiJ9"
+        },
+        {
+          "resource": "repo://publish.sh#L4-L6",
+          "version": "repo-lines-v1:sha256:c5d9348238d6113b265c5f34e4ebbe4465c760ef4286b3fa545614a5e4ca93db:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODMyYTZiZWIxZDE4NjM4OGNlMmZiOTQ2YzU2MWI1NTFjYTYyOWVkZjdhZGExOTM1OGU3OTA1N2MyYzcxOWZiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA0M2I1ZGIzOTkwMmQ3YmI2OWE3ZGEwNWVlOGU0NGMzNTNhOGU0NWNlMzlhMzgxYzQ1MmJhZGMyNTc1YzUyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVjODgyZjBlN2I5OGU0YjZlZjdjNGE3MzIwY2E0MWEwNDYxZTFhNzI2MjA0YjlkMTEwNGI3NGJkMmJmYmM0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTI3NjcxMDVhOTAyMTcyMzI3NDM5MzI2NzgyODFhOTczYmM0MWI1NTJjYjk0Yjg5Mjc3ZDA2NjViMTZkNDRjOCJ9"
+        },
+        {
+          "resource": "repo://publish.sh#L40-L40",
+          "version": "repo-lines-v1:sha256:e982f30109ceb1c99111c2ca3aeaca802d354b3da1a56662f6eda3c08b9734e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk4MmYzMDEwOWNlYjFjOTkxMTFjMmNhM2FlYWNhODAyZDM1NGIzZGExYTU2NjYyZjZlZGEzYzA4Yjk3MzRlNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk4MmYzMDEwOWNlYjFjOTkxMTFjMmNhM2FlYWNhODAyZDM1NGIzZGExYTU2NjYyZjZlZGEzYzA4Yjk3MzRlNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjA2MThlMjhkZThhMzljODZmMmNjNjg1M2E1Yjg2MzUyZmQ3ZTMwYjY2YzI3NmIxZGRkNjlmZWMzOTk0ZDkyYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjU3MjE4ZTcwNGJjOTE0MmFjNzczNTkyMTQ3Zjc1ODY0ZmVmMzljOWFlNTc3YTQ2MWY0NGQ4NTgwNGRmOGY5MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_56c22d6919144b2b80715108ea415a7e",
+      "statement": "Git tagging is not automated: on success publish.sh only prints a reminder to run 'git tag v${VERSION} && git push origin v${VERSION}' manually.",
+      "evidence": [
+        {
+          "resource": "repo://publish.sh#L42-L42",
+          "version": "repo-lines-v1:sha256:a817bc17c740c8f3ec6acead190d466f2ac67649e40b13989413dbd4c66296dd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgxN2JjMTdjNzQwYzhmM2VjNmFjZWFkMTkwZDQ2NmYyYWM2NzY0OWU0MGIxMzk4OTQxM2RiZDRjNjYyOTZkZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTgxN2JjMTdjNzQwYzhmM2VjNmFjZWFkMTkwZDQ2NmYyYWM2NzY0OWU0MGIxMzk4OTQxM2RiZDRjNjYyOTZkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmU0NWIzMTczOGUzNTdkYWMzYTZlZTlhMmQwZTFjMmEwYjcwMTFmNzAzODhkNGJmMDExMGE3MjkxMmQwMjRiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ab1cbc295d0455a8d7795a379f81e9d",
+      "statement": "pyproject.toml's pytest config sets testpaths = [\"landrecords_card_reader/tests\"] (the installed-package path, not src/tests), so a bare pytest run in the repository depends on the same package-dir mapping (e.g. an editable install) for discovery; addopts = \"-s\" is likewise required so live LLM streaming stderr output from _stream_llm is not buffered.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L64-L76",
+          "version": "repo-lines-v1:sha256:3b1b05362629250e9d4a50896a2a0306a607143b11acc50a0898a6a4ec73abb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NzZlNjQxNDY1YTY1NTFlOWU5Y2ZmZDdmYWExZTZhNDJmOWI3MjQ4MDk4MTNjOTAzZDdlZGNiNTJmMzAwNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMzFlNDFjNjg0ODM3ZWQxNjBmNzU2MTNkMTYwMTg0NWIyZGE2ZTQxNjhmMWZiM2Q1NmMyZjgxZGE4OTkwNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5YTE1YjY5OTFkZGQ2MDBkZjE0YTVjNzM4ODBkODY3NDNiMzhjODhkNDk4Zjk4MDEyY2JiNWRmNzFmOGNlNGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/tests/conftest.py#L1-L17",
+          "version": "repo-lines-v1:sha256:ae16bce6652a8cbc22f93da5356525ef072880cac6c946ec07dcb8e29790d946:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxZTQxYmIyMjFkM2VmYmVmMDAxNDI1NjIzODk4MDIxNzM1OWFjN2I4ZDliMDJmMzJhOWY3ZWVlMzE1YThlODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxODk2ZWMxMGJlNDQ2ZTkxNzBjMmY2YmI3NTQ1Yjc2YjliNjg3ZjZmMGEyNWMxNWUzZmRjNWVkZjdiYzIwYTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyZWQ3MTZhZmY0NmJiNmRlMjY5ZGIxMDJiZGI0NDJkY2RjOTc2ZmE4MWYwODg4YTA1ZmExYzQ3NGQ4ZjA1NGMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:55:39.127Z"
+  }
+}

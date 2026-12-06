@@ -1,0 +1,228 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:99aa9cfc7e74684d0aeb3aa8812afd8c9ecfe02dd3d909e03d93f63c917cb3fa",
+  "claims": [
+    {
+      "id": "claim_3763d6388e124e1783a85a166f0dc222",
+      "statement": "Tests in src/tests are integration tests that exercise the full pipeline (download/OCR, photo extraction, LLM extraction) against a live OpenAI-compatible LLM server with no mocking; each networked module probes GET {CARD_READER_LLM_BASE_URL}/models with a 3s timeout and skips the whole module via pytestmark if it does not return 200, so the suite skips gracefully when no LLM server is reachable.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L334-L352",
+          "version": "repo-lines-v1:sha256:03e697e35bdf15913a7afcc41ca67165326da5f24b92ab8f674f1bf8bfb44646:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYTVjNjZlMTdiMTQ1Mzk3ODM0YjhjODU0ZGM0MTkzZTIxMjUxODBhODk5NmExNGMzMTg4MzMyNmIyZWZiY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ODI5NmY3NTJlMWE0MTE4N2Y0ZmNhZjhjZDU0OTNhYTU5YWVmOGVlZjZmOTAxZTBjZmU4MTA1NDM1MWQ2MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3ZWYzZGVhNzhhMWEyMzU0YWI0MWRlMzIxYjcwNTllMmZlN2RiMGNiMjliMGQwODI2MjJhYTJkYmNhMjdiMTMifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_html.py#L28-L49",
+          "version": "repo-lines-v1:sha256:cec52bf4113b0e84a1caedf7348203dc346974a5f2ffdb2496cb930a942d6f38:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYTVjNjZlMTdiMTQ1Mzk3ODM0YjhjODU0ZGM0MTkzZTIxMjUxODBhODk5NmExNGMzMTg4MzMyNmIyZWZiY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYxMDRiNDk5Mzc0ZGNlNGU4ZDk3N2NjNmI3M2NkOTJmN2I2YWE5Y2RlMjI1OTFmMDcyYmVkZTRjZDRjYjE0ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhMzg1OWIzMTY2MDZiYzFhNTAyZDdmNTE4Y2E0NjgyMjUxY2U5YmRmNDU4ZGU4OTk3NjU3OTg4OTRlNzQwNGMifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_radford.py#L34-L42",
+          "version": "repo-lines-v1:sha256:3c301df9e6cfa06c36c91eaac2592294094da654f83cdf017e7490a32e044364:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjA2YjRiMWVkMzg4ZjQxNDkxNjY0ZjMzYjFhNmFiZTAzZDY4MzMwY2JjYWRhZGQxOTVjMDQ4NzBhMGM2OTExZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNiMjIyNTM1ZDQzMzJhZWFiM2RhYWU3OTkwMWU3YWEyYjMwNzIzNjU5YTMyM2QyOTU2YTgxNTBjNjM4OGU0YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTVkMWQwMDk0N2Q3M2Q4MGU4NjI5OWYwMWU4NDBiMDJhOTI1MTY2M2M5ODE0NDgwMmEwZWU4NDJkYTdjNzVkNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmI1Yjk4Y2YzNDA4ZGM0N2RkMmY2NTE2MmY1ZjhmMTRjZjI2NjhhNGRkOWNlOGUxYzUyZWI1YjRjYzYzNmI4NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6f5c15c3f194555acd316a2851fd85d",
+      "statement": "The LLM server used by tests is configured through CARD_READER_LLM_BASE_URL, CARD_READER_LLM_API_KEY, CARD_READER_EXTRACTION_MODEL, and CARD_READER_PHOTO_CLASSIFICATION_MODEL; src/config.py loads a .env file via python-dotenv and applies the same defaults shown in .env.example (e.g. http://graybase:8000/v1, gemma4:26b-a4b-it-q8_0).",
+      "evidence": [
+        {
+          "resource": "repo://.env.example#L1-L5",
+          "version": "repo-lines-v1:sha256:958c65f49dcf7bf83831ea4e9510531bf6005dc10a4b94449cb456d51f77ff52:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWNhYWQ5MjkzNDJlNzA5ZmZmMGI3Y2U0ZDI3YzdjODAwZmE4ODcwNTUyZDVhNDBiNDY2YzBjMmI5NjViOWVjMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFkNjMwYzNlZDQ0NTdhZjg1ZGUwYzA5MjZhNzg5MjhhM2VlYzE2NGVkNzZjMTA2NTBhMDg5ZDUxZTJmZjJhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://src/config.py#L1-L11",
+          "version": "repo-lines-v1:sha256:092996434adc2856edc499d2393b40a1c8bbc20a18e605460bc9eb7566ff3fe5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3MjdhZGZmNTI0ZTA2MTYwMjJlYWRkOGY0YWYyMWEwNzc4YjI5ZmM0Yzc3YmRmZWZkMWFmY2UyY2JmNWU0YjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjNzNiNGFhMGFmNDQzMmRmNjJkZWZlNzg4ZWY2NTg5MTc0YjRmNWUyODUyZDlkMjM0MGE3MTMyMmFlMGRmZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmYzUxZWNhZWJmMTJiNjJkZWQ1MDdlNDk3ZGM3MTliNGMxYmZhZDc4MDdiMjM2ZTNjNGE3MDZjN2FkOWIyNDQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3f2edd4c47245e8aaa291e153e6c8fd",
+      "statement": "src/tests/conftest.py sets CARD_READER_STREAM_TO_CONSOLE=1, attaches an idempotent root-logger StreamHandler to stderr (marked _pcr_test_handler), and promotes the src/landrecords_card_reader/openai/httpx/httpcore loggers to DEBUG so prompts, retries, token counts, and streamed model output are fully visible during test runs.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/conftest.py#L22-L57",
+          "version": "repo-lines-v1:sha256:d5d2cd969f31969cb8db534600622ce9bf0c3d05986f93cd1c39b4b33a43a84d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MTc1Nzc4NTFjNDg5ZTQ1YWJhZTI1OTEyNTZjNDA0MDRhMDVjNmQxOWNkNGQ1YWU3ZmQyMmIwMDg0Y2VjNmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5YmVjNGExOTk5YWIyNzhmYzkyNjVmODNkNmYxMWRmZmU3MTA0NmRjMzYzNjJhZjA0N2FjNTA3ZjY0NGE2MjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlMTQxODMzZWYyMTFjZDBhMmU0NmMyYzVkMzFkZmVkYTZiNmRkN2VlMWU1ZDJkOTYxYWFmNmNkOWY4YjZlYzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6a7e5e438c94a6fb9f869c70a287172",
+      "statement": "pyproject.toml sets pytest addopts = \"-s\" because without it pytest captures stderr at the file-descriptor level and the streaming bytes written by _stream_llm via raw sys.stderr.write, plus log records, would be buffered until each test finishes — defeating live visibility; it also enables log_cli at DEBUG and sets testpaths to the tests package.",
+      "evidence": [
+        {
+          "resource": "repo://pyproject.toml#L67-L76",
+          "version": "repo-lines-v1:sha256:8cf7ffe548f4a19053af7c3a0689b11add768811c9ebdb789c600a5899750b18:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhZDIxMDkzZjAyZjc2NDI1ZmQ1NzRiYWUyNzQxZDg4M2Q4MmZhMDU4Y2Y0Y2U0ZTY5OTg0YTllZjI5OGE4MmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkMzFlNDFjNjg0ODM3ZWQxNjBmNzU2MTNkMTYwMTg0NWIyZGE2ZTQxNjhmMWZiM2Q1NmMyZjgxZGE4OTkwNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJkYjE4MTU2Y2RmODRjOTkzNWUxNjY0N2YwMWNjNzQ4ZjJjNDI5MjhjNTgzMTAwMmQ2ZTRmOTAwNjZkZWQ5NGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/nodes.py#L621-L637",
+          "version": "repo-lines-v1:sha256:a454488f016a4a83fd937fda58ccae69015b3889679cb353f20cd3061df62047:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNDEyZjhkOTFhNmI5Mzg1ODQzODkzY2EzZjM3YjkyMjAzMTM4YjEwYzYzM2UxZjFhMTgzM2E1MDE0NDg5MjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4NmQ0NmE3NTBmYjk4ZWI1NmNhMzMyODQ2OGY3YjgzNWJiOTBjNDgwNGYzMDJjNTJjM2ZlNTY2Zjc1OWFmYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlODg2ZTBjMTFiOWFkZmY3MzhjZDQ0MTZhNjQ1ZmMyZGUxZTY2OTU2ZmJiZTIzYTdmNzAxZWVmYjUzYTA2MWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_86a7990ba0d140f3a0f6870d9b90fbe8",
+      "statement": "test_fixtures.py's module-scoped parametrized pipeline_result fixture runs the pipeline once per local fixture PDF: download_pdf on the file, extract_property_photos and extract_pdf_text (docTR OCR) concurrently in a ThreadPoolExecutor(max_workers=2), photo dump to disk, extract_data (LLM), and fill_from_photo on the first photo when photos exist.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L371-L413",
+          "version": "repo-lines-v1:sha256:79482badc87a3c5bcaa8f935fd8210270642310930a525c621fc7000dc2b62dd:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhZjI3OTY0MGUwZGYyMzg1YjVmMWVhMTY2OTljOWIwMjAyZjhlNTBkMDU5MzI2Y2Q1MGQ1NmExNDVmZDU3MzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGMyMWFlYzI4ZTY2MjBmZWMyMjQ1ODllOWEwMjQ2OTllZjNiZThlZmNhZGRhYTE2YjQzNTNiZWFiMmU1NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2NzZjYTkyMDY3ODJmZjc1MGMzODFiYTM5MjJlZjcwYWE4NjVmMmY0ZWE0ZTEyYTAwNThjMmFiMDU4OGI3ZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjNDg0Y2I4NGE5YTQ0MTI4Y2NhNDM2ZTE3NGRmMDFjNDQyYzY0NDgxNTUxN2U3OWQxNzQ0ZGIyY2U5OWZhMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36fdf6e42e5041e1987326fb49cabf0b",
+      "statement": "_save_property_photos writes extracted photos to src/tests/extracted_images/<pdf_name>/photo_<idx>.jpg as quality-90 JPEGs, clearing that PDF's previous outputs first so each run starts with a clean directory.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L45-L74",
+          "version": "repo-lines-v1:sha256:7c4404c692af40a829b8f87066a13ca118a2baeb5a19ba306308e5020477039b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmNWU3MDNmNjcxYjhjNmY3OWE0NjUyODI2MjdiZmRlZGEzODk2MTJlNjNmZjNjNWIyZjJjOGM5N2NiYTM5NGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ZjU2ODAxYjI2NDYwYjZmZjJlZTIyZDliNGRiZjRlZjI4ZThiMDhkOTJiNmU4MGM3MDQ1MTFlZWQ1ZGZkY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0MGY2NTBlYTBkNmFhN2Q0OWNmNzdiNmRjZGNmMjE1YWQ1OTQ0YmQ1OWE0M2U2MzJkMDBhMTBiM2U2YWQ0ODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d71523a44a07498ca8dcea62d420635d",
+      "statement": "Expected-fact assertions use four flexible matchers: (\"substr\") case-insensitive substring containment, (\"int\") exact equality, (\"float\") absolute tolerance of 0.01, and (\"any_of\") case-insensitive membership; expectations cover only high-confidence facts and omit wording-sensitive fields like usedesc/zoningdesc where the LLM may paraphrase.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L417-L446",
+          "version": "repo-lines-v1:sha256:9da03eacbd3a0164ecc7760f697adeb76fe5ac9e9b32af43a839baeca8013588:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2NDdhMDZiMTI1OGM1ZjYzMGVkODcxM2IyMDEzNjRiNjliNDM4NjA2YmRmZjE1YTc5ZmZkOTY5NzI3MzM3ZWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGMyMWFlYzI4ZTY2MjBmZWMyMjQ1ODllOWEwMjQ2OTllZjNiZThlZmNhZGRhYTE2YjQzNTNiZWFiMmU1NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNDg0Y2I4NGE5YTQ0MTI4Y2NhNDM2ZTE3NGRmMDFjNDQyYzY0NDgxNTUxN2U3OWQxNzQ0ZGIyY2U5OWZhMGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlNTExM2EwNGEzZTQ0NWEwZTA1N2ZlN2YzMzk5NDNjOTJkZjkyOGJhNDc0M2ZmYWMyOTJmMjc0ZTlmYmQzMzMifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L79-L90",
+          "version": "repo-lines-v1:sha256:221b3ec7a9655aec325a88b764aaabb75156ab77caaa1df1170fbeb116516dc8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMGMyMWFlYzI4ZTY2MjBmZWMyMjQ1ODllOWEwMjQ2OTllZjNiZThlZmNhZGRhYTE2YjQzNTNiZWFiMmU1NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVkOTkwYzA3ODg0YmQ1NDIxZGE2MGRjMjlmNzZjYjE4NWZhYTczMWUzYTU4MDFiNWYxZTMxNmNkODQyODRhYmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1ZGZlMmVlNGZlZTc1ZTI1YmRlYmY2NzA5ODgzZGEzNDZlOWZlM2U3ZWIxNjJkYWRiOGU3NTA5OWU4ZjMzOWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8300c1b04ea64950b346903c2033eeb9",
+      "statement": "_discovered_pdfs() fails loudly if any PDF on disk in src/tests/fixtures/ lacks an entry in the FIXTURES dict, so dropping in a new fixture without expected values errors instead of silently skipping assertions.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L356-L367",
+          "version": "repo-lines-v1:sha256:1bdd954dd44e34c0625602879dee6869433012da0fb9b17a14fd8e830ee4f31e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYzQ2ZTJlYmRmMTkzOTBjYTY3ZDU2MjRiMThmYzZlZGE3MThkOWZmYjVmYTAzZjg0NjVjMTY5YmM1NTEwYjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzYTIwMTFkY2RmMjBkMTY0MTA5ZjExZGZmZTE3NjUyODk5NTYzOGMwYzQ2NzU0N2UyMGYxZjE0OTI0OTM3NWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc3ZWYzZGVhNzhhMWEyMzU0YWI0MWRlMzIxYjcwNTllMmZlN2RiMGNiMjliMGQwODI2MjJhYTJkYmNhMjdiMTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2NzZjYTkyMDY3ODJmZjc1MGMzODFiYTM5MjJlZjcwYWE4NjVmMmY0ZWE0ZTEyYTAwNThjMmFiMDU4OGI3ZjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f608c9422c0f41c487e3cde70fa22d3e",
+      "statement": "Fifteen fixture PDFs in src/tests/fixtures/ cover Carroll, Henry (six), Patrick, Russell, Travis TX, Manassas, Williamsburg, Wythe (two), and Steuben IN, each with FIXTURES expected facts and an EXPECTED_PHOTO_COUNTS entry (manually confirmed; Patrick, Russell, Travis, and Steuben have zero embedded photos, Williamsburg has two).",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L309-L326",
+          "version": "repo-lines-v1:sha256:8de28d81c68bbfae6741ff5aa3ab4c6a5bf719a7104ce894712479daf9295449:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZTkxY2FlZDE4MDhhNGMzYmI3YjA1MTgzMWZjZWIwMmU1ZmZhNWJiYjhmNzkyNzU5MmQ2MDJlYzUwNzc0YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5Y2NmOGY0NDY0OGRjM2ZhNThhOWY5N2FlNmViNDQ5NjAzMTkzMjA3ZmQ1YmI3YmMwMmIzZDE3ZjUxMTJmZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L92-L307",
+          "version": "repo-lines-v1:sha256:874e4cfb19183ce578c05783a14162c0d7ba79df512de7c9561742a2f68bc644:eyJzZWxlY3RlZExpbmVDb3VudCI6MjE2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIxOWI2YjhlNTIyMTA0ZDI5NTY3ZTg5MTRkZjkzMDlhYjJhZmM3MWIxNmZjYTFjZWU1MzYzNTZmOTcwMmRmMDBjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJkYjA3ZGJmODYyM2Y4MGVlNjQ4M2UwYTBjMmI5MmJjMTQ4MTk2NmQyMmUwZDQ4MWQ2MDgwMWJjOWZmODcxZDEzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJjMGZjMTRiNmVmNjAzMzQyZjI0ZWQ4OTk3OGFkNDRjNTU1MjgwYTE3NTkyMmUxZDY1ZTVhZGJiNjZlZTg1MGEzIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkNjE1ODgzZGQ2MWIyZTFkMTI4MjAxYzk5ZjA5M2YxMDE5NmYzYzk3NTdmZWUzYmJjODU3MDc2ZmFlYzRiYjdjIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_f90d04f479a34a82ab62281fd1dd48c0",
+      "statement": "The FIXTURES dict encodes historical OCR quirks: the taxacctnum assertion for henry_va_143010001.pdf is commented out because the previous Tesseract backend reliably misread the rasterised account number as \"1438010001\", with a note to re-enable it now that docTR is the OCR backend.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L158-L166",
+          "version": "repo-lines-v1:sha256:999b264bdd5cb0902db7811f732b7d08194e8aa40b2b32a0df15e76f7277aae2:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM4ZGMyODJkMDQ0OTlkODkzNGE5NTA2MTBhZGM1MTAyMjZmNzE3MGQ5NjA4NzBiZGMxOTliNzZlOTRhZjcwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDI2ZGU1Nzg2OGQ4ZWQ0ZWJlMDAwY2NlOTdkNGY3NjIzNGJkNGI2NzIzMmI1NzJlOWZkZGQxZjdjMjllODFlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWZlYzM3M2I1OGRjOWMyZGVjZDIyNzc2MGY5MTc4ZjcwMmU1MDYwZWJmNDc0YTc0NWFmMTVlNDQyNDNlY2IyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDk3N2ZmMjc5YmY0MTg1YzRmNDQxNGRkNWU1ZTQ3NjZlZmExODQyMzUxYTc4YjUyNjM0MTk1ZjY5YjAxZTkzZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3aff546d25a54f4596d4dbebff052678",
+      "statement": "test_property_photos_have_valid_bytes asserts each extracted photo is non-empty and its bytes start with magic-byte prefixes matching the declared format (JPEG, PNG, GIF, BMP, TIFF), catching corrupted photo extraction independently of counts.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L488-L513",
+          "version": "repo-lines-v1:sha256:95c2e829594510e3718a50c21f1e82bcf8854282f5fc969445cbeea91c46eca1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2Y2JjZTgyOWUxMGRhZDhlZjdlODFiYmY4ZjM0YTU0ZWZjNDBiNjdlZThjNDBhNjVhNjYxY2ZkY2M4Y2MzMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMDYwZTk5YzYzMmE3YjhiZGFhMjM1MTUzMDE5MDQ4NGYzNzBmZmE2ZjVlYjlmZWJjODI5NWNmN2U1YzBiNmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxNDgzMDY2Y2ZmMDE3NjY5ZTczY2Q5OTExMDhlMjUwMGZjOTdiMzg3NDNjNjgzMDM0YjMxM2YzZGJkYjUzMjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2ZjI5YWY3MzI1NDliMGM4ZDIyOGE5M2U5MjJjNjFkY2IxZDMzOTNlNzMxYTZlYzkwNzQzZWFmMTc3Mzc4NmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d46392297c444c6c97e8dac6c792909b",
+      "statement": "test_html.py exercises the HTML→PDF path where download_pdf renders a county HTML property card to PDF via wkhtmltopdf/pdfkit before OCR+LLM extraction; the module skips unless both the LLM is reachable and pdfkit.configuration() succeeds (wkhtmltopdf on PATH), and targets a fixed Pulaski County VA card URL.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_html.py#L1-L49",
+          "version": "repo-lines-v1:sha256:6bb64c91f800582d85569f05b3d2f04ab30b08c114102da389903b6d4cdb16db:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM0MzA3MzM4NGNjYzBiOTY3YTI4MWRkNzkwODEwMjZhZWIwNTUwZmRiZGY2ODg1YTRkYTI0ZWRiZWQwMTU1ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhMzg1OWIzMTY2MDZiYzFhNTAyZDdmNTE4Y2E0NjgyMjUxY2U5YmRmNDU4ZGU4OTk3NjU3OTg4OTRlNzQwNGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_498d98c78024487b93f70a4eddfc5ebb",
+      "statement": "test_html.py calls node functions directly (download_pdf, extract_pdf_and_photos, extract_data, fill_from_photo) instead of read_property_card specifically so the raw OCR text can be logged in full — the Pulaski card historically caused glyph-merging issues in the HTML→PDF→OCR path (e.g. \"511E BROWNTOWNF RD\") and raw OCR is the key debugging artifact; test_henry_va_hcama.py and test_henry_va_interactivegis.py follow the same direct-node pattern via stacked module fixtures.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_henry_va_hcama.py#L21-L51",
+          "version": "repo-lines-v1:sha256:be55a4cde2d827af04c658d163b935e462192fa51ad3074b55f46e6ef88da2d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhNzJiMjBjMjA2NWM3ZjY4NDBmZDc3ZTM0YWQ2NWE3Y2NiNGFlM2I3NmIyY2Y1MDY0YTkyODI2Y2FlMzBlZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlY2Y5YjFhMjdiOGRhMGNkODhiOTMwMzMxMTEwNmIxMDk0NWIyMzFjNjIxZGVmYTk4NGQ3MzgxZGJlNWVlNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiZDYzM2E0MzY0NDliOTZlMjI4OWRkNjZmMTRmMmNlOTBiZmI3ZTFkOWY4MDM5ZmViMTU1NDZhMTBjOTNkNjUifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_html.py#L51-L99",
+          "version": "repo-lines-v1:sha256:b449a3ec8e311f0ab59b98bdeb723a9b283f30139bbff7354f3c3de8fe48cdf0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYjIyMjUzNWQ0MzMyYWVhYjNkYWFlNzk5MDFlN2FhMmIzMDcyMzY1OWEzMjNkMjk1NmE4MTUwYzYzODhlNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYmFjODc2ODFjNDBmZGI3M2U2Y2VlNTc4MmQ4MjIyZjYxZjg3MTBmNzFjNTNkMDkzN2JmNjZlOWJiNDI1ZGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZDE3MWRlNzU0MzFhMDIxYTBkOTRmYTc2ZmFiZjBkNzEzOWM4OThjMWEwYjQ0YjQzY2E2MDkwM2ZhMWI4NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkNjEyNDFjZTIwZTgxOWNiODhjMmI1MmY1NjQ1YmNhMGQxYmU5YjVjNDhkZTJlM2U0ZDI2NzBkMGNkMDBmMjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5719cc061d32411dba7998ad28710ca9",
+      "statement": "test_html.py enforces a cross-field invariant: when landvalue, imprvalue, and totalvalue are all ints, land + impr == total must hold.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_html.py#L131-L139",
+          "version": "repo-lines-v1:sha256:d71d8deca2d483e259b58361fed321c8ee4db969a3a4aee4fd101db301712c8c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjFiNzVkNzk5NTJhMjVkMjk2MzVmNjQ4MGM4NWVlYzVjYThjNDU0MGZiYmM1YmU1ZTQ5M2Y0NTBiMjRhZmY2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmZkOWViOTc5MmMwOTdjNTQzOWM5ZDU5MmYyZWM0OWRlMzRmNThjOTZmYjBhZTQ2NTJmMjE0YTgwYjhmMGJkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q3YjZhZDAyZDBmNzA3ZGNiN2RhM2E5MzcyMTJjY2Q0NzVlN2E3MDAwNzc3NDQ0Mzc2YjNmNGUyZGIzZTJhOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1a485aa7619a4424b11fbc2e262ce337",
+      "statement": "The per-county test modules pin real site-specific cards as behavioral specs: Radford (\"Primary Heat: Heat pump\" label), Henry 163930006 (no-HVAC regression: bare \"HP\" elsewhere must not expand to HEAT PUMP), Arlington (browser-UA fetch against an Azure App Gateway that 403s the default httpx UA; tax-exempt vacant land), Richmond 837 (HTML wrapping JPEG scans with deliberately lenient assertions), and others for Craig, Rockbridge, Stafford, Charles City, Carroll, and two Spotsylvania HTML cards; most call the top-level read_property_card.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_arlington_va.py#L1-L27",
+          "version": "repo-lines-v1:sha256:e9ada21a55d57c53d251ba3cd0fe38f4192156a6d37ec433146097c1f13c7b11:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmZDIyYjJmNDA3ZjljODE5OWM4YzMyOWMzNmU3M2U3NGIyNzEzOGZiMGMyNmQ4NTRiYTYzZTY4MTAyNzdlN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1YjZlODcwNmI0MzA0N2YyYTZkYjY3ZjEzMjYzODU5NTYwNGU2N2YzNjk2Njg3NmNlMDE1OGYwMDUzZTZiZDEifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_henry_va_163930006.py#L1-L16",
+          "version": "repo-lines-v1:sha256:0f82e60b013630453d75b4cb5fbe96342731b86b52a4fb8a45f04c3495288738:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MDU1YzBhZGZmZTVkZjI4YWVmMjAwY2QzNWMwNjhkODgwMDcyMWQzYTM2ZDk5MjhiYTI3NjAwYjVjYjAwOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNTg3ZTFhMjRlZWE0MzlkYTcwMjNkODhkNGFiYjY4MjBmMWQ0NWQwNDk0NGYxYmFiNDRlMWNhNWVjZTkzNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhYWY3NjM3Y2I2ZTdlNWRiODVkNjM0Mjc0NjAxNGRmMDQxY2NkNTU4YTkyMGIyOWViNmFjNzE5ZDdiYWY1YzIifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_radford.py#L1-L10",
+          "version": "repo-lines-v1:sha256:71911ff6ce88608493d67db6823528bcfe9eeefeb9865329f0ebdf964915eea7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwMDg1OGE0ZmFjZTAyN2JjMDM2NWQ4MGQwZTI3MTZlOWZmNDBhNGExNTc0OTAzYzMyYTg1YjE0OThjYjFjMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5NzNjZmE2MjM5YTQyY2Q0MjVlMGNlNzlkNzBiNTdjMTNmMDIyMmZmNWJhYTNhMTdiNjhhODA5NjU1ZTRkYWIifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_richmond_va_837.py#L1-L26",
+          "version": "repo-lines-v1:sha256:d463ef48339f4be541c1fd9d390cee576ce6addd61f51c3ed258187a6aafd8a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMjVhMmQzNGU3ZDJmNjEyZTdiY2JiMjIxYTE4MTAyM2YzOTZjN2E0MDQxZGVlZmE2NDg4NjIwZDc1Nzk2ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzODRiZmRiMmRmMzgwYjY1NTdjYzdhNzFkMTY4OTE0MTViY2NhYTg3Njk5NDA2ZTIzNmY3NTJjNjQxNTM4OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwYWViYWJkZWRjZmU4MjFiMzllZDgyMGJiOWEzMWRjMzViNmI5ZjY3YjQ5MWVkZWNiMzdiMjQwNTIzNDVlYjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cca9ce71289f4078a5bfc3d21289eb3a",
+      "statement": "test_parallel.py fans 10 fixture PDFs across 10 threads running read_property_card and asserts all complete without exceptions, every result is a non-empty dict, and wall-clock time is less than the sum of per-card times (detecting hidden serialization); it pre-warms the docTR model via warm_ocr_cache() so first-thread model-load tax does not contaminate timing, and needs the LLM but not wkhtmltopdf.",
+      "evidence": [
+        {
+          "resource": "repo://src/tests/test_parallel.py#L1-L23",
+          "version": "repo-lines-v1:sha256:dfad2e79e20cf34bd896dc1a9a3cfb863c66518cd16e35078f06a8ff130150cd:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NDk1MzFkM2UxZGJmNzQyMjBiZjgyYWI5YjcxNWEzMmRjNzIzYzE5YmZkNDE0YzBkN2E0NGNjYzIxMzhkZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4MTE4NmFlYmViYjg4NDhlYWMyYjZlMWQwZDNlYjExNmZiZjAyMWJiNzUzMTA0YWE1ZTgyMTExYzA2NmQ5YTYifQ"
+        },
+        {
+          "resource": "repo://src/tests/test_parallel.py#L94-L165",
+          "version": "repo-lines-v1:sha256:6e90a16f1d92b7a8133c3d97d9e9ffaa5ac251d90e26206a2120436fe5d5a661:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1YWI3ZDMwYWI4MjkxYmM1Y2UyYTEzOGY3YmM5ZTJiZThlYmUxNWZhNzBlMjZkMDA5YjY2ZWU3OWQwZWJlMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM5ZTI1NzY3ZTM2ZTMzZWQ1MmQ1MWVmNDVmMDkzMjBhY2MxMjc1NGYzMDhlYmMzMjBhMWU5NmNkOTZkNDg4ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0f7ee2f6e0844a0eb1a5451f19643cf5",
+      "statement": "Per AGENTS.md guidance, the suite should be run with the narrowest quiet validation that proves the changed behavior (e.g. one test module rather than the whole suite) while preserving complete failure output; test_expected_fields embodies the failure-output half by collecting all failed facts and dumping the full extracted JSON in a single assertion.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L14-L15",
+          "version": "repo-lines-v1:sha256:a9efc7336708ab1e0bbe4c218a70230df3d4a54133e67e30568c5ac48d97bce9:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFmZjgwOGViZDlhMGFkZjE3ZjczYjEzMzU4OTgzNmI5MTVjYWUzYjllYzg5MjAxM2FjMjczNzQ0OWYzMDcwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjZjYjMwYThmOTQ4MTMxNDkwODJmM2RjYjkxOWRiMTJmMjIwYjMxYTI5NWZiZWU5NTM1MWNmOGYxNGJhZGEyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDlmNzg3MTQ4OTNhYTc3OTQyY2VhMWM0YTJlMDIzMWRiYjdmYTJhNDFhNzBjODE0NjBhM2M2NzU2MmRhM2FhYSJ9"
+        },
+        {
+          "resource": "repo://src/tests/test_fixtures.py#L455-L486",
+          "version": "repo-lines-v1:sha256:21c4fca46db247f16c2c0c1760acea0277cd6b2fce7ae0be6f80862f807c995f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNTY5ZmEwNzg5NTA2ODQ2Zjk2OWM5NjZiNmU1NWY4YWQ0YThlMDRmNjY5NjZmNTc1NDEzNjlmY2Q0ZWUxMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwYTgyMGMyZDUzMTIyYzdjYThkNTQ2NWM3NDE3OTdjOGMwMDFkZGUyNDA3YjlmZTMxZGRlMGNkZmJjNmY2OTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5YTRlMmZhNTVmMTM4NzA3ODg0MWIxNjgxMTQzM2Y0N2Y0N2UwOTU4MDE2YTc2MWIzMGM1NGY2YWQ1ZmY4MDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU5OTY3ZTk5ODk5NDQ1YzJhZjgwMzQwYjQxMTIyMWQyYTdiNDk1NjAzM2VlNmFlMDM4YjQwZjUxZTE5MWY3YWQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-06T13:55:39.127Z"
+  }
+}
