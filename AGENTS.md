@@ -1,3 +1,12 @@
+
+
+## Commit and push as you go
+
+- Commit every substantial change (code, tests, SQL, docs) by path as soon as it works, and push immediately (`git push origin <current-branch>`). Do not save commits for the end — stopped or interrupted sessions leave uncommitted work behind.
+- Stage only the files you changed for your task (never `git add -A`, `git add .`, or `git commit -a`), and never commit secrets (`.env`), data/output dumps, or throwaway probe scripts.
+- If `git push` is rejected because the remote moved, fetch and merge/rebase cleanly and push again (never force-push).
+- A task is not complete while your changes remain uncommitted or unpushed; include the pushed commit hash(es) in your final report.
+
 <!-- OPENWIKI:START -->
 
 ## OpenWiki
